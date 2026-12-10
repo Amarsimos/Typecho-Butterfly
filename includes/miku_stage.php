@@ -62,10 +62,13 @@
         const ratio = h > 0 ? y / h : 0;
         const siteInfo = hero.querySelector('#site-info');
         if (siteInfo) {
-          siteInfo.style.transform = `translateY(${(-y * 0.28).toFixed(1)}px)`;
-          siteInfo.style.opacity = Math.max(0, 1 - ratio * 1.45).toFixed(3);
+          const scale = 1 + ratio * 0.24;
+          const blur = ratio * 8;
+          siteInfo.style.transform = `translateY(${(-y * 0.38).toFixed(1)}px) scale(${scale.toFixed(3)})`;
+          siteInfo.style.filter = blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : '';
+          siteInfo.style.opacity = Math.max(0, 1 - ratio * 1.65).toFixed(3);
         }
-        hero.style.backgroundPosition = `center calc(50% + ${(y * 0.22).toFixed(1)}px)`;
+        hero.style.backgroundPosition = `center calc(50% + ${(y * 0.28).toFixed(1)}px)`;
       }
     };
 

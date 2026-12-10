@@ -136,17 +136,21 @@ body {
   text-shadow: 0 0 12px rgba(57, 197, 187, 0.85);
 }
 
-/* Scroll Reveal: Staggered Stage Entrance */
+/* Scroll Reveal: Dramatic Magical Mirai Stage Entrance */
 .miku-reveal-pending {
   opacity: 0 !important;
-  transform: translateY(26px) scale(0.985) !important;
+  transform: perspective(900px) translateY(52px) rotateX(10deg) scale(0.95) !important;
 }
 
 .miku-reveal-in {
   opacity: 1 !important;
-  transform: translateY(0) scale(1) !important;
-  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transform: perspective(900px) translateY(0) rotateX(0deg) scale(1) !important;
+  border-color: var(--miku-teal) !important;
+  box-shadow: 0 0 24px rgba(57, 197, 187, 0.35), var(--miku-hard-shadow) !important;
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.65s ease,
+              border-color 0.65s ease !important;
 }
 
 #page-header.nav-fixed #nav {
