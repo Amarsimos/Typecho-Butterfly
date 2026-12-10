@@ -46,11 +46,21 @@
   --text-highlight-color: #ffffff;
 }
 
-/* Stage Dot-Grid Background */
+/* Stage Dot-Grid Background & Magical Mirai Typography */
 body {
+  font-family: 'M PLUS 1p', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--global-bg);
   background-image: radial-gradient(var(--miku-grid) 1.2px, transparent 1.2px);
   background-size: 22px 22px;
+}
+
+#site-title,
+#nav #site-name,
+#aside-content .card-info::before,
+#aside-content .card-info .site-data > a .length-num,
+#recent-posts > .recent-post-item .recent-post-info::after,
+#miku-live-hud {
+  font-family: 'Orbitron', 'M PLUS 1p', 'Noto Sans SC', sans-serif !important;
 }
 
 [data-theme="dark"] body {
@@ -119,7 +129,7 @@ body {
 }
 
 /* ============================================================
- * 1. Article Cards — Magical Mirai Exhibition / Ticket Style
+ * 1. Article Cards — Magical Mirai Spotlight + 3D Tilt + Sheen
  * ============================================================ */
 #recent-posts > .recent-post-item {
   position: relative;
@@ -128,20 +138,111 @@ body {
   border: 1.5px solid var(--miku-border-soft);
   box-shadow: var(--miku-hard-shadow) !important;
   overflow: hidden;
-  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
-              box-shadow 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
-              border-color 0.2s ease !important;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+              border-color 0.22s ease !important;
+}
+
+/* Mouse-following Stage Spotlight Layer */
+#recent-posts > .recent-post-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(57, 197, 187, 0.22),
+    rgba(225, 40, 133, 0.06) 45%,
+    transparent 70%
+  );
+  transition: opacity 0.25s ease;
+}
+
+#recent-posts > .recent-post-item:hover::before {
+  opacity: 1;
 }
 
 #recent-posts > .recent-post-item:hover {
-  transform: translate(-2px, -2px);
   border-color: var(--miku-teal);
   box-shadow: var(--miku-hard-shadow-hover) !important;
 }
 
+/* Cover Image Laser Sheen Sweep */
 #recent-posts > .recent-post-item .post_cover {
   position: relative;
   overflow: hidden;
+}
+
+#recent-posts > .recent-post-item .post_cover::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(57, 197, 187, 0.35) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+#recent-posts > .recent-post-item:hover .post_cover::after {
+  animation: mikuCoverSheen 0.65s ease-out forwards;
+}
+
+@keyframes mikuCoverSheen {
+  0% { left: -75%; }
+  100% { left: 135%; }
+}
+
+/* Pagination Stage Keys, Tag Cloud Badges & Post Copyright */
+#pagination .page-number,
+#pagination .extend {
+  border-radius: 2px !important;
+  border: 1.5px solid var(--miku-border-soft);
+  font-family: 'Orbitron', monospace;
+  font-weight: 700;
+}
+
+#pagination .page-number.current,
+#pagination .page-number:hover,
+#pagination .extend:hover {
+  background: var(--miku-teal) !important;
+  color: #fff !important;
+  border-color: var(--miku-teal) !important;
+  box-shadow: 3px 3px 0 rgba(17, 24, 39, 0.25);
+}
+
+#aside-content .card-tag-cloud a {
+  display: inline-block;
+  margin: 3px 4px;
+  padding: 2px 8px !important;
+  font-size: 12px !important;
+  border: 1px solid var(--miku-border-soft);
+  border-radius: 2px;
+  transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+#aside-content .card-tag-cloud a:hover {
+  background: var(--miku-teal) !important;
+  color: #fff !important;
+  border-color: var(--miku-teal);
+  transform: translateY(-2px);
+}
+
+#post .post-copyright {
+  border: 1.5px solid var(--miku-border-soft);
+  border-left: 4px solid var(--miku-teal);
+  border-radius: 3px;
+  box-shadow: 3px 3px 0 rgba(57, 197, 187, 0.22);
 }
 
 #recent-posts > .recent-post-item .recent-post-info {

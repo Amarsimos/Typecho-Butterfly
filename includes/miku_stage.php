@@ -61,6 +61,33 @@
     document.addEventListener('pjax:complete', updateProgress);
     updateProgress();
 
+    const bindCardSpotlight = () => {
+      const cards = document.querySelectorAll('#recent-posts > .recent-post-item');
+      cards.forEach((card) => {
+        if (card.dataset.mikuTiltReady === 'true') return;
+        card.dataset.mikuTiltReady = 'true';
+
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mx', x.toFixed(1) + 'px');
+          card.style.setProperty('--my', y.toFixed(1) + 'px');
+          const rx = ((y / rect.height) - 0.5) * -4.5;
+          const ry = ((x / rect.width) - 0.5) * 4.5;
+          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translate(-2px, -2px)`;
+        });
+
+        card.addEventListener('pointerleave', () => {
+          card.style.transform = '';
+        });
+      });
+    };
+
+    bindCardSpotlight();
+    document.addEventListener('pjax:complete', bindCardSpotlight);
+
     document.addEventListener('click', (e) => {
       if (!sparkEnabled) return;
       if (e.target && e.target.closest && e.target.closest('#miku-live-hud')) return;
