@@ -54,12 +54,61 @@
       const max = doc.scrollHeight - window.innerHeight;
       const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
       progressBar.style.width = pct.toFixed(1) + '%';
+
+      const hero = document.querySelector('#page-header.full_page');
+      if (hero) {
+        const h = hero.offsetHeight || window.innerHeight;
+        const y = Math.min(window.scrollY, h);
+        const ratio = h > 0 ? y / h : 0;
+        const siteInfo = hero.querySelector('#site-info');
+        if (siteInfo) {
+          siteInfo.style.transform = `translateY(${(-y * 0.28).toFixed(1)}px)`;
+          siteInfo.style.opacity = Math.max(0, 1 - ratio * 1.45).toFixed(3);
+        }
+        hero.style.backgroundPosition = `center calc(50% + ${(y * 0.22).toFixed(1)}px)`;
+      }
+    };
+
+    const initScrollReveal = () => {
+      const targets = document.querySelectorAll(
+        '#recent-posts > .recent-post-item, #aside-content .card-widget'
+      );
+      if (!targets.length || !('IntersectionObserver' in window)) return;
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          el.classList.remove('miku-reveal-pending');
+          el.classList.add('miku-reveal-in');
+          setTimeout(() => {
+            el.classList.remove('miku-reveal-in');
+            el.style.transitionDelay = '';
+          }, 650);
+          obs.unobserve(el);
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+      targets.forEach((el, idx) => {
+        if (el.dataset.mikuRevealBound === 'true') return;
+        el.dataset.mikuRevealBound = 'true';
+        const rect = el.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.92) {
+          el.classList.add('miku-reveal-pending');
+          el.style.transitionDelay = ((idx % 4) * 70) + 'ms';
+          observer.observe(el);
+        }
+      });
     };
 
     window.addEventListener('scroll', updateProgress, { passive: true });
     window.addEventListener('resize', updateProgress, { passive: true });
-    document.addEventListener('pjax:complete', updateProgress);
+    document.addEventListener('pjax:complete', () => {
+      updateProgress();
+      initScrollReveal();
+    });
     updateProgress();
+    initScrollReveal();
 
     const bindCardSpotlight = () => {
       const cards = document.querySelectorAll('#recent-posts > .recent-post-item');

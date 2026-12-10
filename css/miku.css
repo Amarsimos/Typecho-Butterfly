@@ -100,11 +100,53 @@ body {
   pointer-events: none;
 }
 
-/* Flat Clean Hero Banner (No slant) */
+/* Flat Clean Hero Banner (No slant) + Scroll Parallax */
 #page-header.full_page,
 #page-header.post-bg,
 #page-header.not-home-page {
   border-bottom: 2px solid var(--miku-teal);
+  overflow: hidden;
+}
+
+#page-header.full_page #site-info {
+  will-change: transform, opacity;
+  transition: opacity 0.1s linear;
+}
+
+/* Stage Scroll-Down Indicator */
+#page-header #scroll-down {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+#page-header #scroll-down::before {
+  content: "SCROLL";
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--miku-teal);
+  text-shadow: 0 0 10px rgba(57, 197, 187, 0.8);
+}
+
+#page-header #scroll-down .scroll-down-effects {
+  color: var(--miku-teal) !important;
+  text-shadow: 0 0 12px rgba(57, 197, 187, 0.85);
+}
+
+/* Scroll Reveal: Staggered Stage Entrance */
+.miku-reveal-pending {
+  opacity: 0 !important;
+  transform: translateY(26px) scale(0.985) !important;
+}
+
+.miku-reveal-in {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 #page-header.nav-fixed #nav {
