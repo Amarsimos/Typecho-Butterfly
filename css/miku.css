@@ -100,17 +100,59 @@ body {
   pointer-events: none;
 }
 
-/* Flat Clean Hero Banner (No slant) + Scroll Parallax */
-#page-header.full_page,
-#page-header.post-bg,
-#page-header.not-home-page {
-  border-bottom: 2px solid var(--miku-teal);
+/* Sticky Hero Curtain Over + Live Soundwave Edge */
+#page-header.full_page {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: none;
   overflow: hidden;
 }
 
-#page-header.full_page #site-info {
-  will-change: transform, opacity;
-  transition: opacity 0.1s linear;
+#page-header.full_page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 14, 20, var(--hero-dim, 0));
+  pointer-events: none;
+  z-index: 1;
+}
+
+#page-header.full_page #nav,
+#page-header.full_page #site-info,
+#page-header.full_page #scroll-down {
+  position: relative;
+  z-index: 2;
+}
+
+#page-header.post-bg,
+#page-header.not-home-page {
+  border-bottom: 2px solid var(--miku-teal);
+}
+
+/* Main Content Curtain sliding over Sticky Hero */
+#content-inner {
+  position: relative;
+  z-index: 2;
+  background-color: var(--global-bg);
+  background-image: radial-gradient(var(--miku-grid) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+#footer {
+  position: relative;
+  z-index: 2;
+}
+
+#miku-soundwave-edge {
+  position: absolute;
+  left: 0;
+  top: -54px;
+  width: 100%;
+  height: 56px;
+  display: block;
+  pointer-events: none;
+  z-index: 3;
 }
 
 /* Stage Scroll-Down Indicator */
@@ -134,23 +176,6 @@ body {
 #page-header #scroll-down .scroll-down-effects {
   color: var(--miku-teal) !important;
   text-shadow: 0 0 12px rgba(57, 197, 187, 0.85);
-}
-
-/* Scroll Reveal: Dramatic Magical Mirai Stage Entrance */
-.miku-reveal-pending {
-  opacity: 0 !important;
-  transform: perspective(900px) translateY(52px) rotateX(10deg) scale(0.95) !important;
-}
-
-.miku-reveal-in {
-  opacity: 1 !important;
-  transform: perspective(900px) translateY(0) rotateX(0deg) scale(1) !important;
-  border-color: var(--miku-teal) !important;
-  box-shadow: 0 0 24px rgba(57, 197, 187, 0.35), var(--miku-hard-shadow) !important;
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.65s ease,
-              border-color 0.65s ease !important;
 }
 
 #page-header.nav-fixed #nav {

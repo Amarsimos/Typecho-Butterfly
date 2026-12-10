@@ -48,70 +48,120 @@
       });
     }
 
+    let lastScrollY = window.scrollY;
+    let waveBoost = 0;
+
     const updateProgress = () => {
       if (!progressBar) return;
       const doc = document.documentElement;
       const max = doc.scrollHeight - window.innerHeight;
-      const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      const y = window.scrollY;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (y / max) * 100)) : 0;
       progressBar.style.width = pct.toFixed(1) + '%';
+
+      const delta = Math.abs(y - lastScrollY);
+      lastScrollY = y;
+      waveBoost = Math.min(18, waveBoost + delta * 0.14);
 
       const hero = document.querySelector('#page-header.full_page');
       if (hero) {
         const h = hero.offsetHeight || window.innerHeight;
-        const y = Math.min(window.scrollY, h);
-        const ratio = h > 0 ? y / h : 0;
-        const siteInfo = hero.querySelector('#site-info');
-        if (siteInfo) {
-          const scale = 1 + ratio * 0.24;
-          const blur = ratio * 8;
-          siteInfo.style.transform = `translateY(${(-y * 0.38).toFixed(1)}px) scale(${scale.toFixed(3)})`;
-          siteInfo.style.filter = blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : '';
-          siteInfo.style.opacity = Math.max(0, 1 - ratio * 1.65).toFixed(3);
-        }
-        hero.style.backgroundPosition = `center calc(50% + ${(y * 0.28).toFixed(1)}px)`;
+        const ratio = Math.min(1, Math.max(0, y / h));
+        hero.style.setProperty('--hero-dim', (ratio * 0.58).toFixed(3));
       }
     };
 
-    const initScrollReveal = () => {
-      const targets = document.querySelectorAll(
-        '#recent-posts > .recent-post-item, #aside-content .card-widget'
-      );
-      if (!targets.length || !('IntersectionObserver' in window)) return;
+    let waveRaf = null;
+    let wavePhase = 0;
 
-      const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const el = entry.target;
-          el.classList.remove('miku-reveal-pending');
-          el.classList.add('miku-reveal-in');
-          setTimeout(() => {
-            el.classList.remove('miku-reveal-in');
-            el.style.transitionDelay = '';
-          }, 650);
-          obs.unobserve(el);
-        });
-      }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+    const mountSoundwaveEdge = () => {
+      if (waveRaf) {
+        cancelAnimationFrame(waveRaf);
+        waveRaf = null;
+      }
+      const hero = document.querySelector('#page-header.full_page');
+      const content = document.getElementById('content-inner');
+      const old = document.getElementById('miku-soundwave-edge');
+      if (old) old.remove();
+      if (!hero || !content) return;
 
-      targets.forEach((el, idx) => {
-        if (el.dataset.mikuRevealBound === 'true') return;
-        el.dataset.mikuRevealBound = 'true';
-        const rect = el.getBoundingClientRect();
-        if (rect.top > window.innerHeight * 0.92) {
-          el.classList.add('miku-reveal-pending');
-          el.style.transitionDelay = ((idx % 4) * 70) + 'ms';
-          observer.observe(el);
+      const canvas = document.createElement('canvas');
+      canvas.id = 'miku-soundwave-edge';
+      content.prepend(canvas);
+      const ctx = canvas.getContext('2d');
+
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = content.clientWidth || window.innerWidth;
+        canvas.width = w * dpr;
+        canvas.height = 56 * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+
+      const draw = () => {
+        const w = content.clientWidth || window.innerWidth;
+        const h = 56;
+        ctx.clearRect(0, 0, w, h);
+
+        waveBoost *= 0.92;
+        wavePhase += 0.045 + waveBoost * 0.006;
+        const amp = 5 + waveBoost;
+        const baseY = 30;
+        const bgFill = getComputedStyle(content).backgroundColor || '#f5f7fa';
+
+        // Secondary subtle harmonic wave
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 6) {
+          const y = baseY - 3 + Math.sin(x * 0.014 - wavePhase * 1.3) * (amp * 0.6);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
         }
-      });
+        ctx.strokeStyle = 'rgba(57, 197, 187, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Main curtain filled soundwave
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        for (let x = 0; x <= w; x += 4) {
+          const y = baseY
+            + Math.sin(x * 0.01 + wavePhase) * amp
+            + Math.sin(x * 0.025 + wavePhase * 1.7) * (amp * 0.35);
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fillStyle = bgFill;
+        ctx.fill();
+
+        // Crisp glowing Miku-teal waveform laser stroke on top
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 4) {
+          const y = baseY
+            + Math.sin(x * 0.01 + wavePhase) * amp
+            + Math.sin(x * 0.025 + wavePhase * 1.7) * (amp * 0.35);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = '#39c5bb';
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        waveRaf = requestAnimationFrame(draw);
+      };
+      draw();
     };
 
     window.addEventListener('scroll', updateProgress, { passive: true });
     window.addEventListener('resize', updateProgress, { passive: true });
     document.addEventListener('pjax:complete', () => {
       updateProgress();
-      initScrollReveal();
+      mountSoundwaveEdge();
     });
     updateProgress();
-    initScrollReveal();
+    mountSoundwaveEdge();
 
     const bindCardSpotlight = () => {
       const cards = document.querySelectorAll('#recent-posts > .recent-post-item');
