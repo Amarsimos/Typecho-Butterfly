@@ -5,7 +5,7 @@
  * 主题为移植至Typecho，你可以替换原butterfly主题的index.css文件
  * 当前适配 hexo-butterfly 4.6.0
  * <a href="https://www.haoi.net">个人网站</a> | <a href="https://blog.haoi.net/archives/typecho-butterfly.html">主题使用文档</a>
- * @package Typecho-Butterfly
+ * @package Typecho-Butterfly-Miku
  * @author b站:wehao-
  * @version 1.8.6
  * @link https://space.bilibili.com/34174433

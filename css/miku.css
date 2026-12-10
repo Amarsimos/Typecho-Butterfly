@@ -1,0 +1,208 @@
+/* ============================================================
+ * Hatsune Miku Theme for Typecho-Butterfly (Dual Light / Dark)
+ * Primary:  #39C5BB (Miku Teal)
+ * Accent:   #E12885 (Hairband Magenta)
+ * ============================================================ */
+
+:root {
+  --miku-primary: #39c5bb;
+  --miku-primary-dark: #2aa89f;
+  --miku-primary-soft: rgba(57, 197, 187, 0.14);
+  --miku-primary-glow: rgba(57, 197, 187, 0.35);
+  --miku-accent: #e12885;
+  --miku-accent-soft: rgba(225, 40, 133, 0.14);
+
+  /* Override Butterfly light-mode variables */
+  --global-bg: #f3fbfb;
+  --theme-color: #39c5bb;
+  --btn-bg: #39c5bb;
+  --btn-hover-color: #e12885;
+  --text-bg-hover: rgba(57, 197, 187, 0.15);
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --card-box-shadow: 0 8px 24px -6px rgba(57, 197, 187, 0.14), 0 2px 8px rgba(15, 23, 30, 0.04);
+  --card-hover-box-shadow: 0 12px 32px -6px rgba(57, 197, 187, 0.28), 0 4px 12px rgba(225, 40, 133, 0.08);
+  --pseudo-hover: #e12885;
+  --scrollbar-color: #39c5bb;
+}
+
+[data-theme="dark"] {
+  --global-bg: #0d141b;
+  --theme-color: #39c5bb;
+  --btn-bg: #2aa89f;
+  --btn-hover-color: #e12885;
+  --card-bg: rgba(18, 28, 38, 0.82);
+  --card-box-shadow: 0 8px 28px -6px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(57, 197, 187, 0.16);
+  --card-hover-box-shadow: 0 12px 34px -4px rgba(57, 197, 187, 0.28), 0 0 0 1px rgba(57, 197, 187, 0.42);
+  --font-color: rgba(235, 245, 245, 0.88);
+  --text-highlight-color: #f0ffff;
+}
+
+/* Global Background Gradient */
+body {
+  background-color: var(--global-bg);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(57, 197, 187, 0.12), transparent 36%),
+    radial-gradient(circle at 88% 82%, rgba(225, 40, 133, 0.08), transparent 34%);
+  background-attachment: fixed;
+}
+
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(57, 197, 187, 0.14), transparent 38%),
+    radial-gradient(circle at 85% 85%, rgba(225, 40, 133, 0.12), transparent 36%);
+}
+
+/* Text Selection */
+::selection {
+  background: var(--miku-primary);
+  color: #fff;
+}
+
+/* Custom Miku Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--miku-primary), var(--miku-accent));
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Glassmorphism Cards */
+#recent-posts > .recent-post-item,
+#aside-content .card-widget,
+.layout > div:first-child:not(.recent-posts),
+.layout > .recent-posts .pagination > :not(.space) {
+  border-radius: 14px !important;
+  background: var(--card-bg) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(57, 197, 187, 0.16);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease !important;
+}
+
+#recent-posts > .recent-post-item:hover,
+#aside-content .card-widget:hover {
+  transform: translateY(-3px);
+  border-color: rgba(57, 197, 187, 0.45);
+}
+
+/* Top Navigation Glass Bar */
+#page-header.nav-fixed #nav {
+  background: rgba(243, 251, 251, 0.78) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(57, 197, 187, 0.2);
+}
+
+[data-theme="dark"] #page-header.nav-fixed #nav {
+  background: rgba(13, 20, 27, 0.8) !important;
+  border-bottom: 1px solid rgba(57, 197, 187, 0.24);
+}
+
+#nav a:hover,
+#nav .site-page:hover {
+  color: var(--miku-primary) !important;
+}
+
+/* Avatar Breathing Glow + "01" Signature Badge */
+#aside-content .card-info .avatar-img {
+  position: relative;
+  overflow: visible !important;
+  border: 3px solid var(--miku-primary);
+  box-shadow: 0 0 18px var(--miku-primary-glow);
+  animation: mikuAvatarPulse 3.6s ease-in-out infinite;
+}
+
+#aside-content .card-info .avatar-img img {
+  border-radius: 50%;
+}
+
+#aside-content .card-info .avatar-img::after {
+  content: "01";
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--miku-primary), var(--miku-accent));
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(225, 40, 133, 0.35);
+}
+
+@keyframes mikuAvatarPulse {
+  0%, 100% {
+    box-shadow: 0 0 14px rgba(57, 197, 187, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(57, 197, 187, 0.65), 0 0 10px rgba(225, 40, 133, 0.25);
+  }
+}
+
+/* Buttons & Sticky Tag */
+#aside-content .card-info #card-info-btn {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--miku-primary), #2bb6ad);
+  box-shadow: 0 4px 14px rgba(57, 197, 187, 0.35);
+}
+#aside-content .card-info #card-info-btn:hover {
+  background: linear-gradient(90deg, var(--miku-accent), var(--miku-primary));
+}
+
+.sticky {
+  color: var(--miku-accent) !important;
+}
+
+/* Article Typography: H2 / H3 Accent Bar & Blockquote */
+#article-container.post-content h2 {
+  padding-left: 12px;
+  border-left: 4px solid var(--miku-primary);
+  border-radius: 2px;
+}
+
+#article-container.post-content h3 {
+  padding-left: 10px;
+  border-left: 3px solid var(--miku-accent);
+  border-radius: 2px;
+}
+
+#article-container blockquote {
+  border-left: 4px solid var(--miku-primary);
+  background: var(--miku-primary-soft);
+  border-radius: 0 10px 10px 0;
+}
+
+#article-container a {
+  color: var(--miku-primary-dark);
+}
+
+[data-theme="dark"] #article-container a {
+  color: var(--miku-primary);
+}
+
+#article-container a:hover {
+  color: var(--miku-accent);
+}
+
+/* Rightside Floating Buttons */
+#rightside > div > button,
+#rightside > div > a {
+  border-radius: 8px;
+  background-color: var(--miku-primary);
+}
+
+#rightside > div > button:hover,
+#rightside > div > a:hover {
+  background-color: var(--miku-accent);
+}
+
+/* Footer Accent */
+#footer {
+  background: linear-gradient(135deg, rgba(57, 197, 187, 0.88), rgba(24, 42, 58, 0.92));
+}
