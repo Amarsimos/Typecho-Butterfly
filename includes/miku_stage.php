@@ -100,7 +100,7 @@
 
       const canvas = document.createElement('canvas');
       canvas.id = 'miku-soundwave-edge';
-      content.prepend(canvas);
+      content.appendChild(canvas);
       const ctx = canvas.getContext('2d');
 
       const resize = () => {
