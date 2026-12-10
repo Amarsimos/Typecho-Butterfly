@@ -67,8 +67,7 @@
       if (hero) {
         const h = hero.offsetHeight || window.innerHeight;
         const ratio = Math.min(1, Math.max(0, y / h));
-        hero.style.setProperty('--hero-dim', (ratio * 0.52).toFixed(3));
-        hero.style.setProperty('--hero-blur', (ratio * 14).toFixed(1) + 'px');
+        hero.style.setProperty('--hero-dim', (ratio * 0.62).toFixed(3));
 
         const fadeOpacity = Math.max(0, 1 - ratio * 2.2).toFixed(3);
         const siteInfo = hero.querySelector('#site-info');
@@ -102,19 +101,34 @@
       canvas.id = 'miku-soundwave-edge';
       content.appendChild(canvas);
       const ctx = canvas.getContext('2d');
+      let cachedWidth = content.clientWidth || window.innerWidth;
+      let cachedBg = getComputedStyle(content).backgroundColor || '#f5f7fa';
+
+      const syncThemeColor = () => {
+        cachedBg = getComputedStyle(content).backgroundColor || '#f5f7fa';
+      };
 
       const resize = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = content.clientWidth || window.innerWidth;
-        canvas.width = w * dpr;
+        cachedWidth = content.clientWidth || window.innerWidth;
+        canvas.width = cachedWidth * dpr;
         canvas.height = 56 * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        syncThemeColor();
       };
       resize();
       window.addEventListener('resize', resize, { passive: true });
+      new MutationObserver(syncThemeColor).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme']
+      });
 
       const draw = () => {
-        const w = content.clientWidth || window.innerWidth;
+        if (window.scrollY > window.innerHeight + 120) {
+          waveRaf = requestAnimationFrame(draw);
+          return;
+        }
+        const w = cachedWidth;
         const h = 56;
         ctx.clearRect(0, 0, w, h);
 
@@ -122,23 +136,10 @@
         wavePhase += 0.045 + waveBoost * 0.006;
         const amp = 5 + waveBoost;
         const baseY = 30;
-        const bgFill = getComputedStyle(content).backgroundColor || '#f5f7fa';
 
-        // Secondary subtle harmonic wave
-        ctx.beginPath();
-        for (let x = 0; x <= w; x += 6) {
-          const y = baseY - 3 + Math.sin(x * 0.014 - wavePhase * 1.3) * (amp * 0.6);
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = 'rgba(57, 197, 187, 0.35)';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        // Main curtain filled soundwave
         ctx.beginPath();
         ctx.moveTo(0, h);
-        for (let x = 0; x <= w; x += 4) {
+        for (let x = 0; x <= w; x += 12) {
           const y = baseY
             + Math.sin(x * 0.01 + wavePhase) * amp
             + Math.sin(x * 0.025 + wavePhase * 1.7) * (amp * 0.35);
@@ -146,12 +147,11 @@
         }
         ctx.lineTo(w, h);
         ctx.closePath();
-        ctx.fillStyle = bgFill;
+        ctx.fillStyle = cachedBg;
         ctx.fill();
 
-        // Crisp glowing Miku-teal waveform laser stroke on top
         ctx.beginPath();
-        for (let x = 0; x <= w; x += 4) {
+        for (let x = 0; x <= w; x += 12) {
           const y = baseY
             + Math.sin(x * 0.01 + wavePhase) * amp
             + Math.sin(x * 0.025 + wavePhase * 1.7) * (amp * 0.35);

@@ -100,15 +100,14 @@ body {
   pointer-events: none;
 }
 
-/* Sticky Hero Curtain Over + Live Soundwave Edge */
+/* Sticky Hero Curtain Over + Live Soundwave Edge (GPU-friendly) */
 #page-header.full_page {
   position: sticky;
   top: 0;
   z-index: 1;
   border-bottom: none;
   overflow: hidden;
-  filter: blur(var(--hero-blur, 0px));
-  transition: filter 0.08s linear;
+  will-change: transform;
 }
 
 #page-header.full_page::after {
@@ -131,19 +130,13 @@ body {
   border-bottom: 2px solid var(--miku-teal);
 }
 
-/* Main Content Curtain sliding over Sticky Hero (Frosted Glass Reveal) */
+/* Main Content Curtain sliding over Sticky Hero */
 #content-inner {
   position: relative;
   z-index: 2;
-  background-color: rgba(245, 247, 250, 0.84);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background-color: var(--global-bg);
   background-image: radial-gradient(var(--miku-grid) 1.2px, transparent 1.2px);
   background-size: 22px 22px;
-}
-
-[data-theme="dark"] #content-inner {
-  background-color: rgba(11, 14, 20, 0.8);
 }
 
 #footer {
