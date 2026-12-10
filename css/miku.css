@@ -1,48 +1,52 @@
 /* ============================================================
- * Typecho-Butterfly-Miku — Magical Mirai Live Stage Edition
- * Palette: 90% Crisp Neutral / 8% Miku Teal #39C5BB / 2% Magenta #E12885
- * Zero muddy gradients; sharp geometric stage aesthetics.
+ * Typecho-Butterfly-Miku — Magical Mirai Card & Stage Edition
+ * Crisp JP Editorial / Exhibition Poster UI
  * ============================================================ */
 
 :root {
   --miku-teal: #39c5bb;
-  --miku-teal-deep: #249e96;
+  --miku-teal-deep: #1f9d95;
+  --miku-teal-tint: rgba(57, 197, 187, 0.12);
   --miku-magenta: #e12885;
   --miku-ink: #111827;
+  --miku-muted: #64748b;
   --miku-surface: #ffffff;
-  --miku-surface-muted: #f4f7f9;
-  --miku-border: #e2e8f0;
+  --miku-surface-alt: #f4f7f9;
+  --miku-border: #1e293b;
+  --miku-border-soft: #cbd5e1;
   --miku-grid: rgba(57, 197, 187, 0.08);
+  --miku-hard-shadow: 4px 4px 0 rgba(57, 197, 187, 0.32);
+  --miku-hard-shadow-hover: 6px 6px 0 #39c5bb;
 
   --global-bg: #f5f7fa;
   --theme-color: #39c5bb;
   --btn-bg: #111827;
   --btn-hover-color: #39c5bb;
   --card-bg: #ffffff;
-  --card-box-shadow: 0 2px 0 rgba(17, 24, 39, 0.06), 0 8px 20px rgba(17, 24, 39, 0.04);
-  --card-hover-box-shadow: 0 4px 0 #39c5bb, 0 14px 28px rgba(17, 24, 39, 0.08);
   --pseudo-hover: #39c5bb;
   --scrollbar-color: #39c5bb;
 }
 
 [data-theme="dark"] {
   --miku-ink: #f1f5f9;
+  --miku-muted: #94a3b8;
   --miku-surface: #131822;
-  --miku-surface-muted: #0b0e14;
-  --miku-border: rgba(57, 197, 187, 0.22);
+  --miku-surface-alt: #0b0e14;
+  --miku-border: rgba(57, 197, 187, 0.55);
+  --miku-border-soft: rgba(57, 197, 187, 0.25);
   --miku-grid: rgba(57, 197, 187, 0.06);
+  --miku-hard-shadow: 4px 4px 0 rgba(57, 197, 187, 0.25);
+  --miku-hard-shadow-hover: 6px 6px 0 #39c5bb;
 
   --global-bg: #0b0e14;
   --btn-bg: #1e2633;
   --btn-hover-color: #39c5bb;
   --card-bg: #131822;
-  --card-box-shadow: 0 0 0 1px rgba(57, 197, 187, 0.16), 0 10px 26px rgba(0, 0, 0, 0.45);
-  --card-hover-box-shadow: 0 0 0 1px #39c5bb, 0 14px 32px rgba(0, 0, 0, 0.6);
   --font-color: #e2e8f0;
   --text-highlight-color: #ffffff;
 }
 
-/* Subtle Concert Stage Dot-Grid Canvas */
+/* Stage Dot-Grid Background */
 body {
   background-color: var(--global-bg);
   background-image: radial-gradient(var(--miku-grid) 1.2px, transparent 1.2px);
@@ -51,7 +55,7 @@ body {
 
 [data-theme="dark"] body {
   background-image:
-    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(57, 197, 187, 0.14), transparent 65%),
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(57, 197, 187, 0.13), transparent 65%),
     radial-gradient(var(--miku-grid) 1.2px, transparent 1.2px);
   background-size: 100% 100%, 24px 24px;
 }
@@ -61,14 +65,12 @@ body {
   color: #fff;
 }
 
-/* Crisp Minimal Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-thumb {
   background: var(--miku-teal);
-  border-radius: 0;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
@@ -88,21 +90,21 @@ body {
   pointer-events: none;
 }
 
-/* Hero Banner: Magical Mirai Diagonal Stage Slash */
+/* Flat Clean Hero Banner (No slant) */
 #page-header.full_page,
 #page-header.post-bg,
 #page-header.not-home-page {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), 0 100%);
+  border-bottom: 2px solid var(--miku-teal);
 }
 
 #page-header.nav-fixed #nav {
-  background: rgba(255, 255, 255, 0.92) !important;
+  background: rgba(255, 255, 255, 0.94) !important;
   backdrop-filter: blur(10px);
   border-bottom: 2px solid var(--miku-teal);
 }
 
 [data-theme="dark"] #page-header.nav-fixed #nav {
-  background: rgba(11, 14, 20, 0.92) !important;
+  background: rgba(11, 14, 20, 0.94) !important;
   border-bottom: 1px solid var(--miku-teal);
 }
 
@@ -116,97 +118,230 @@ body {
   color: var(--miku-teal) !important;
 }
 
-/* Stage Ticket / Exhibition Cards */
-#recent-posts > .recent-post-item,
-#aside-content .card-widget,
-.layout > div:first-child:not(.recent-posts),
-.layout > .recent-posts .pagination > :not(.space) {
+/* ============================================================
+ * 1. Article Cards — Magical Mirai Exhibition / Ticket Style
+ * ============================================================ */
+#recent-posts > .recent-post-item {
   position: relative;
-  border-radius: 4px !important;
+  border-radius: 3px !important;
   background: var(--card-bg) !important;
-  border: 1px solid var(--miku-border);
-  box-shadow: var(--card-box-shadow) !important;
-  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
-              box-shadow 0.22s ease,
-              border-color 0.22s ease !important;
-}
-
-/* Crisp Top Stage Accent Line on Hover */
-#recent-posts > .recent-post-item::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 3px;
-  background: var(--miku-teal);
-  transition: width 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
-  z-index: 3;
-}
-
-#recent-posts > .recent-post-item:hover::before {
-  width: 100%;
+  border: 1.5px solid var(--miku-border-soft);
+  box-shadow: var(--miku-hard-shadow) !important;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+              border-color 0.2s ease !important;
 }
 
 #recent-posts > .recent-post-item:hover {
-  transform: translateY(-2px);
+  transform: translate(-2px, -2px);
   border-color: var(--miku-teal);
-  box-shadow: var(--card-hover-box-shadow) !important;
+  box-shadow: var(--miku-hard-shadow-hover) !important;
 }
 
-/* Subtle CV01 Stage Stamp on Author Card */
-#aside-content .card-info {
-  border-top: 3px solid var(--miku-teal);
+#recent-posts > .recent-post-item .post_cover {
+  position: relative;
+  overflow: hidden;
 }
 
-#aside-content .card-info::after {
-  content: "CV01 // LIVE";
+#recent-posts > .recent-post-item .recent-post-info {
+  position: relative;
+  padding-bottom: 34px;
+}
+
+#recent-posts > .recent-post-item .recent-post-info > .article-title {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--miku-ink);
+  transition: color 0.2s ease;
+}
+
+#recent-posts > .recent-post-item:hover .recent-post-info > .article-title {
+  color: var(--miku-teal-deep);
+}
+
+[data-theme="dark"] #recent-posts > .recent-post-item:hover .recent-post-info > .article-title {
+  color: var(--miku-teal);
+}
+
+/* Monospace Meta Pills */
+#recent-posts > .recent-post-item .article-meta-wrap {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+#recent-posts > .recent-post-item .article-meta-wrap .article-meta__categories {
+  display: inline-block;
+  padding: 1px 8px;
+  background: var(--miku-teal-tint);
+  color: var(--miku-teal-deep);
+  border: 1px solid rgba(57, 197, 187, 0.35);
+  border-radius: 2px;
+  font-weight: 700;
+}
+
+[data-theme="dark"] #recent-posts > .recent-post-item .article-meta-wrap .article-meta__categories {
+  color: var(--miku-teal);
+}
+
+/* Sticky Badge */
+.sticky {
+  display: inline-block;
+  padding: 1px 6px;
+  background: var(--miku-magenta);
+  color: #fff !important;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+}
+
+/* Bottom-Right READ MORE Stage Arrow */
+#recent-posts > .recent-post-item .recent-post-info::after {
+  content: "READ MORE →";
   position: absolute;
-  top: 10px;
-  right: 12px;
+  right: 24px;
+  bottom: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--miku-teal-deep);
+  opacity: 0.72;
+  transition: transform 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+}
+
+[data-theme="dark"] #recent-posts > .recent-post-item .recent-post-info::after {
+  color: var(--miku-teal);
+}
+
+#recent-posts > .recent-post-item:hover .recent-post-info::after {
+  transform: translateX(4px);
+  opacity: 1;
+}
+
+/* Main Post / Page Container & Pagination */
+.layout > div:first-child:not(.recent-posts),
+.layout > .recent-posts .pagination > :not(.space) {
+  border-radius: 3px !important;
+  background: var(--card-bg) !important;
+  border: 1.5px solid var(--miku-border-soft);
+  box-shadow: var(--miku-hard-shadow) !important;
+}
+
+/* ============================================================
+ * 2. Sidebar Cards — Venue Guide Panel Style
+ * ============================================================ */
+#aside-content .card-widget {
+  position: relative;
+  border-radius: 3px !important;
+  background: var(--card-bg) !important;
+  border: 1.5px solid var(--miku-border-soft);
+  box-shadow: 3px 3px 0 rgba(57, 197, 187, 0.26) !important;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+#aside-content .card-widget:hover {
+  border-color: var(--miku-teal);
+  box-shadow: 5px 5px 0 var(--miku-teal) !important;
+}
+
+/* Sidebar Section Header Strip */
+#aside-content .item-headline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  border-bottom: 2px solid var(--miku-border-soft);
+  position: relative;
+}
+
+#aside-content .item-headline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 36px;
+  height: 2px;
+  background: var(--miku-teal);
+}
+
+#aside-content .item-headline i {
+  color: var(--miku-teal);
+}
+
+/* Author Pass Card (Stage Top Band + Overlapping Avatar) */
+#aside-content .card-info {
+  padding-top: 0 !important;
+}
+
+#aside-content .card-info::before {
+  content: "CV01 // MAGICAL MIRAI";
+  display: block;
+  margin: 0 -24px 0;
+  padding: 12px 16px 42px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
+  text-align: right;
   color: var(--miku-teal);
-  opacity: 0.75;
+  background-color: #0b0e14;
+  background-image: radial-gradient(rgba(57, 197, 187, 0.28) 1px, transparent 1px);
+  background-size: 12px 12px;
+  border-bottom: 2px solid var(--miku-teal);
 }
 
 #aside-content .card-info .avatar-img {
-  border: 2px solid var(--miku-teal);
+  position: relative;
+  margin-top: -38px;
+  border: 3px solid var(--card-bg);
+  outline: 2px solid var(--miku-teal);
+  background: var(--card-bg);
+}
+
+#aside-content .card-info .site-data > a .length-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 800;
+  color: var(--miku-ink);
 }
 
 #aside-content .card-info #card-info-btn {
   border-radius: 2px;
-  background: var(--miku-ink);
+  background: #111827;
   color: #fff;
   font-weight: 700;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
+  border: 1.5px solid #111827;
 }
 
 [data-theme="dark"] #aside-content .card-info #card-info-btn {
   background: var(--miku-teal);
   color: #0b0e14;
+  border-color: var(--miku-teal);
 }
 
 #aside-content .card-info #card-info-btn:hover {
   background: var(--miku-teal);
   color: #fff;
+  border-color: var(--miku-teal);
 }
 
-/* Surgical Magenta Accent ONLY for tiny badges */
-.sticky {
-  color: var(--miku-magenta) !important;
-  font-weight: 700;
-}
-
-/* Article Typography — Bold Editorial Stage Style */
+/* ============================================================
+ * 3. Article Typography & Rightside Keys
+ * ============================================================ */
 #article-container.post-content h2 {
-  position: relative;
   padding: 4px 0 6px 14px;
   border-left: 4px solid var(--miku-teal);
-  border-bottom: 1px solid var(--miku-border);
+  border-bottom: 1px solid var(--miku-border-soft);
 }
 
 #article-container.post-content h3 {
@@ -215,31 +350,29 @@ body {
 }
 
 [data-theme="dark"] #article-container.post-content h3 {
-  border-left-color: rgba(57, 197, 187, 0.55);
+  border-left-color: rgba(57, 197, 187, 0.6);
 }
 
 #article-container blockquote {
   border-left: 4px solid var(--miku-teal);
-  background: var(--miku-surface-muted);
-  border-radius: 0 4px 4px 0;
+  background: var(--miku-surface-alt);
+  border-radius: 0 3px 3px 0;
 }
 
 #article-container a {
   color: var(--miku-teal-deep);
-  text-decoration-color: rgba(57, 197, 187, 0.45);
 }
 
 [data-theme="dark"] #article-container a {
   color: var(--miku-teal);
 }
 
-/* Rightside Tool Buttons — Crisp Stage Keys */
 #rightside > div > button,
 #rightside > div > a {
-  border-radius: 3px;
-  background-color: var(--miku-ink);
+  border-radius: 2px;
+  background-color: #111827;
   color: #fff;
-  border: 1px solid rgba(57, 197, 187, 0.35);
+  border: 1px solid rgba(57, 197, 187, 0.45);
 }
 
 [data-theme="dark"] #rightside > div > button,
@@ -254,14 +387,13 @@ body {
   color: #fff;
 }
 
-/* Footer — Dark Concert Stage Base */
 #footer {
   background: #0b0e14;
   border-top: 3px solid var(--miku-teal);
 }
 
 /* ============================================================
- * Magical Mirai Live Stage HUD (Bottom-Left)
+ * 4. Live Stage HUD (Bottom-Left)
  * ============================================================ */
 #miku-live-hud {
   position: fixed;
@@ -277,12 +409,12 @@ body {
   font-weight: 700;
   letter-spacing: 0.08em;
   color: #e2e8f0;
-  background: rgba(11, 14, 20, 0.88);
+  background: rgba(11, 14, 20, 0.9);
   border: 1px solid rgba(57, 197, 187, 0.45);
   border-left: 3px solid var(--miku-teal);
-  border-radius: 3px;
+  border-radius: 2px;
   backdrop-filter: blur(8px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: 3px 3px 0 rgba(57, 197, 187, 0.25);
   user-select: none;
 }
 
@@ -317,7 +449,6 @@ body {
   width: 2px;
   height: 4px;
   background: var(--miku-teal);
-  transition: height 0.2s ease;
 }
 
 #miku-live-hud.is-playing .hud-eq span {
@@ -343,7 +474,6 @@ body {
   opacity: 0.45;
 }
 
-/* Concert Penlight Geometric Spark */
 .miku-stage-spark {
   position: fixed;
   width: 8px;
