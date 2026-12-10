@@ -67,7 +67,20 @@
       if (hero) {
         const h = hero.offsetHeight || window.innerHeight;
         const ratio = Math.min(1, Math.max(0, y / h));
-        hero.style.setProperty('--hero-dim', (ratio * 0.58).toFixed(3));
+        hero.style.setProperty('--hero-dim', (ratio * 0.52).toFixed(3));
+        hero.style.setProperty('--hero-blur', (ratio * 14).toFixed(1) + 'px');
+
+        const fadeOpacity = Math.max(0, 1 - ratio * 2.2).toFixed(3);
+        const siteInfo = hero.querySelector('#site-info');
+        const scrollDown = hero.querySelector('#scroll-down');
+        if (siteInfo) {
+          siteInfo.style.opacity = fadeOpacity;
+          siteInfo.style.pointerEvents = ratio > 0.45 ? 'none' : '';
+        }
+        if (scrollDown) {
+          scrollDown.style.opacity = fadeOpacity;
+          scrollDown.style.pointerEvents = ratio > 0.45 ? 'none' : '';
+        }
       }
     };
 

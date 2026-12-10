@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Orbitron:wght@600;800&display=swap">
-  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v2.5.0'); ?>">
+  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v2.6.0'); ?>">
   <!--魔改美化-->
   <?php if (!empty($this->options->beautifyBlock) && in_array('ShowBeautifyChange', $this->options->beautifyBlock)) : ?>
     <link rel="stylesheet" href="<?php $this->options->themeUrl('css/custom.css?v1.8.1'); ?>">
