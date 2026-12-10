@@ -352,6 +352,7 @@
 <?php if ($this->options->EnableAbcjs === 'on'): ?>
   <?php $this->need('includes/abcjs.php'); ?>
 <?php endif ?>
+<?php $this->need('includes/miku_stage.php'); ?>
 </body>
 
 </html>
