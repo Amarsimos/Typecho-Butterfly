@@ -67,10 +67,27 @@
   --miku-hero-fade-mid: rgba(230, 251, 255, 0.4);
   --miku-hero-hint: #0b7f79;
 
+  /* 文章页头没有封面图时的底色 */
+  --miku-post-head: linear-gradient(120deg, #0d8a83 0%, #39c5bb 58%, #7fd7e4 100%);
+
+  /* 代码块：顶栏像袖套上的面板 */
+  --miku-code-bar: #2c3a40;
+  --miku-code-bar-ink: #e9f6f6;
+  --miku-hl-keyword: #0b7f79;
+  --miku-hl-string: #b71e6f;
+  --miku-hl-number: #a15c00;
+  --miku-hl-title: #2a6fb8;
+  --miku-hl-builtin: #7a4fd0;
+  --miku-hl-comment: #8a9ba3;
+  --miku-bullet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24'%3E%3Cpath fill='%2339c5bb' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E");
+
   /* 形状与字体 */
   --miku-radius: 16px;
   --miku-radius-inner: 10px;
-  --miku-font-display: "Miku Display", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  /* 中文：寒蝉全圆体（只用常规体；它的粗体和常规体几乎一样重，粗体交给浏览器合成）。拉丁展示字：Fredoka */
+  --miku-font-body: "寒蝉全圆体", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --miku-font-display: "Miku Display", "寒蝉全圆体", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --miku-tails-paint: linear-gradient(90deg, var(--miku-teal) 0 41.7%, var(--miku-pink) 41.7% 45.3%, var(--miku-teal) 45.3% 54.7%, var(--miku-pink) 54.7% 58.3%, var(--miku-teal) 58.3%);
   --miku-spark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E");
   --miku-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 50'%3E%3Cpath d='M36.7 29.6c4.4-2.5 4.4-6.7 0-9.2L4.1 1.6C-.2-.9-1.3.3 1.7 4.3l10.2 13.4c1.5 2 3.3 4.7 3.3 7.3s-1.8 5.3-3.3 7.3L1.7 45.7c-3 4-2 5.2 2.4 2.7z'/%3E%3C/svg%3E");
   --miku-spark-teal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2339c5bb' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E");
@@ -112,8 +129,8 @@
   --default-bg-color: var(--miku-teal);
   --hl-color: var(--miku-ink);
   --hl-bg: var(--miku-surface-2);
-  --hltools-bg: var(--miku-teal-wash);
-  --hltools-color: var(--miku-teal-ink);
+  --hltools-bg: var(--miku-code-bar);
+  --hltools-color: var(--miku-code-bar-ink);
   --hlnumber-bg: var(--miku-surface-2);
   --hlnumber-color: var(--miku-muted);
   --hlscrollbar-bg: var(--miku-teal-soft);
@@ -163,6 +180,18 @@
   --miku-hero-fade: #000821;
   --miku-hero-fade-mid: rgba(0, 8, 33, 0.5);
   --miku-hero-hint: #fdfdfd;
+
+  --miku-post-head: linear-gradient(120deg, #000821 0%, #0b2a55 60%, #14506f 100%);
+
+  --miku-code-bar: #030a1c;
+  --miku-code-bar-ink: #e6eef5;
+  --miku-hl-keyword: #2fe3d8;
+  --miku-hl-string: #ff8fcb;
+  --miku-hl-number: #ffe9b0;
+  --miku-hl-title: #7fd7f0;
+  --miku-hl-builtin: #bfabff;
+  --miku-hl-comment: #6f84a0;
+  --miku-bullet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24'%3E%3Cpath fill='%232fe3d8' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E");
   --miku-spark-teal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232fe3d8' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E");
 }
 
@@ -199,12 +228,33 @@ a:hover {
 }
 
 /* 展示字体：站名、数字、英文标签 */
-#site-title,
+body {
+  font-family: var(--miku-font-body);
+}
+
 #site-subtitle,
+#aside-content .author-info__description {
+  font-family: var(--miku-font-display);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+#site-title,
 .site-name,
 #nav .site-page,
 #aside-content .author-info__name,
-#aside-content .author-info__description {
+#aside-content .item-headline,
+#aside-content .card-info #card-info-btn,
+#recent-posts > .recent-post-item > .recent-post-info > .article-title,
+#recent-posts > .recent-post-item > .recent-post-info > .article-meta-wrap > .article-meta:has(> .fa-inbox) > a,
+#post .post-copyright .post-copyright-meta,
+#pagination .pagination-info .next_info,
+.relatedPosts > .headline,
+#comments .comment-head .comment-headline {
   font-family: var(--miku-font-display);
 }
 
@@ -1210,6 +1260,86 @@ a:hover {
 }
 
 /* ---------- 5. 文章 ---------- */
+/* 页头：没有封面图时模板会输出 url(0)，这里换成渐变，同时省掉一次 404 请求 */
+#page-header.post-bg::before {
+  background-color: rgba(0, 8, 33, 0.42);
+}
+
+#page-header.post-bg[style*="url(0)"] {
+  background-image: var(--miku-post-head) !important;
+}
+
+#page-header.post-bg[style*="url(0)"]::before {
+  background-color: transparent;
+  background-image:
+    radial-gradient(1.6px 1.6px at 30px 40px, rgba(255, 255, 255, 0.9), transparent 70%),
+    radial-gradient(1.2px 1.2px at 170px 110px, rgba(255, 255, 255, 0.7), transparent 70%),
+    radial-gradient(2px 2px at 260px 30px, rgba(255, 221, 144, 0.95), transparent 70%),
+    radial-gradient(1.4px 1.4px at 110px 200px, rgba(255, 196, 222, 0.95), transparent 70%);
+  background-size: 420px 260px, 350px 300px, 560px 340px, 470px 380px;
+}
+
+#page-header.post-bg::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 96px;
+  background: linear-gradient(180deg, transparent, var(--miku-hero-fade-mid) 58%, var(--miku-hero-fade));
+  pointer-events: none;
+}
+
+#page-header #post-info .post-title {
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.4;
+  text-shadow: 0 2px 0 rgba(11, 127, 121, 0.9), 0 1px 6px rgba(0, 8, 33, 0.35);
+}
+
+#page-header #post-info .post-title::after {
+  content: "";
+  display: block;
+  width: min(240px, 60vw);
+  aspect-ratio: 10 / 1;
+  margin: 10px auto 12px;
+  background: linear-gradient(90deg, #fff 0 41.7%, var(--miku-hero-tie, #ff5fae) 41.7% 45.3%, #fff 45.3% 54.7%, var(--miku-hero-tie, #ff5fae) 54.7% 58.3%, #fff 58.3%);
+  -webkit-mask: var(--miku-tails) center / contain no-repeat;
+  mask: var(--miku-tails) center / contain no-repeat;
+}
+
+/* 信息行：半透明胶囊，分隔符换成 ✦ */
+#post-info #post-meta {
+  color: rgba(255, 255, 255, 0.94);
+  font-family: var(--miku-font-display);
+  font-size: 13px;
+}
+
+#post-info #post-meta > div {
+  display: table;
+  margin: 6px auto 0;
+  padding: 2px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(0, 8, 33, 0.3);
+}
+
+#post-info #post-meta .post-meta-separator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 9px;
+  background: var(--miku-yellow);
+  font-size: 0;
+  vertical-align: middle;
+  -webkit-mask: var(--miku-spark) center / contain no-repeat;
+  mask: var(--miku-spark) center / contain no-repeat;
+}
+
+#post-info #post-meta > .meta-secondline > .post-meta-separator:first-child {
+  display: none;
+}
+
 #post-info #post-meta a:hover {
   color: var(--miku-teal);
 }
@@ -1250,9 +1380,117 @@ a:hover {
   color: var(--miku-teal);
 }
 
+/* 无序列表的圆点换成 ✦ */
+#article-container.post-content ul > li {
+  list-style-image: var(--miku-bullet);
+}
+
+/* 二级标题：自动编号 01、02…，下面一条三色短线 */
+#article-container.post-content {
+  counter-reset: miku-h2;
+}
+
+#article-container.post-content h2 {
+  counter-increment: miku-h2;
+  padding: 0 0 12px;
+  background:
+    linear-gradient(90deg, var(--miku-teal) 0 56px, var(--miku-pink) 56px 68px, var(--miku-yellow) 68px 80px, transparent 80px) left bottom / 100% 3px no-repeat,
+    linear-gradient(var(--miku-line-soft), var(--miku-line-soft)) left bottom 1px / 100% 1px no-repeat;
+}
+
+#article-container.post-content h2::before,
+#article-container.post-content h2:hover::before {
+  content: counter(miku-h2, decimal-leading-zero);
+  position: static;
+  display: inline-block;
+  margin: 0 12px 0 0;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--miku-teal-ink);
+  color: var(--miku-surface);
+  font-family: var(--miku-font-display);
+  font-size: 0.62em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.9;
+  vertical-align: 0.22em;
+}
+
+/* 三级标题：✦；四级标题：品红发饰方块 */
+#article-container.post-content h3,
+#article-container.post-content h4 {
+  padding-left: 0;
+}
+
+#article-container.post-content h3::before,
+#article-container.post-content h4::before {
+  content: "";
+  position: static;
+  display: inline-block;
+  margin: 0 9px 0 0;
+}
+
+#article-container.post-content h3::before {
+  width: 14px;
+  height: 14px;
+  background: var(--miku-teal);
+  -webkit-mask: var(--miku-spark) center / contain no-repeat;
+  mask: var(--miku-spark) center / contain no-repeat;
+  vertical-align: -1px;
+}
+
+#article-container.post-content h4::before {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--miku-pink);
+  vertical-align: 1px;
+}
+
+/* 分隔线：双马尾 */
+hr {
+  width: 300px;
+  max-width: 80%;
+  height: 30px;
+  margin: 2.4em auto;
+  border: 0;
+  background: var(--miku-tails-paint);
+  -webkit-mask: var(--miku-tails) center / contain no-repeat;
+  mask: var(--miku-tails) center / contain no-repeat;
+}
+
+hr::before {
+  display: none;
+}
+
 blockquote {
   border-left: 4px solid var(--miku-teal);
   border-radius: 0 var(--miku-radius-inner) var(--miku-radius-inner) 0;
+}
+
+/* 正文引用：♪ */
+#article-container blockquote {
+  position: relative;
+  padding: 14px 18px 14px 50px;
+  border: 0;
+  border-radius: var(--miku-radius-inner);
+  background: var(--miku-teal-wash);
+}
+
+#article-container blockquote::before {
+  content: "\f001";
+  position: absolute;
+  top: 14px;
+  left: 18px;
+  color: var(--miku-teal);
+  font-family: "Font Awesome 6 Free";
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.7;
+}
+
+#article-container blockquote > :last-child {
+  margin-bottom: 0;
 }
 
 #article-container code {
@@ -1270,6 +1508,65 @@ blockquote {
 
 #article-container .highlight-tools .copy-button:hover {
   color: var(--miku-pink);
+}
+
+/* 代码块顶栏：深色面板 + 四个指示灯 + 一条彩线 */
+#article-container .highlight-tools {
+  min-height: 36px;
+  border-bottom: 2px solid transparent;
+  border-image: var(--miku-nav-line) 1;
+  font-family: var(--miku-font-display);
+}
+
+#article-container .highlight-tools::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  width: 44px;
+  height: 8px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #39c5bb 0 8px, transparent 8px 12px, #90ddea 12px 20px, transparent 20px 24px, #ffc4de 24px 32px, transparent 32px 36px, #ffdd90 36px 44px);
+  transform: translateY(-50%);
+}
+
+#article-container .highlight-tools .expand {
+  left: 62px;
+}
+
+#article-container .highlight-tools .code-lang {
+  left: 72px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+
+#article-container .highlight-tools .expand + .code-lang {
+  left: calc(62px + 2em);
+}
+
+/* 语法配色跟随日夜 */
+#article-container figure.highlight pre :is(.comment, .quote) {
+  color: var(--miku-hl-comment);
+}
+
+#article-container figure.highlight pre :is(.keyword, .selector-tag, .tag, .name) {
+  color: var(--miku-hl-keyword);
+}
+
+#article-container figure.highlight pre :is(.string, .regexp, .attribute, .symbol, .deletion) {
+  color: var(--miku-hl-string);
+}
+
+#article-container figure.highlight pre :is(.number, .literal, .constant, .params, .command) {
+  color: var(--miku-hl-number);
+}
+
+#article-container figure.highlight pre :is(.title, .function, .section, .addition) {
+  color: var(--miku-hl-title);
+}
+
+#article-container figure.highlight pre :is(.built_in, .type, .meta, .attr, .variable) {
+  color: var(--miku-hl-builtin);
 }
 
 table thead {
@@ -1291,8 +1588,27 @@ table thead {
 
 /* 版权框与标签 */
 #post .post-copyright {
+  margin-top: 48px;
+  padding: 22px 18px 12px;
   border: 1.5px solid var(--miku-line-soft);
   border-radius: var(--miku-radius-inner);
+  background: var(--miku-surface-2);
+}
+
+#post .post-copyright::after {
+  content: "CREDIT";
+  position: absolute;
+  top: -13px;
+  left: 16px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--miku-teal-ink);
+  color: var(--miku-surface);
+  font-family: var(--miku-font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 24px;
 }
 
 #post .post-copyright:hover {
@@ -1318,6 +1634,96 @@ table thead {
 
 #pagination.pagination-post {
   border-radius: var(--miku-radius-inner);
+}
+
+/* 上一篇 / 下一篇：PREV TRACK / NEXT TRACK */
+#pagination .pagination-info .label {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  opacity: 0.9;
+}
+
+#pagination .pagination-info .label::before {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--miku-yellow);
+  font-family: var(--miku-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+#pagination .prev-post .pagination-info .label::before {
+  content: "PREV TRACK";
+}
+
+#pagination .next-post .pagination-info .label::before {
+  content: "NEXT TRACK";
+}
+
+#pagination .pagination-info .next_info {
+  font-weight: 700;
+}
+
+/* 相关推荐 = ENCORE，评论 = CALL & RESPONSE */
+.relatedPosts > .headline,
+#comments .comment-head .comment-headline {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.relatedPosts > .headline {
+  display: flex;
+}
+
+.relatedPosts > .headline::before,
+#comments .comment-head .comment-headline::before {
+  order: 1;
+  letter-spacing: 0.08em;
+}
+
+.relatedPosts > .headline::before {
+  content: "ENCORE";
+}
+
+#comments .comment-head .comment-headline::before {
+  content: "CALL & RESPONSE";
+}
+
+.relatedPosts > .headline > i,
+#comments .comment-head .comment-headline > i {
+  order: 0;
+  align-self: center;
+  color: var(--miku-teal);
+}
+
+.relatedPosts > .headline > span,
+#comments .comment-head .comment-headline > span {
+  order: 2;
+  color: var(--miku-muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+/* 评论框 */
+#comments .commments-area {
+  border: 1.5px solid var(--miku-line-soft);
+  border-radius: var(--miku-radius-inner);
+}
+
+#comments .commments-area:focus-within {
+  border-color: var(--miku-teal);
+}
+
+#comments .commentsFormArea .submit {
+  padding: 0 22px;
+  border-radius: 999px;
+  font-family: var(--miku-font-display);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 2.4;
 }
 
 /* 评论切换 */
@@ -1397,6 +1803,27 @@ table thead {
 
   .miku-date__md {
     font-size: 26px;
+  }
+
+  #page-header.post-bg::after {
+    display: none;
+  }
+
+  #page-header #post-info .post-title::after {
+    margin-left: 0;
+  }
+
+  /* 手机上两行信息是连着排的，不做胶囊 */
+  #post-info #post-meta > div {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  #post-info #post-meta > .meta-secondline > .post-meta-separator:first-child {
+    display: inline-block;
   }
 
   #recent-posts > .recent-post-item > .recent-post-info > .content > a:last-child {
