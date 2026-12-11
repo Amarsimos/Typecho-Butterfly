@@ -28,6 +28,17 @@
   <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v3.3.0'); ?>">
   <!-- miku: 中文圆体（寒蝉全圆体，SIL OFL 1.1）。按字切片，只下载页面用到的部分；异步加载，不阻塞渲染 -->
   <link rel="stylesheet" href="https://<?php $this->options->jsdelivrLink() ?>/npm/@chinese-fonts/hcqyt@2.0.0/dist/ChillRoundFRegular/result.css" media="print" onload="this.media='all'">
+  <?php /* miku: 首页大图的样式放进 <head>。它原本只在首页模板里输出，开启 PJAX 后从其他页面跳回首页会丢图 */ ?>
+  <?php if (!empty($this->options->headerimg)): ?>
+  <style>
+    #page-header.full_page { background-image: url(<?php $this->options->headerimg(); ?>); }
+    <?php if (!empty($this->options->mobileHeaderImg)): ?>
+    @media screen and (max-width: 768px) {
+      #page-header.full_page { background-image: url(<?php $this->options->mobileHeaderImg(); ?>); }
+    }
+    <?php endif; ?>
+  </style>
+  <?php endif; ?>
   <!--魔改美化-->
   <?php if (!empty($this->options->beautifyBlock) && in_array('ShowBeautifyChange', $this->options->beautifyBlock)) : ?>
     <link rel="stylesheet" href="<?php $this->options->themeUrl('css/custom.css?v1.8.1'); ?>">
