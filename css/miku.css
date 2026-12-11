@@ -1,7 +1,9 @@
 /* ============================================================
- * Typecho-Butterfly-Miku — Magical Mirai Card & Stage Edition
- * Crisp JP Editorial / Exhibition Poster UI
+ * Typecho-Butterfly-Miku — 初音未来主题样式
+ * 目录：1 变量 / 2 基础 / 3 布局 / 4 组件 / 5 文章 / 6 特效 / 7 偏好
  * ============================================================ */
+
+/* ---------- 1. 变量 ---------- */
 
 :root {
   --miku-teal: #39c5bb;
@@ -46,21 +48,11 @@
   --text-highlight-color: #ffffff;
 }
 
-/* Stage Dot-Grid Background & Magical Mirai Typography */
+/* ---------- 2. 基础 ---------- */
 body {
-  font-family: 'M PLUS 1p', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--global-bg);
   background-image: radial-gradient(var(--miku-grid) 1.2px, transparent 1.2px);
   background-size: 22px 22px;
-}
-
-#site-title,
-#nav #site-name,
-#aside-content .card-info::before,
-#aside-content .card-info .site-data > a .length-num,
-#recent-posts > .recent-post-item .recent-post-info::after,
-#miku-live-hud {
-  font-family: 'Orbitron', 'M PLUS 1p', 'Noto Sans SC', sans-serif !important;
 }
 
 [data-theme="dark"] body {
@@ -86,28 +78,14 @@ body {
   background: transparent;
 }
 
-/* Top Reading Progress Laser */
-#miku-stage-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 9999;
-  width: 0%;
-  height: 3px;
-  background: var(--miku-teal);
-  box-shadow: 0 0 8px rgba(57, 197, 187, 0.7);
-  transition: width 0.08s linear;
-  pointer-events: none;
-}
-
-/* Sticky Hero Curtain Over + Live Soundwave Edge (GPU-friendly) */
+/* ---------- 3. 布局 ---------- */
+/* 首屏吸顶，正文像幕布一样上滑盖住它 */
 #page-header.full_page {
   position: sticky;
   top: 0;
   z-index: 1;
   border-bottom: none;
   overflow: hidden;
-  will-change: transform;
 }
 
 #page-header.full_page::after {
@@ -125,12 +103,22 @@ body {
   z-index: 2;
 }
 
+/* 滚动离开首屏时标题淡出，数值由 js/miku.js 写入 */
+#page-header.full_page #site-info,
+#page-header.full_page #scroll-down {
+  opacity: var(--hero-fade, 1);
+}
+
+#page-header.full_page.is-leaving #site-info,
+#page-header.full_page.is-leaving #scroll-down {
+  pointer-events: none;
+}
+
 #page-header.post-bg,
 #page-header.not-home-page {
   border-bottom: 2px solid var(--miku-teal);
 }
 
-/* Main Content Curtain sliding over Sticky Hero */
 #content-inner {
   position: relative;
   z-index: 2;
@@ -144,18 +132,7 @@ body {
   z-index: 2;
 }
 
-#miku-soundwave-edge {
-  position: absolute;
-  left: 0;
-  top: -54px;
-  width: 100%;
-  height: 56px;
-  display: block;
-  pointer-events: none;
-  z-index: 3;
-}
-
-/* Stage Scroll-Down Indicator */
+/* 首屏滚动提示 */
 #page-header #scroll-down {
   display: flex;
   flex-direction: column;
@@ -165,7 +142,6 @@ body {
 
 #page-header #scroll-down::before {
   content: "SCROLL";
-  font-family: 'Orbitron', sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.24em;
@@ -199,9 +175,8 @@ body {
   color: var(--miku-teal) !important;
 }
 
-/* ============================================================
- * 1. Article Cards — Magical Mirai Spotlight + 3D Tilt + Sheen
- * ============================================================ */
+/* ---------- 4. 组件 ---------- */
+/* 首页文章卡片 */
 #recent-posts > .recent-post-item {
   position: relative;
   border-radius: 3px !important;
@@ -209,32 +184,8 @@ body {
   border: 1.5px solid var(--miku-border-soft);
   box-shadow: var(--miku-hard-shadow) !important;
   overflow: hidden;
-  transform-style: preserve-3d;
-  will-change: transform;
-  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
-              box-shadow 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+  transition: box-shadow 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
               border-color 0.22s ease !important;
-}
-
-/* Mouse-following Stage Spotlight Layer */
-#recent-posts > .recent-post-item::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  opacity: 0;
-  background: radial-gradient(
-    320px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(57, 197, 187, 0.22),
-    rgba(225, 40, 133, 0.06) 45%,
-    transparent 70%
-  );
-  transition: opacity 0.25s ease;
-}
-
-#recent-posts > .recent-post-item:hover::before {
-  opacity: 1;
 }
 
 #recent-posts > .recent-post-item:hover {
@@ -242,44 +193,11 @@ body {
   box-shadow: var(--miku-hard-shadow-hover) !important;
 }
 
-/* Cover Image Laser Sheen Sweep */
-#recent-posts > .recent-post-item .post_cover {
-  position: relative;
-  overflow: hidden;
-}
-
-#recent-posts > .recent-post-item .post_cover::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -75%;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(
-    115deg,
-    transparent 0%,
-    rgba(57, 197, 187, 0.35) 50%,
-    transparent 100%
-  );
-  transform: skewX(-20deg);
-  pointer-events: none;
-}
-
-#recent-posts > .recent-post-item:hover .post_cover::after {
-  animation: mikuCoverSheen 0.65s ease-out forwards;
-}
-
-@keyframes mikuCoverSheen {
-  0% { left: -75%; }
-  100% { left: 135%; }
-}
-
-/* Pagination Stage Keys, Tag Cloud Badges & Post Copyright */
+/* 分页、标签云、版权框 */
 #pagination .page-number,
 #pagination .extend {
   border-radius: 2px !important;
   border: 1.5px solid var(--miku-border-soft);
-  font-family: 'Orbitron', monospace;
   font-weight: 700;
 }
 
@@ -405,9 +323,7 @@ body {
   box-shadow: var(--miku-hard-shadow) !important;
 }
 
-/* ============================================================
- * 2. Sidebar Cards — Venue Guide Panel Style
- * ============================================================ */
+/* 侧边栏卡片 */
 #aside-content .card-widget {
   position: relative;
   border-radius: 3px !important;
@@ -507,9 +423,7 @@ body {
   border-color: var(--miku-teal);
 }
 
-/* ============================================================
- * 3. Article Typography & Rightside Keys
- * ============================================================ */
+/* ---------- 5. 文章 ---------- */
 #article-container.post-content h2 {
   padding: 4px 0 6px 14px;
   border-left: 4px solid var(--miku-teal);
@@ -539,6 +453,7 @@ body {
   color: var(--miku-teal);
 }
 
+/* 右下角按钮与页脚 */
 #rightside > div > button,
 #rightside > div > a {
   border-radius: 2px;
@@ -564,88 +479,23 @@ body {
   border-top: 3px solid var(--miku-teal);
 }
 
-/* ============================================================
- * 4. Live Stage HUD (Bottom-Left)
- * ============================================================ */
-#miku-live-hud {
+/* ---------- 6. 特效 ---------- */
+/* 顶部阅读进度条，进度由 js/miku.js 写入 */
+#miku-stage-progress {
   position: fixed;
-  left: 16px;
-  bottom: 16px;
-  z-index: 99;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #e2e8f0;
-  background: rgba(11, 14, 20, 0.9);
-  border: 1px solid rgba(57, 197, 187, 0.45);
-  border-left: 3px solid var(--miku-teal);
-  border-radius: 2px;
-  backdrop-filter: blur(8px);
-  box-shadow: 3px 3px 0 rgba(57, 197, 187, 0.25);
-  user-select: none;
-}
-
-#miku-live-hud button {
-  background: transparent;
-  border: none;
-  color: inherit;
-  cursor: pointer;
-  padding: 2px 4px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font: inherit;
-}
-
-#miku-live-hud .hud-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--miku-magenta);
-  box-shadow: 0 0 6px var(--miku-magenta);
-}
-
-#miku-live-hud .hud-eq {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 12px;
-}
-
-#miku-live-hud .hud-eq span {
-  width: 2px;
-  height: 4px;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 3px;
   background: var(--miku-teal);
+  box-shadow: 0 0 8px rgba(57, 197, 187, 0.7);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
 }
 
-#miku-live-hud.is-playing .hud-eq span {
-  animation: mikuEqBounce 0.9s ease-in-out infinite;
-}
-#miku-live-hud.is-playing .hud-eq span:nth-child(2) { animation-delay: 0.15s; }
-#miku-live-hud.is-playing .hud-eq span:nth-child(3) { animation-delay: 0.3s; }
-#miku-live-hud.is-playing .hud-eq span:nth-child(4) { animation-delay: 0.45s; }
-#miku-live-hud.is-playing .hud-eq span:nth-child(5) { animation-delay: 0.2s; }
-
-@keyframes mikuEqBounce {
-  0%, 100% { height: 3px; }
-  50% { height: 12px; }
-}
-
-#miku-live-hud .hud-sep {
-  width: 1px;
-  height: 12px;
-  background: rgba(255, 255, 255, 0.18);
-}
-
-#miku-live-hud .hud-spark-btn.is-off {
-  opacity: 0.45;
-}
-
+/* 点击星芒 */
 .miku-stage-spark {
   position: fixed;
   width: 8px;
@@ -672,11 +522,16 @@ body {
   }
 }
 
-@media screen and (max-width: 768px) {
-  #miku-live-hud {
-    left: 10px;
-    bottom: 10px;
-    padding: 5px 8px;
-    font-size: 10px;
+/* ---------- 7. 偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  #recent-posts > .recent-post-item,
+  #recent-posts > .recent-post-item .recent-post-info::after,
+  #aside-content .card-widget,
+  #aside-content .card-tag-cloud a {
+    transition: none !important;
+  }
+
+  .miku-stage-spark {
+    display: none;
   }
 }
