@@ -26,6 +26,8 @@
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const progress = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
     if (progressBar) progressBar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
+    const corner = document.getElementById('rightside');
+    if (corner) corner.style.setProperty('--miku-p', progress.toFixed(3));
 
     const hero = document.querySelector('#page-header.full_page');
     if (hero) {

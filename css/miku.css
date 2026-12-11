@@ -56,12 +56,27 @@
   --miku-nav-line: linear-gradient(to right, #39c5bb, #90ddea 40%, #ffc4de 70%, #ffdd90);
   --miku-nav-ink: #0b7f79;
 
+  /* 三色点缀，首页卡片按顺序轮流使用 */
+  --miku-tint-1: #90ddea;
+  --miku-tint-2: #ffc4de;
+  --miku-tint-3: #ffdd90;
+  --miku-teal-shade: #2aaca3;
+
+  /* 首屏底部渐隐到的颜色，与正文背景顶部一致 */
+  --miku-hero-fade: #e6fbff;
+  --miku-hero-fade-mid: rgba(230, 251, 255, 0.4);
+  --miku-hero-hint: #0b7f79;
+
   /* 形状与字体 */
   --miku-radius: 16px;
   --miku-radius-inner: 10px;
   --miku-font-display: "Miku Display", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --miku-spark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E");
   --miku-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 50'%3E%3Cpath d='M36.7 29.6c4.4-2.5 4.4-6.7 0-9.2L4.1 1.6C-.2-.9-1.3.3 1.7 4.3l10.2 13.4c1.5 2 3.3 4.7 3.3 7.3s-1.8 5.3-3.3 7.3L1.7 45.7c-3 4-2 5.2 2.4 2.7z'/%3E%3C/svg%3E");
+  --miku-spark-teal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2339c5bb' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E");
+  --miku-tails: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 30'%3E%3Cpath d='M150 4c.5 5.6 3.4 8.5 9 9-5.6.5-8.5 3.4-9 9-.5-5.6-3.4-8.5-9-9 5.6-.5 8.5-3.4 9-9z'/%3E%3Crect x='126' y='8.5' width='9' height='9' rx='2'/%3E%3Crect x='165' y='8.5' width='9' height='9' rx='2'/%3E%3Cpath d='M126 9.5C90 2 40 6 0 27c44-13 90-14 126-10.5z'/%3E%3Cpath d='M121 19.5C97 20 70 23 46 29.5c26-3.5 51-6 75-7z'/%3E%3Cpath d='M174 9.5C210 2 260 6 300 27c-44-13-90-14-126-10.5z'/%3E%3Cpath d='M179 19.5C203 20 230 23 254 29.5c-26-3.5-51-6-75-7z'/%3E%3C/svg%3E");
+  --miku-twintail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-44 0 198 124'%3E%3Cpath d='M-7 27C-30 40-42 76-27 118-31 86-22 54 1 33Z'/%3E%3Cpath d='M117 27C140 40 152 76 137 118 141 86 132 54 109 33Z'/%3E%3C/svg%3E");
+  --miku-hairties: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-44 0 198 124'%3E%3Crect x='-10.5' y='14.5' width='15' height='15' rx='3' transform='rotate(-30 -3 22)'/%3E%3Crect x='105.5' y='14.5' width='15' height='15' rx='3' transform='rotate(30 113 22)'/%3E%3C/svg%3E");
 
   /* 接管 Butterfly 的颜色变量：这里只映射一次，日夜差异全部来自上面的 --miku-* */
   --global-bg: var(--miku-bg);
@@ -139,6 +154,16 @@
   --miku-nav-bg: linear-gradient(to bottom, rgba(0, 8, 33, 0.82), rgba(0, 8, 33, 0.96));
   --miku-nav-line: linear-gradient(to right, rgba(253, 253, 253, 0.9), rgba(253, 253, 253, 0.9));
   --miku-nav-ink: #fdfdfd;
+
+  --miku-tint-1: rgba(47, 227, 216, 0.4);
+  --miku-tint-2: rgba(255, 143, 203, 0.4);
+  --miku-tint-3: rgba(255, 233, 176, 0.36);
+  --miku-teal-shade: #1fb9b0;
+
+  --miku-hero-fade: #000821;
+  --miku-hero-fade-mid: rgba(0, 8, 33, 0.5);
+  --miku-hero-hint: #fdfdfd;
+  --miku-spark-teal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232fe3d8' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E");
 }
 
 /* ---------- 2. 基础 ---------- */
@@ -208,7 +233,9 @@ a:hover {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: rgba(0, 8, 33, var(--hero-dim, 0));
+  background:
+    linear-gradient(180deg, transparent calc(100% - 250px), var(--miku-hero-fade-mid) calc(100% - 110px), var(--miku-hero-fade) calc(100% - 6px)),
+    rgba(0, 8, 33, var(--hero-dim, 0));
   pointer-events: none;
 }
 
@@ -237,6 +264,85 @@ a:hover {
   font-weight: 500;
 }
 
+/* 首屏标题：大号展示字 + 葱绿底影，下面一条双马尾 */
+#page-header.full_page #site-info {
+  padding: 44px 24px 40px;
+  background: radial-gradient(ellipse min(46vw, 520px) 50% at 50% 50%, rgba(0, 8, 33, 0.44), rgba(0, 8, 33, 0.2) 60%, transparent 100%);
+  transform: translateY(-44px);
+}
+
+#page-header.full_page #site-title {
+  font-size: clamp(2rem, 5.2vw, 3.5rem);
+  line-height: 1.25;
+  text-shadow: 0 3px 0 rgba(11, 127, 121, 0.9), 0 0 28px rgba(0, 8, 33, 0.7), 0 0 4px rgba(0, 8, 33, 0.55);
+}
+
+#page-header.full_page #site-title::after {
+  content: "";
+  display: block;
+  width: min(300px, 72vw);
+  aspect-ratio: 10 / 1;
+  margin: 16px auto 0;
+  background: linear-gradient(90deg, #fff 0 41.7%, var(--miku-hero-tie, #ff5fae) 41.7% 45.3%, #fff 45.3% 54.7%, var(--miku-hero-tie, #ff5fae) 54.7% 58.3%, #fff 58.3%);
+  -webkit-mask: var(--miku-tails) center / contain no-repeat;
+  mask: var(--miku-tails) center / contain no-repeat;
+  filter: drop-shadow(0 1px 5px rgba(0, 8, 33, 0.55));
+}
+
+#page-header.full_page #site-subtitle {
+  margin-top: 10px;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  text-shadow: 0 0 14px rgba(0, 8, 33, 0.8), 0 1px 2px rgba(0, 8, 33, 0.6);
+}
+
+/* 标题两侧一大一小两颗 ✦ */
+#page-header.full_page #site-info::before,
+#page-header.full_page #site-info::after {
+  content: "";
+  position: absolute;
+  -webkit-mask: var(--miku-spark) center / contain no-repeat;
+  mask: var(--miku-spark) center / contain no-repeat;
+  pointer-events: none;
+  animation: mikuTwinkle 3.4s ease-in-out infinite;
+}
+
+#page-header.full_page #site-info::before {
+  top: -44px;
+  left: calc(50% - min(40vw, 340px));
+  width: 28px;
+  height: 28px;
+  background: #fff;
+}
+
+#page-header.full_page #site-info::after {
+  right: calc(50% - min(40vw, 340px));
+  bottom: 22px;
+  width: 18px;
+  height: 18px;
+  background: var(--miku-yellow);
+  animation-delay: -1.5s;
+}
+
+@keyframes mikuTwinkle {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  50% { opacity: 0.4; transform: scale(0.6) rotate(45deg); }
+}
+
+/* 左下角空心的 01 */
+#page-header.full_page #scroll-down::after {
+  content: "01";
+  position: absolute;
+  left: max(20px, 4vw);
+  bottom: 124px;
+  color: transparent;
+  font-family: var(--miku-font-display);
+  font-size: clamp(84px, 12vw, 176px);
+  font-weight: 700;
+  line-height: 0.8;
+  -webkit-text-stroke: 2px var(--miku-hero-tie, #ff5fae);
+  pointer-events: none;
+}
+
 #page-header #scroll-down {
   display: flex;
   flex-direction: column;
@@ -251,17 +357,34 @@ a:hover {
   font-weight: 600;
   letter-spacing: 0.28em;
   text-indent: 0.28em;
-  color: #fff;
+  color: var(--miku-hero-hint);
 }
 
 #page-header #scroll-down .scroll-down-effects {
-  color: #fff;
+  color: var(--miku-hero-hint);
+  text-shadow: none;
 }
 
 /* 导航：吸顶后是半透明白（夜间深蓝），底部一条彩线 */
 #nav .site-name {
   font-weight: 700;
   letter-spacing: 0.02em;
+}
+
+#nav .site-name::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  vertical-align: -1px;
+  background: currentColor;
+  -webkit-mask: var(--miku-spark) center / contain no-repeat;
+  mask: var(--miku-spark) center / contain no-repeat;
+}
+
+#page-header.nav-fixed #nav .site-name::before {
+  background: var(--miku-pink);
 }
 
 #nav .site-page {
@@ -343,13 +466,60 @@ a:hover {
 
 /* 页脚 */
 #footer {
-  border-top: 3px solid var(--miku-teal);
   background: var(--miku-footer);
 }
 
+/* 页脚上沿：百褶裙边。每个褶子左明右暗 */
 #footer::before,
 [data-theme="dark"] #footer::before {
-  display: none;
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 15px;
+  background: repeating-linear-gradient(90deg, var(--miku-teal) 0 9px, var(--miku-teal-shade) 9px 18px);
+  -webkit-mask:
+    linear-gradient(#000 0 0) 0 0 / 100% 6px no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) 0 6px / 18px 9px repeat-x;
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 100% 6px no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) 0 6px / 18px 9px repeat-x;
+}
+
+#footer-wrap {
+  padding-top: 52px;
+}
+
+/* 夜间：裙边下面是一片应援棒 */
+[data-theme="dark"] #footer::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background-image:
+    radial-gradient(2.2px 9px at 20px 34px, #2fe3d8 0 55%, transparent 100%),
+    radial-gradient(2px 8px at 70px 22px, #2fe3d8 0 55%, transparent 100%),
+    radial-gradient(2.2px 9px at 120px 40px, #ff8fcb 0 55%, transparent 100%),
+    radial-gradient(2px 8px at 44px 46px, #7fd7f0 0 55%, transparent 100%),
+    radial-gradient(2px 9px at 150px 28px, #ffe9b0 0 55%, transparent 100%),
+    radial-gradient(2.4px 10px at 96px 44px, #2fe3d8 0 55%, transparent 100%);
+  background-size: 173px 60px, 211px 60px, 257px 60px, 139px 60px, 331px 60px, 191px 60px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 0 4px rgba(47, 227, 216, 0.85));
+  pointer-events: none;
+  animation: mikuPenlight 1.2s ease-in-out infinite alternate;
+}
+
+[data-theme="dark"] #footer-wrap {
+  padding-top: 96px;
+}
+
+@keyframes mikuPenlight {
+  from { transform: translateY(2px); opacity: 0.7; }
+  to { transform: translateY(-3px); opacity: 1; }
 }
 
 #footer-wrap {
@@ -374,6 +544,130 @@ a:hover {
 #recent-posts > .recent-post-item:hover,
 #aside-content .card-widget:hover {
   border-color: var(--miku-teal);
+}
+
+/* 首页栏目标题：英文大字 + 中文小字 + 一条虚线 */
+#page-header.full_page ~ #content-inner > #recent-posts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-content: flex-start;
+}
+
+#page-header.full_page ~ #content-inner > #recent-posts > * {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+#page-header.full_page ~ #content-inner > #recent-posts::before {
+  content: "NEWS";
+  order: -2;
+  margin: 6px 0 18px 2px;
+  padding-left: 30px;
+  background: var(--miku-spark-teal) left 45% / 20px 20px no-repeat;
+  color: var(--miku-ink-strong);
+  font-family: var(--miku-font-display);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+#page-header.full_page ~ #content-inner > #recent-posts::after {
+  content: "最新文章";
+  order: -1;
+  flex: 1;
+  margin-left: 14px;
+  background: repeating-linear-gradient(90deg, var(--miku-teal-soft) 0 6px, transparent 6px 12px) 6.4em 58% / calc(100% - 6.4em) 2px no-repeat;
+  color: var(--miku-muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+/* 三色轮换：日期底下的荧光笔、星期胶囊、分类胶囊 */
+#recent-posts > .recent-post-item {
+  --card-tint: var(--miku-tint-1);
+  position: relative;
+}
+
+#recent-posts > .recent-post-item:nth-of-type(3n + 2) {
+  --card-tint: var(--miku-tint-2);
+}
+
+#recent-posts > .recent-post-item:nth-of-type(3n) {
+  --card-tint: var(--miku-tint-3);
+}
+
+/* 日期块，由 index.php 输出 */
+.miku-date {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 8px;
+  color: var(--miku-ink-strong);
+  font-family: var(--miku-font-display);
+  line-height: 1;
+}
+
+.miku-date__md {
+  padding: 0 3px;
+  background: linear-gradient(var(--card-tint), var(--card-tint)) 0 100% / 100% 42% no-repeat;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.miku-date__sub {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.miku-date__week {
+  padding: 2px 7px 2px 8px;
+  border-radius: 999px;
+  background: var(--card-tint);
+  text-transform: uppercase;
+}
+
+.miku-date__year {
+  padding-left: 2px;
+  color: var(--miku-muted);
+}
+
+/* 置顶：左上角的 PICK UP 01 */
+#recent-posts {
+  counter-reset: miku-pick;
+}
+
+#recent-posts > .recent-post-item:has(.article-meta-wrap .sticky) {
+  counter-increment: miku-pick;
+}
+
+#recent-posts > .recent-post-item:has(.article-meta-wrap .sticky)::before {
+  content: "PICK UP " counter(miku-pick, decimal-leading-zero);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  padding: 0 16px 0 14px;
+  border-radius: 0 0 14px 0;
+  background: var(--miku-pink);
+  color: var(--miku-surface);
+  font-family: var(--miku-font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 26px;
+}
+
+#recent-posts > .recent-post-item > .recent-post-info > .article-meta-wrap > .article-meta:has(> .sticky) {
+  display: none;
 }
 
 /* 正文容器太大，悬停不做任何变化 */
@@ -424,6 +718,7 @@ a:hover {
 }
 
 /* 卡片上只留：日期、分类、评论、阅读量，并且每一项不拆行 */
+#recent-posts > .recent-post-item > .recent-post-info > .miku-date ~ .article-meta-wrap > .post-meta-date,
 #recent-posts > .recent-post-item > .recent-post-info > .article-meta-wrap > .post-meta-date ~ .post-meta-date,
 #recent-posts > .recent-post-item > .recent-post-info > .article-meta-wrap > .article-meta:has(> .fa-pen-nib),
 #recent-posts > .recent-post-item > .recent-post-info > .article-meta-wrap .article-meta-label {
@@ -441,8 +736,8 @@ a:hover {
   display: inline-block;
   padding: 0 10px;
   border-radius: 999px;
-  background: var(--miku-teal-wash);
-  color: var(--miku-teal-ink);
+  background: var(--card-tint);
+  color: var(--miku-ink-strong);
   font-weight: 600;
   line-height: 1.7;
 }
@@ -527,6 +822,53 @@ a:hover {
   color: var(--miku-pink);
 }
 
+/* 双语标题：英文在前，中文缩成小字 */
+#aside-content .card-announcement { --miku-label: "NOTICE"; }
+#aside-content .card-recent-post { --miku-label: "LATEST"; }
+#aside-content #card-newest-comments { --miku-label: "COMMENTS"; }
+#aside-content .card-categories { --miku-label: "CATEGORY"; }
+#aside-content .card-tags { --miku-label: "TAGS"; }
+#aside-content .card-archives { --miku-label: "SETLIST"; }
+#aside-content .card-webinfo { --miku-label: "INFO"; }
+#aside-content #card-toc { --miku-label: "CONTENTS"; }
+
+#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc) > .item-headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+}
+
+#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc) > .item-headline::before {
+  content: var(--miku-label);
+  order: 1;
+  font-family: var(--miku-font-display);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+}
+
+#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc) > .item-headline > * {
+  order: 3;
+}
+
+#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc) > .item-headline > i:first-child {
+  order: 0;
+  align-self: center;
+}
+
+#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc) > .item-headline > span:first-of-type {
+  order: 2;
+  margin-left: 0;
+  color: var(--miku-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+#aside-content #card-toc > .item-headline > .toc-percentage {
+  margin-left: auto;
+}
+
 /* 重点卡片：双线框 + 右上角 ✦ */
 #aside-content .card-info,
 #aside-content .card-announcement {
@@ -557,12 +899,65 @@ a:hover {
 }
 
 #aside-content .card-info .avatar-img {
+  position: relative;
+  overflow: visible;
   margin-top: 6px;
   box-shadow: 0 0 0 4px var(--miku-surface), 0 0 0 6px var(--miku-teal);
 }
 
+#aside-content .card-info .avatar-img img {
+  border-radius: 50%;
+}
+
+/* 头像 = 初音的剪影：两侧品红发饰 + 垂下来的双马尾 */
+#aside-content .card-info .avatar-img::before,
+#aside-content .card-info .avatar-img::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -44px;
+  width: 198px;
+  height: 124px;
+  pointer-events: none;
+}
+
+#aside-content .card-info .avatar-img::before {
+  background: var(--miku-teal);
+  -webkit-mask: var(--miku-twintail) center / contain no-repeat;
+  mask: var(--miku-twintail) center / contain no-repeat;
+}
+
+#aside-content .card-info .avatar-img::after {
+  background: var(--miku-pink);
+  -webkit-mask: var(--miku-hairties) center / contain no-repeat;
+  mask: var(--miku-hairties) center / contain no-repeat;
+}
+
+/* 头像右下角的 01 */
+#aside-content .card-info .card-info-avatar {
+  position: relative;
+}
+
+#aside-content .card-info .card-info-avatar::after {
+  content: "01";
+  position: absolute;
+  top: 88px;
+  left: calc(50% + 26px);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--miku-pink);
+  box-shadow: 0 0 0 3px var(--miku-surface);
+  color: var(--miku-surface);
+  font-family: var(--miku-font-display);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 30px;
+  text-align: center;
+}
+
 #aside-content .card-info .author-info__name {
-  margin-top: 10px;
+  margin-top: 18px;
   color: var(--miku-ink-strong);
   font-weight: 700;
 }
@@ -735,6 +1130,23 @@ a:hover {
 #rightside #go-up .scroll-percent {
   font-family: var(--miku-font-display);
   font-weight: 700;
+}
+
+/* 回到顶部按钮外面一圈阅读进度，--miku-p 由 js/miku.js 写入 */
+#rightside #go-up {
+  position: relative;
+  margin-top: 4px;
+}
+
+#rightside #go-up::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: conic-gradient(var(--miku-pink) calc(var(--miku-p, 0) * 1turn), var(--miku-teal-soft) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  pointer-events: none;
 }
 
 /* 搜索弹窗 */
@@ -975,6 +1387,18 @@ table thead {
     padding-bottom: 52px;
   }
 
+  #page-header.full_page #scroll-down::after {
+    bottom: 96px;
+  }
+
+  #page-header.full_page ~ #content-inner > #recent-posts::before {
+    font-size: 28px;
+  }
+
+  .miku-date__md {
+    font-size: 26px;
+  }
+
   #recent-posts > .recent-post-item > .recent-post-info > .content > a:last-child {
     right: 20px;
     bottom: 16px;
@@ -992,5 +1416,11 @@ table thead {
 
   .miku-stage-spark {
     display: none;
+  }
+
+  #page-header.full_page #site-info::before,
+  #page-header.full_page #site-info::after,
+  [data-theme="dark"] #footer::after {
+    animation: none;
   }
 }
