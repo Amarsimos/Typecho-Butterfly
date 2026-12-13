@@ -1,5 +1,6 @@
 (function () {
     var sectionMap = [
+        { id: 'miku', title: '初音未来主题', desc: '首页大图、首屏标题位置、中文字体，以及各项初音未来装饰和特效的开关。', selector: '#miku' }, // miku
         { id: 'cids', title: '文章置顶及公共部分', desc: '集中管理置顶文章、静态资源、外链行为、基础展示和常用站点信息。', selector: '#cids' },
         { id: 'pjax', title: 'PJAX 设置', desc: '处理页面无刷新切换与 PJAX 回调逻辑。', selector: '#pjax' },
         { id: 'friends', title: '友情链接设置', desc: '配置友链来源模式、友链内容和懒加载占位图。', selector: '#friends' },

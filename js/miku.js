@@ -52,7 +52,8 @@
 
   /* Click sparks. Off when the visitor prefers reduced motion or has switched them off. */
   document.addEventListener('click', (e) => {
-    if (reduceMotion.matches || readSetting('miku_stage_spark', 'on') === 'off') return;
+    const switchedOff = (document.documentElement.getAttribute('data-miku-off') || '').split(' ');
+    if (reduceMotion.matches || switchedOff.indexOf('spark') !== -1 || readSetting('miku_stage_spark', 'on') === 'off') return;
     for (let i = 0; i < 4; i++) {
       const spark = document.createElement('span');
       spark.className = 'miku-stage-spark' + (i === 3 ? ' is-accent' : '');

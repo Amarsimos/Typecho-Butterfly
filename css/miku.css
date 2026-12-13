@@ -393,6 +393,47 @@ h6,
   pointer-events: none;
 }
 
+/* 标题放左下角（后台默认）：让出画面中心，不加暗角；空心 01 换到右下角 */
+[data-miku-title="corner"] #page-header.full_page #site-info {
+  top: auto;
+  bottom: 236px;
+  width: auto;
+  max-width: min(64vw, 780px);
+  padding: 0 0 0 max(24px, 5vw);
+  background: none;
+  transform: none;
+}
+
+[data-miku-title="corner"] #page-header.full_page #site-title,
+[data-miku-title="corner"] #page-header.full_page #site-subtitle {
+  text-align: left;
+}
+
+[data-miku-title="corner"] #page-header.full_page #site-title {
+  font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+  text-shadow: 0 3px 0 rgba(11, 127, 121, 0.9), 0 0 22px rgba(0, 8, 33, 0.85), 0 0 5px rgba(0, 8, 33, 0.7);
+}
+
+[data-miku-title="corner"] #page-header.full_page #site-title::after {
+  margin-right: 0;
+  margin-left: 0;
+}
+
+[data-miku-title="corner"] #page-header.full_page #site-info::before {
+  top: -42px;
+  left: max(24px, 5vw);
+}
+
+[data-miku-title="corner"] #page-header.full_page #site-info::after {
+  right: -36px;
+  bottom: 34px;
+}
+
+[data-miku-title="corner"] #page-header.full_page #scroll-down::after {
+  right: max(20px, 4vw);
+  left: auto;
+}
+
 #page-header #scroll-down {
   display: flex;
   flex-direction: column;
@@ -1788,9 +1829,72 @@ table thead {
 }
 
 /* ---------- 7. 偏好 ---------- */
+/* 后台「初音未来主题」里关掉的功能。<html data-miku-off="..."> 由 includes/header_com.php 输出 */
+[data-miku-off~="herodeco"] #page-header.full_page #site-info::before,
+[data-miku-off~="herodeco"] #page-header.full_page #site-info::after,
+[data-miku-off~="herodeco"] #page-header.full_page #scroll-down::after,
+[data-miku-off~="twintail"] #aside-content .card-info .avatar-img::before,
+[data-miku-off~="twintail"] #aside-content .card-info .avatar-img::after,
+[data-miku-off~="twintail"] #aside-content .card-info .card-info-avatar::after,
+[data-miku-off~="penlight"][data-theme="dark"] #footer::after,
+[data-miku-off~="progress"] #miku-stage-progress,
+[data-miku-off~="progress"] #rightside #go-up::before,
+[data-miku-off~="h2num"] #article-container.post-content h2::before,
+[data-miku-off~="labels"] #page-header.full_page ~ #content-inner > #recent-posts::before,
+[data-miku-off~="labels"] #page-header.full_page ~ #content-inner > #recent-posts::after,
+[data-miku-off~="labels"] #aside-content .card-widget > .item-headline::before,
+[data-miku-off~="labels"] #post .post-copyright::after,
+[data-miku-off~="labels"] #pagination .pagination-info .label::before,
+[data-miku-off~="labels"] .relatedPosts > .headline::before,
+[data-miku-off~="labels"] #comments .comment-head .comment-headline::before {
+  display: none;
+}
+
+[data-miku-off~="penlight"][data-theme="dark"] #footer-wrap {
+  padding-top: 52px;
+}
+
+[data-miku-off~="labels"] #aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc) > .item-headline > span:first-of-type,
+[data-miku-off~="labels"] .relatedPosts > .headline > span,
+[data-miku-off~="labels"] #comments .comment-head .comment-headline > span {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+}
+
+[data-miku-off~="labels"] #pagination .pagination-info .label {
+  font-size: 14px;
+  letter-spacing: normal;
+}
+
+[data-miku-off~="labels"] #post .post-copyright {
+  margin-top: 40px;
+  padding-top: 12px;
+}
+
+[data-miku-off~="labels"] #recent-posts > .recent-post-item > .recent-post-info > .content > a:last-child::before {
+  content: "阅读全文";
+  letter-spacing: 0.06em;
+}
+
+[data-miku-off~="labels"] #recent-posts > .recent-post-item:has(.article-meta-wrap .sticky)::before {
+  content: "置顶 " counter(miku-pick, decimal-leading-zero);
+}
+
 @media screen and (max-width: 768px) {
   #recent-posts > .recent-post-item > .recent-post-info {
     padding-bottom: 52px;
+  }
+
+  [data-miku-title="corner"] #page-header.full_page #site-info {
+    bottom: 200px;
+    max-width: 90vw;
+    padding-left: 22px;
+  }
+
+  [data-miku-title="corner"] #page-header.full_page #site-info::after {
+    right: -6px;
   }
 
   #page-header.full_page #scroll-down::after {

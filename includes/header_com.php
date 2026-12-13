@@ -4,7 +4,20 @@
   <?php $this->need('public/defend.php'); ?>
 <?php endif; ?>
 <!DOCTYPE HTML>
-<html data-theme="light" class="">
+<?php
+/* miku: 后台「初音未来主题」的选项。关掉的功能写到 <html> 上，供 css/miku.css 和 js/miku.js 判断 */
+$mikuOff = array();
+foreach (array('mikuHeroDeco' => 'herodeco', 'mikuLabels' => 'labels', 'mikuH2Number' => 'h2num', 'mikuTwintail' => 'twintail', 'mikuPenlight' => 'penlight', 'mikuProgress' => 'progress', 'mikuSpark' => 'spark') as $mikuKey => $mikuFlag) {
+    if ($this->options->$mikuKey === 'off') $mikuOff[] = $mikuFlag;
+}
+$mikuTitlePos = $this->options->mikuTitlePos === 'center' ? 'center' : 'corner';
+$mikuHeroDay = trim((string) $this->options->mikuHeroDay) !== '' ? trim((string) $this->options->mikuHeroDay) : (string) $this->options->headerimg;
+$mikuHeroNight = trim((string) $this->options->mikuHeroNight) !== '' ? trim((string) $this->options->mikuHeroNight) : $mikuHeroDay;
+$mikuCssUrl = function ($url) {
+    return "url('" . str_replace(array('\\', "'", '<', "\n", "\r"), array('%5C', '%27', '%3C', '', ''), (string) $url) . "')";
+};
+?>
+<html data-theme="light" class="" data-miku-title="<?php echo $mikuTitlePos; ?>" data-miku-off="<?php echo implode(' ', $mikuOff); ?>">
 
 <head>
   <meta content="always" name="referrer">
@@ -25,16 +38,20 @@
   <!--<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/justifiedGallery/dist/css/justifiedGallery.min.css">-->
   <link rel="stylesheet" href="<?php $this->options->themeUrl('index.css?v1.7.3'); ?>">
   <link rel="stylesheet" href="<?php $this->options->themeUrl('css/style.css?v1.8.2'); ?>">
-  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v3.3.0'); ?>">
+  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v3.4.1'); ?>">
+  <?php if ($this->options->mikuFontCjk !== 'off'): ?>
   <!-- miku: 中文圆体（寒蝉全圆体，SIL OFL 1.1）。按字切片，只下载页面用到的部分；异步加载，不阻塞渲染 -->
   <link rel="stylesheet" href="https://<?php $this->options->jsdelivrLink() ?>/npm/@chinese-fonts/hcqyt@2.0.0/dist/ChillRoundFRegular/result.css" media="print" onload="this.media='all'">
+  <?php endif; ?>
   <?php /* miku: 首页大图的样式放进 <head>。它原本只在首页模板里输出，开启 PJAX 后从其他页面跳回首页会丢图 */ ?>
-  <?php if (!empty($this->options->headerimg)): ?>
+  <?php if ($mikuHeroDay !== ''): ?>
   <style>
-    #page-header.full_page { background-image: url(<?php $this->options->headerimg(); ?>); }
+    #page-header.full_page { background-image: <?php echo $mikuCssUrl($mikuHeroDay); ?>; }
+    [data-theme="dark"] #page-header.full_page { background-image: <?php echo $mikuCssUrl($mikuHeroNight); ?>; }
     <?php if (!empty($this->options->mobileHeaderImg)): ?>
     @media screen and (max-width: 768px) {
-      #page-header.full_page { background-image: url(<?php $this->options->mobileHeaderImg(); ?>); }
+      #page-header.full_page,
+      [data-theme="dark"] #page-header.full_page { background-image: <?php echo $mikuCssUrl($this->options->mobileHeaderImg); ?>; }
     }
     <?php endif; ?>
   </style>
