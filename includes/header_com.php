@@ -38,7 +38,7 @@ $mikuCssUrl = function ($url) {
   <!--<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/justifiedGallery/dist/css/justifiedGallery.min.css">-->
   <link rel="stylesheet" href="<?php $this->options->themeUrl('index.css?v1.7.3'); ?>">
   <link rel="stylesheet" href="<?php $this->options->themeUrl('css/style.css?v1.8.2'); ?>">
-  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v3.4.1'); ?>">
+  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v3.6.0'); ?>">
   <?php if ($this->options->mikuFontCjk !== 'off'): ?>
   <!-- miku: 中文圆体（寒蝉全圆体，SIL OFL 1.1）。按字切片，只下载页面用到的部分；异步加载，不阻塞渲染 -->
   <link rel="stylesheet" href="https://<?php $this->options->jsdelivrLink() ?>/npm/@chinese-fonts/hcqyt@2.0.0/dist/ChillRoundFRegular/result.css" media="print" onload="this.media='all'">
@@ -48,6 +48,8 @@ $mikuCssUrl = function ($url) {
   <style>
     #page-header.full_page { background-image: <?php echo $mikuCssUrl($mikuHeroDay); ?>; }
     [data-theme="dark"] #page-header.full_page { background-image: <?php echo $mikuCssUrl($mikuHeroNight); ?>; }
+    .error404 #error-wrap .error-content .error-img { background-image: <?php echo $mikuCssUrl($mikuHeroDay); ?>; }
+    [data-theme="dark"] .error404 #error-wrap .error-content .error-img { background-image: <?php echo $mikuCssUrl($mikuHeroNight); ?>; }
     <?php if (!empty($this->options->mobileHeaderImg)): ?>
     @media screen and (max-width: 768px) {
       #page-header.full_page,

@@ -23,6 +23,8 @@
 						</div>
 					<?php endif ?>
 					<div class="recent-post-info<?php echo noCover($this) ? '' : ' no-cover'; ?>">
+						<?php /* miku: date block. Not a <time>: the theme script turns those into relative dates */ ?>
+						<div class="miku-date"><span class="miku-date__md"><?php $this->date('m.d'); ?></span><span class="miku-date__sub"><span class="miku-date__week"><?php $this->date('D'); ?></span><span class="miku-date__year"><?php $this->date('Y'); ?></span></span></div>
 						<a class="article-title" href="<?php $this->permalink(); ?>"><?php $this->title(); ?></a>
 						<div class="article-meta-wrap">
 							<?php $this->sticky(); ?>
