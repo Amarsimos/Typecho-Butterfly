@@ -29,8 +29,13 @@
               <span class="word-count"><?php echo $post_info['total_length']; ?></span>
               <span class="post-meta-separator">|</span>
               <i class="far fa-clock fa-fw post-meta-icon"></i>
+              <?php if ($this->options->mikuTrackLen !== 'off') : /* miku: 阅读时长写成曲长 */ ?>
+              <span class="post-meta-label">TRACK LENGTH</span>
+              <span class="miku-track-len"><?php echo mikuTrackLength($this->text); ?></span>
+              <?php else : ?>
               <span class="post-meta-label">阅读时长:</span>
               <span><?php echo $post_info['reading_time']; ?>分钟</span>
+              <?php endif; ?>
               <span class="post-meta-separator">|</span>
               <span class="post-meta-pv-cv"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><?php echo $post_info['views'] ?></span></span>
                </div>

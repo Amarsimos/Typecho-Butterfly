@@ -5,9 +5,10 @@
 <?php endif; ?>
 <!DOCTYPE HTML>
 <?php
+require_once __DIR__ . '/miku_functions.php';
 /* miku: 后台「初音未来主题」的选项。关掉的功能写到 <html> 上，供 css/miku.css 和 js/miku.js 判断 */
 $mikuOff = array();
-foreach (array('mikuHeroDeco' => 'herodeco', 'mikuLabels' => 'labels', 'mikuH2Number' => 'h2num', 'mikuTwintail' => 'twintail', 'mikuPenlight' => 'penlight', 'mikuOshi' => 'oshi', 'mikuLoading' => 'loading', 'mikuProgress' => 'progress', 'mikuSpark' => 'spark', 'mikuEgg' => 'egg') as $mikuKey => $mikuFlag) {
+foreach (array('mikuHeroDeco' => 'herodeco', 'mikuLabels' => 'labels', 'mikuH2Number' => 'h2num', 'mikuTwintail' => 'twintail', 'mikuPenlight' => 'penlight', 'mikuOshi' => 'oshi', 'mikuTrackLen' => 'tracklen', 'mikuLoading' => 'loading', 'mikuProgress' => 'progress', 'mikuSpark' => 'spark', 'mikuEgg' => 'egg') as $mikuKey => $mikuFlag) {
     if ($this->options->$mikuKey === 'off') $mikuOff[] = $mikuFlag;
 }
 $mikuTitlePos = $this->options->mikuTitlePos === 'center' ? 'center' : 'corner';
@@ -70,7 +71,7 @@ $mikuCssUrl = function ($url) {
   <!--<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/justifiedGallery/dist/css/justifiedGallery.min.css">-->
   <link rel="stylesheet" href="<?php $this->options->themeUrl('index.css?v1.7.3'); ?>">
   <link rel="stylesheet" href="<?php $this->options->themeUrl('css/style.css?v1.8.2'); ?>">
-  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v3.18.2'); ?>">
+  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v3.19.0'); ?>">
   <?php /* miku: 文章页样式。文章和独立页面同步加载；其他页面异步加载，PJAX 切到文章时已经在缓存里 */ ?>
   <?php if ($this->is('single')) : ?>
   <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-post.css?v1.1.2'); ?>">

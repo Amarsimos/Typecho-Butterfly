@@ -90,6 +90,12 @@ $mikuLoading = new Typecho_Widget_Helper_Form_Element_Select(
 );
 $form->addInput($mikuLoading->multiMode());
 
+$mikuTrackLen = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuTrackLen', $mikuSwitch, 'on', '阅读时长写成曲长',
+    '首页文章卡片的日期旁边、文章页头的「阅读时长」改成歌曲时长的写法，例如 ♪ 03:12（中文按每分钟 400 字估算）。'
+);
+$form->addInput($mikuTrackLen->multiMode());
+
 $mikuOshi = new Typecho_Widget_Helper_Form_Element_Select(
     'mikuOshi', $mikuSwitch, 'on', '应援色切换',
     '右下角齿轮菜单里多一个应援棒按钮，访客可以在初音ミク、鏡音リン、鏡音レン、巡音ルカ、KAITO、MEIKO 六种代表色之间切换全站主色，选择记在访客自己的浏览器里。'

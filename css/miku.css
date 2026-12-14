@@ -2532,6 +2532,26 @@ html.miku-loading::after {
   background: rgba(0, 8, 33, 0.86);
 }
 
+/* 曲长：首页卡片日期块右侧的 ♪ 03:12 */
+.miku-date__len {
+  align-self: center;
+  margin-left: 4px;
+  padding: 2px 10px 2px 8px;
+  border: 1.5px solid var(--miku-line-soft);
+  border-radius: 999px;
+  color: var(--miku-muted);
+  font-family: var(--miku-font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.miku-date__len::before {
+  content: "♪ ";
+  color: var(--miku-pink);
+}
+
 /* ---------- 季节皮肤 ----------
  * <head> 里的脚本按日期写 <html data-season="snow|sakura">（后台「季节皮肤」）。只换底色和装饰，主色和应援色不动。
  * 飘落层是 js/miku.js 插入的 #miku-season：两层平铺的雪花 / 花瓣用 transform 循环下落，不占布局、不挡点击。 */
