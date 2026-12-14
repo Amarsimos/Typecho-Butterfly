@@ -2158,6 +2158,110 @@ html.miku-loading::after {
   to { transform: rotate(360deg); }
 }
 
+/* ---------- 轻量动效（js/miku.js）----------
+ * 都是 0.15–0.5 秒的一次性动画，播完不留 transform；减少动态效果时整段不生效（见下方 media）。 */
+
+/* 切页：旧内容淡出，新内容淡入上浮，侧边栏卡片依次淡入。侧边栏只动透明度，免得 transform 影响里面固定定位的目录 */
+html.miku-leaving #content-inner,
+html.miku-leaving #page-header :is(#site-info, #post-info, #page-site-info) {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+html.miku-entering #content-inner > :not(#aside-content),
+html.miku-entering #page-header :is(#site-info, #post-info, #page-site-info) {
+  animation: mikuEnterUp 0.38s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+}
+
+html.miku-entering #aside-content > *,
+html.miku-entering #aside-content .sticky_layout > * {
+  animation: mikuEnterFade 0.4s ease backwards;
+}
+
+html.miku-entering #aside-content > :nth-child(2) { animation-delay: 0.06s; }
+html.miku-entering #aside-content > :nth-child(3) { animation-delay: 0.12s; }
+html.miku-entering #aside-content > :nth-child(4) { animation-delay: 0.18s; }
+html.miku-entering #aside-content > :nth-child(n + 5) { animation-delay: 0.24s; }
+
+@keyframes mikuEnterUp {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+@keyframes mikuEnterFade {
+  from { opacity: 0; }
+}
+
+/* 滚动浮现 */
+#body-wrap .miku-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+#body-wrap .miku-reveal.is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+@media print {
+  #body-wrap .miku-reveal { opacity: 1; transform: none; }
+}
+
+/* 日夜切换：关掉默认的交叉淡化，只留 js 里的圆形扩散 */
+html.miku-themefx::view-transition-old(root),
+html.miku-themefx::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* 切页进度条：原版是蓝色，改成 2px 的三色细条（nprogress.css 在页脚才加载，所以多加一个 html 提高优先级） */
+html #nprogress .bar {
+  height: 2px;
+  background: linear-gradient(90deg, var(--miku-teal), var(--miku-pink), var(--miku-yellow));
+}
+
+html #nprogress .peg {
+  box-shadow: 0 0 10px var(--miku-teal), 0 0 5px var(--miku-teal);
+}
+
+html #nprogress .spinner-icon {
+  border-top-color: var(--miku-teal);
+  border-left-color: var(--miku-pink);
+}
+
+/* 微交互：按下时轻轻缩一下 */
+:is(#rightside button, #nav .site-page, .reward-button, .tag-cloud-list a, .post-meta__tags, #pagination :is(a, .page-number), .button--animated, .btn-beautify):active {
+  transform: scale(0.96);
+}
+
+/* 导航下划线从中间向两边展开 */
+#nav .site-page:not(.child)::after {
+  left: 50%;
+  translate: -50% 0;
+}
+
+/* 头像悬停：双马尾轻轻摆一下 */
+#aside-content .card-info .avatar-img:hover::before {
+  transform-origin: 50% 18%;
+  animation: mikuSway 0.9s ease-in-out;
+}
+
+@keyframes mikuSway {
+  30% { transform: rotate(4deg); }
+  65% { transform: rotate(-3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.miku-entering *,
+  html.miku-entering #page-header *,
+  #aside-content .card-info .avatar-img:hover::before {
+    animation: none !important;
+  }
+
+  html.miku-leaving #content-inner { opacity: 1; }
+  #body-wrap .miku-reveal { opacity: 1; transform: none; }
+}
+
 /* ---------- 切页转场（js/miku.js）----------
  * 三条斜色带：先进场的在最下面，最后盖上来的是主色；退场时主色先走，露出粉、黄两条，像三色彩条横扫过去。
  * 在加载画面之下（z-index 99990 < 100000），切页慢时「NOW LOADING」照常盖在上面。 */

@@ -90,11 +90,25 @@ $mikuLoading = new Typecho_Widget_Helper_Form_Element_Select(
 );
 $form->addInput($mikuLoading->multiMode());
 
-$mikuWipe = new Typecho_Widget_Helper_Form_Element_Select(
-    'mikuWipe', $mikuSwitch, 'on', '切页转场',
-    '开启 PJAX 时，切换页面会有黄、粉、主色三条斜色带横扫过去（主色跟着应援色走）。访客系统开了「减少动态效果」时不播放；没开 PJAX 时没有效果。'
+$mikuTransition = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuTransition',
+    array('light' => '轻量（默认）', 'wipe' => '三色彩条', 'off' => '关闭'),
+    'light', '切页转场',
+    '开启 PJAX 时切换页面的效果。轻量：旧内容淡出，新内容淡入上浮，不遮挡屏幕；三色彩条：黄、粉、主色三条斜色带横扫全屏。访客系统开了「减少动态效果」时都不播放；没开 PJAX 时没有效果。'
 );
-$form->addInput($mikuWipe->multiMode());
+$form->addInput($mikuTransition->multiMode());
+
+$mikuReveal = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuReveal', $mikuSwitch, 'on', '滚动浮现',
+    '文章卡片、侧边栏卡片、归档条目第一次滚进视野时轻轻淡入上浮，每张只播一次；打开页面时已经在屏幕里的不播。'
+);
+$form->addInput($mikuReveal->multiMode());
+
+$mikuThemeFx = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuThemeFx', $mikuSwitch, 'on', '日夜切换动画',
+    '点右下角的日夜按钮时，新配色从按钮位置圆形扩散到全屏（0.5 秒）。用浏览器自带的视图过渡，不支持的浏览器照旧直接切换。'
+);
+$form->addInput($mikuThemeFx->multiMode());
 
 $mikuTrackLen = new Typecho_Widget_Helper_Form_Element_Select(
     'mikuTrackLen', $mikuSwitch, 'on', '阅读时长写成曲长',

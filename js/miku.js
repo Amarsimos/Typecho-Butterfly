@@ -394,11 +394,11 @@
     document.addEventListener('pjax:send', close);
   }
 
-  /* ---------- 切页转场 ----------
+  /* ---------- 切页转场：三色彩条（后台「切页转场」选「三色彩条」时）----------
    * PJAX 切页时，三条斜色带（黄、粉、主色）从左扫进来盖住旧页面，新页面到了再从右边扫出去。
    * 主色那条跟着应援色走。系统开了「减少动态效果」时不播放；后台可关。 */
   {
-    const wipeOff = () => (document.documentElement.getAttribute('data-miku-off') || '').split(' ').includes('wipe');
+    const wipeOff = () => document.documentElement.getAttribute('data-miku-transition') !== 'wipe';
     let wipe = null;
     let timer = 0;
     document.addEventListener('pjax:send', () => {
@@ -421,6 +421,89 @@
     };
     document.addEventListener('pjax:complete', out);
     document.addEventListener('pjax:error', out);
+  }
+
+  const flagOff = (flag) => (document.documentElement.getAttribute('data-miku-off') || '').split(' ').includes(flag);
+
+  /* ---------- 切页转场：轻量（默认）----------
+   * 切页时旧内容 0.15 秒淡出，新内容淡入上浮（css/miku.css「轻量动效」）。只加减 <html> 上的两个 class。 */
+  {
+    const root = document.documentElement;
+    const light = () => root.getAttribute('data-miku-transition') === 'light' && !reduceMotion.matches;
+    let timer = 0;
+    document.addEventListener('pjax:send', () => {
+      if (!light()) return;
+      clearTimeout(timer);
+      root.classList.remove('miku-entering');
+      root.classList.add('miku-leaving');
+    });
+    const enter = () => {
+      if (!root.classList.contains('miku-leaving')) return;
+      root.classList.remove('miku-leaving');
+      void root.offsetWidth; /* restart the entrance animation */
+      root.classList.add('miku-entering');
+      timer = setTimeout(() => root.classList.remove('miku-entering'), 900);
+    };
+    document.addEventListener('pjax:complete', enter);
+    document.addEventListener('pjax:error', enter);
+  }
+
+  /* ---------- 滚动浮现 ----------
+   * 屏幕以下的卡片先藏起来，第一次滚进视野时淡入上浮，播完就把 class 去掉，不留 transform。 */
+  if ('IntersectionObserver' in window) {
+    const REVEAL = '#recent-posts > .recent-post-item, #aside-content .card-widget, .article-sort-item, .category-lists li, .flink-list > *';
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        io.unobserve(el);
+        el.classList.add('is-in');
+        setTimeout(() => el.classList.remove('miku-reveal', 'is-in'), 700);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    const scan = () => {
+      if (flagOff('reveal') || reduceMotion.matches) return;
+      const fold = window.innerHeight;
+      document.querySelectorAll(REVEAL).forEach((el) => {
+        if (el.dataset.mikuSeen) return;
+        el.dataset.mikuSeen = '1';
+        if (el.getBoundingClientRect().top < fold) return; /* already on screen: leave it alone */
+        el.classList.add('miku-reveal');
+        io.observe(el);
+      });
+    };
+    /* measure only after load: while the page is still parsing, the layout above the fold is not final */
+    if (document.readyState === 'complete') scan(); else window.addEventListener('load', scan, { once: true });
+    document.addEventListener('pjax:complete', () => requestAnimationFrame(scan));
+  }
+
+  /* ---------- 日夜切换动画 ----------
+   * 截住日夜按钮的点击，在浏览器自带的视图过渡里再点一次，让 js/main.js 照常切换；
+   * 新配色从按钮位置圆形扩散开。不支持视图过渡的浏览器什么都不改。 */
+  {
+    let passing = false;
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest && e.target.closest('#darkmode');
+      if (!btn || passing || !document.startViewTransition || flagOff('themefx') || reduceMotion.matches) return;
+      e.stopPropagation();
+      const r = btn.getBoundingClientRect();
+      const x = r.left + r.width / 2;
+      const y = r.top + r.height / 2;
+      const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      const root = document.documentElement;
+      root.classList.add('miku-themefx');
+      const vt = document.startViewTransition(() => {
+        passing = true;
+        try { btn.click(); } finally { passing = false; }
+      });
+      vt.ready.then(() => {
+        root.animate(
+          { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'] },
+          { duration: 500, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' }
+        );
+      }).catch(() => {});
+      vt.finished.finally(() => root.classList.remove('miku-themefx'));
+    }, true);
   }
 
 })();
