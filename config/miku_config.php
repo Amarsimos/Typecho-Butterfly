@@ -90,6 +90,12 @@ $mikuLoading = new Typecho_Widget_Helper_Form_Element_Select(
 );
 $form->addInput($mikuLoading->multiMode());
 
+$mikuWipe = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuWipe', $mikuSwitch, 'on', '切页转场',
+    '开启 PJAX 时，切换页面会有黄、粉、主色三条斜色带横扫过去（主色跟着应援色走）。访客系统开了「减少动态效果」时不播放；没开 PJAX 时没有效果。'
+);
+$form->addInput($mikuWipe->multiMode());
+
 $mikuTrackLen = new Typecho_Widget_Helper_Form_Element_Select(
     'mikuTrackLen', $mikuSwitch, 'on', '阅读时长写成曲长',
     '首页文章卡片的日期旁边、文章页头的「阅读时长」改成歌曲时长的写法，例如 ♪ 03:12（中文按每分钟 400 字估算）。'

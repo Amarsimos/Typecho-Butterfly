@@ -2158,6 +2158,58 @@ html.miku-loading::after {
   to { transform: rotate(360deg); }
 }
 
+/* ---------- 切页转场（js/miku.js）----------
+ * 三条斜色带：先进场的在最下面，最后盖上来的是主色；退场时主色先走，露出粉、黄两条，像三色彩条横扫过去。
+ * 在加载画面之下（z-index 99990 < 100000），切页慢时「NOW LOADING」照常盖在上面。 */
+#miku-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#miku-wipe i {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: -25%;
+  width: 150%;
+  transform: translateX(-105%) skewX(-14deg);
+}
+
+#miku-wipe i:nth-child(1) { background: var(--vc-rin); }
+#miku-wipe i:nth-child(2) { background: var(--miku-pink); }
+#miku-wipe i:nth-child(3) {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.28) 1px, transparent 1.6px) 0 0 / 22px 22px,
+    var(--miku-teal);
+}
+
+#miku-wipe.is-in { visibility: visible; }
+
+#miku-wipe.is-in i {
+  transform: translateX(0) skewX(-14deg);
+  transition: transform 0.3s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+#miku-wipe.is-in i:nth-child(2) { transition-delay: 0.05s; }
+#miku-wipe.is-in i:nth-child(3) { transition-delay: 0.1s; }
+
+#miku-wipe.is-out i {
+  transform: translateX(105%) skewX(-14deg);
+  transition: transform 0.42s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+#miku-wipe.is-out i:nth-child(3) { transition-delay: 0s; }
+#miku-wipe.is-out i:nth-child(2) { transition-delay: 0.06s; }
+#miku-wipe.is-out i:nth-child(1) { transition-delay: 0.12s; }
+
+@media (prefers-reduced-motion: reduce) {
+  #miku-wipe { display: none; }
+}
+
 /* ---------- NEXT LIVE 倒计时卡片（js/miku.js） ----------
  * 一张演唱会门票：两侧半圆缺口 + 撕票虚线，下面四格大数字 */
 #aside-content .miku-live {
