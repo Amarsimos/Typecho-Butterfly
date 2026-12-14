@@ -532,7 +532,8 @@ table thead {
 /* 视频播放器（ArtPlayer）的主色 */
 .artplayer .art-video-player,
 .art-video-player {
-  --art-theme: var(--miku-teal) !important;
+  --theme: var(--miku-teal) !important; /* 主题自带的 ArtPlayer 把主色写在内联的 --theme 上 */
+  --art-theme: var(--miku-teal) !important; /* 新版 ArtPlayer 用这个名字 */
 }
 
 /* 文章里的外挂组件：颜色名换成 V 家配色。
