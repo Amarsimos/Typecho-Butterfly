@@ -6,7 +6,7 @@
      <header class="not-top-img" id="page-header">
      <?php  $this->need('public/nav.php'); ?>
 </header>
-    <div id="error-wrap"><div class="error-content"><div class="error-img"><img src="https://i.loli.net/2020/05/19/aKOcLiyPl2JQdFD.png" alt="Page not found" class="entered"></div><div class="error-info"><h1 class="error_title">404</h1><div class="error_subtitle">页面没有找到</div></div></div></div></div>
+    <div id="error-wrap"><div class="error-content"><div class="error-img"><img src="https://i.loli.net/2020/05/19/aKOcLiyPl2JQdFD.png" alt="Page not found" class="entered"></div><div class="error-info"><h1 class="error_title">404</h1><div class="error_subtitle">页面没有找到</div><a class="miku-error-ok" href="<?php $this->options->siteUrl(); ?>">OK</a></div><a class="miku-error-close" href="<?php $this->options->siteUrl(); ?>" title="关闭，回到首页" aria-label="关闭，回到首页">✕</a></div></div></div><?php /* miku: OK 和 ✕ 是回首页的链接 */ ?>
     <?php require_once('public/rightside.php');?>
 <?php if ($this->options->showFramework == 'off'): ?>
 <style>.framework-info{display:none}</style>
