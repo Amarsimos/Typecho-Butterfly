@@ -2727,6 +2727,88 @@ table thead {
   border-radius: 8px;
 }
 
+/* 照片墙列表：相册卡片做成专辑封面。原版要求外面包一层 .gallery-group-main 才能清除浮动，这里直接让正文区包住 */
+#article-container:has(> figure.gallery-group),
+#article-container :has(> figure.gallery-group) {
+  display: flow-root;
+}
+
+#article-container figure.gallery-group + br {
+  display: none;
+}
+
+#article-container figure.gallery-group {
+  margin: 8px;
+  width: calc(50% - 16px);
+  height: 240px;
+  border: 1.5px solid var(--miku-line-soft);
+  border-radius: var(--miku-radius);
+  background: #000821;
+  transition: border-color 0.2s, transform 0.25s, box-shadow 0.25s;
+}
+
+#article-container figure.gallery-group:hover {
+  border-color: var(--miku-pink);
+  box-shadow: var(--miku-card-shadow-hover);
+  transform: translateY(-3px);
+}
+
+#article-container figure.gallery-group img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.35s, transform 0.5s;
+}
+
+#article-container figure.gallery-group:hover img {
+  opacity: 0.55;
+  transform: scale(1.05);
+}
+
+#article-container figure.gallery-group figcaption {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px 24px;
+  background: linear-gradient(to top, rgba(0, 8, 33, 0.88), rgba(0, 8, 33, 0) 62%);
+  text-transform: none;
+}
+
+#article-container figure.gallery-group figcaption::before {
+  content: "ALBUM";
+  margin-bottom: 2px;
+  padding-left: 18px;
+  background: var(--miku-spark) left center / 11px 11px no-repeat;
+  color: #ffe9b0;
+  font-family: var(--miku-font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+}
+
+#article-container figure.gallery-group .gallery-group-name {
+  padding: 2px 0 6px;
+  font-family: var(--miku-font-display);
+  font-size: 1.5em;
+  letter-spacing: 0.02em;
+}
+
+#article-container figure.gallery-group .gallery-group-name::after {
+  background: var(--miku-teal) !important;
+}
+
+#article-container figure.gallery-group p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+}
+
+@media screen and (max-width: 600px) {
+  #article-container figure.gallery-group {
+    width: calc(100% - 16px);
+  }
+}
+
 /* 点开图片后的灯箱（Fancybox） */
 .fancybox__container {
   --fancybox-bg: rgba(0, 8, 33, 0.94);
