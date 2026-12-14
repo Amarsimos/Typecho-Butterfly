@@ -2742,6 +2742,103 @@ table thead {
   border-color: var(--miku-teal);
 }
 
+/* 阅读模式：像一本歌词本。纯底色、去掉背景装饰，保留葱绿线条 */
+html[data-theme] body.read-mode {
+  --readmode-light-color: var(--miku-bg);
+  --font-color: var(--miku-ink);
+  --white: var(--miku-ink);
+  --light-grey: var(--miku-ink);
+  --gray: var(--miku-line-soft);
+  --hr-border: var(--miku-line-soft);
+  --hr-before-color: var(--miku-teal);
+  --highlight-bg: var(--miku-teal-wash);
+  --exit-btn-bg: var(--miku-btn);
+  --exit-btn-color: var(--miku-on-btn);
+  --exit-btn-hover: var(--miku-btn-hover);
+  background: var(--miku-bg);
+}
+
+.read-mode #content-inner::before,
+.read-mode #page-header.post-bg::after {
+  display: none;
+}
+
+.read-mode #page-header.post-bg {
+  background: transparent !important;
+}
+
+.read-mode #page-header #post-info .post-title {
+  color: var(--miku-ink-strong);
+  text-shadow: none;
+}
+
+.read-mode #page-header #post-info .post-title::after {
+  background: var(--miku-tails-paint);
+}
+
+.read-mode #post-info #post-meta {
+  color: var(--miku-muted);
+}
+
+.read-mode #post-info #post-meta > div {
+  border-color: var(--miku-line-soft);
+  background: var(--miku-surface);
+}
+
+.read-mode #post-info #post-meta :is(a, i) {
+  color: var(--miku-muted);
+}
+
+.read-mode #article-container a {
+  color: var(--miku-teal-ink);
+}
+
+.read-mode .exit-readmode {
+  border-radius: 50%;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.read-mode .exit-readmode:hover {
+  color: var(--miku-on-btn-hover);
+}
+
+/* 提示条（Snackbar，后台「美化」里开启时出现）：原版写死了蓝底 */
+.snackbar-container {
+  min-width: 0 !important;
+  padding: 10px 22px 10px 14px !important;
+  border: 2px solid var(--miku-teal);
+  border-radius: 999px !important;
+  background: var(--miku-surface) !important;
+  box-shadow: 0 14px 30px -16px rgba(11, 127, 121, 0.65) !important;
+  color: var(--miku-ink-strong) !important;
+  font-family: var(--miku-font-display) !important;
+  font-weight: 600;
+}
+
+.snackbar-container p {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit !important;
+}
+
+.snackbar-container p::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: var(--miku-spark-teal) center / contain no-repeat;
+}
+
+/* 代码块里「复制成功」的小字 */
+#article-container .highlight-tools .copy-notice {
+  color: var(--miku-teal);
+  font-family: var(--miku-font-display);
+  font-weight: 700;
+}
+
 /* ---------- 6. 特效 ---------- */
 /* 顶部阅读进度条，进度由 js/miku.js 写入 */
 #miku-stage-progress {
