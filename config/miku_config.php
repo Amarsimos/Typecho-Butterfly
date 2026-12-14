@@ -75,6 +75,12 @@ $mikuPenlight = new Typecho_Widget_Helper_Form_Element_Select(
 );
 $form->addInput($mikuPenlight->multiMode());
 
+$mikuOshi = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuOshi', $mikuSwitch, 'on', '应援色切换',
+    '右下角齿轮菜单里多一个应援棒按钮，访客可以在初音ミク、鏡音リン、鏡音レン、巡音ルカ、KAITO、MEIKO 六种代表色之间切换全站主色，选择记在访客自己的浏览器里。'
+);
+$form->addInput($mikuOshi->multiMode());
+
 $mikuProgress = new Typecho_Widget_Helper_Form_Element_Select(
     'mikuProgress', $mikuSwitch, 'on', '阅读进度',
     '页面顶部的进度条，以及「回到顶部」按钮外面的进度环。'

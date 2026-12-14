@@ -69,6 +69,7 @@
   --miku-tint-2: #ffc4de;
   --miku-tint-3: #ffdd90;
   --miku-teal-shade: #2aaca3;
+  --miku-title-shadow: #0b7f79; /* 首屏和文章标题下的实色投影，日夜相同 */
 
   /* 首屏底部渐隐到的颜色，与正文背景顶部一致 */
   --miku-hero-fade: #e6fbff;
@@ -334,7 +335,7 @@ h6,
 #page-header.full_page #site-title {
   font-size: clamp(2rem, 5.2vw, 3.5rem);
   line-height: 1.25;
-  text-shadow: 0 3px 0 rgba(11, 127, 121, 0.9), 0 0 28px rgba(0, 8, 33, 0.7), 0 0 4px rgba(0, 8, 33, 0.55);
+  text-shadow: 0 3px 0 color-mix(in srgb, var(--miku-title-shadow) 90%, transparent), 0 0 28px rgba(0, 8, 33, 0.7), 0 0 4px rgba(0, 8, 33, 0.55);
 }
 
 #page-header.full_page #site-title::after {
@@ -421,7 +422,7 @@ h6,
 
 [data-miku-title="corner"] #page-header.full_page #site-title {
   font-size: clamp(1.9rem, 4.2vw, 3.1rem);
-  text-shadow: 0 3px 0 rgba(11, 127, 121, 0.9), 0 0 22px rgba(0, 8, 33, 0.85), 0 0 5px rgba(0, 8, 33, 0.7);
+  text-shadow: 0 3px 0 color-mix(in srgb, var(--miku-title-shadow) 90%, transparent), 0 0 22px rgba(0, 8, 33, 0.85), 0 0 5px rgba(0, 8, 33, 0.7);
 }
 
 [data-miku-title="corner"] #page-header.full_page #site-title::after {
@@ -601,15 +602,15 @@ h6,
   width: 100%;
   height: 60px;
   background-image:
-    radial-gradient(2.2px 9px at 20px 34px, #2fe3d8 0 55%, transparent 100%),
-    radial-gradient(2px 8px at 70px 22px, #2fe3d8 0 55%, transparent 100%),
+    radial-gradient(2.2px 9px at 20px 34px, var(--miku-teal) 0 55%, transparent 100%),
+    radial-gradient(2px 8px at 70px 22px, var(--miku-teal) 0 55%, transparent 100%),
     radial-gradient(2.2px 9px at 120px 40px, #ff8fcb 0 55%, transparent 100%),
     radial-gradient(2px 8px at 44px 46px, #7fd7f0 0 55%, transparent 100%),
     radial-gradient(2px 9px at 150px 28px, #ffe9b0 0 55%, transparent 100%),
-    radial-gradient(2.4px 10px at 96px 44px, #2fe3d8 0 55%, transparent 100%);
+    radial-gradient(2.4px 10px at 96px 44px, var(--miku-teal) 0 55%, transparent 100%);
   background-size: 173px 60px, 211px 60px, 257px 60px, 139px 60px, 331px 60px, 191px 60px;
   background-repeat: repeat-x;
-  filter: drop-shadow(0 0 4px rgba(47, 227, 216, 0.85));
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--miku-teal) 85%, transparent));
   pointer-events: none;
   animation: mikuPenlight 1.2s ease-in-out infinite alternate;
 }
@@ -1359,7 +1360,7 @@ h6,
   font-size: clamp(1.7rem, 3.4vw, 2.6rem);
   font-weight: 700;
   line-height: 1.35;
-  text-shadow: 0 2px 0 rgba(11, 127, 121, 0.9), 0 1px 6px rgba(0, 8, 33, 0.35);
+  text-shadow: 0 2px 0 color-mix(in srgb, var(--miku-title-shadow) 90%, transparent), 0 1px 6px rgba(0, 8, 33, 0.35);
 }
 
 #page-header #page-site-info #site-title::after {
@@ -1937,7 +1938,7 @@ h6,
   font-size: clamp(1.7rem, 3.2vw, 2.5rem);
   font-weight: 700;
   line-height: 1.4;
-  text-shadow: 0 2px 0 rgba(11, 127, 121, 0.9), 0 1px 6px rgba(0, 8, 33, 0.35);
+  text-shadow: 0 2px 0 color-mix(in srgb, var(--miku-title-shadow) 90%, transparent), 0 1px 6px rgba(0, 8, 33, 0.35);
 }
 
 #page-header #post-info .post-title::after {
@@ -2921,6 +2922,198 @@ html[data-theme] body.read-mode {
   font-weight: 700;
 }
 
+/* ---------- 应援色 ----------
+ * 访客在右下角选一位 VOCALOID，全站主色换成她/他的代表色（js/miku.js 写 <html data-oshi>，记在 localStorage miku_oshi）。
+ * 只改「葱绿」这一组变量；粉色点缀、三色彩条、标签的角色色都不动。初音ミク就是默认值，不写 data-oshi。 */
+html[data-oshi="rin"] { --oshi: #ffcc11; --oshi-ink: #8a6500; --oshi-on: #3a2a00; --oshi-night: #ffd84a;
+  --miku-spark-teal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f0b400' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E");
+  --miku-bullet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24'%3E%3Cpath fill='%23f0b400' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E"); }
+html[data-theme="dark"][data-oshi="rin"] {
+  --miku-spark-teal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffd84a' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E");
+  --miku-bullet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffd84a' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E"); }
+html[data-oshi="len"] { --oshi: #ffee11; --oshi-ink: #776a00; --oshi-on: #332d00; --oshi-night: #fff35a;
+  --miku-spark-teal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e0cc00' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E");
+  --miku-bullet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24'%3E%3Cpath fill='%23e0cc00' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E"); }
+html[data-theme="dark"][data-oshi="len"] {
+  --miku-spark-teal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff35a' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E");
+  --miku-bullet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff35a' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E"); }
+html[data-oshi="luka"] { --oshi: #ffbbcc; --oshi-ink: #b23a62; --oshi-on: #4a1024; --oshi-night: #ffc2d4; --miku-pink: #0b7f79; --miku-pink-soft: #bdebe7;
+  --miku-spark-teal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f08fab' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E");
+  --miku-bullet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24'%3E%3Cpath fill='%23f08fab' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E"); }
+html[data-theme="dark"][data-oshi="luka"] {
+  --miku-spark-teal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffc2d4' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E");
+  --miku-bullet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffc2d4' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E"); }
+html[data-oshi="kaito"] { --oshi: #3366cc; --oshi-ink: #2a55aa; --oshi-on: #ffffff; --oshi-night: #6f9bff;
+  --miku-spark-teal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%233366cc' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E");
+  --miku-bullet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24'%3E%3Cpath fill='%233366cc' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E"); }
+html[data-theme="dark"][data-oshi="kaito"] {
+  --miku-spark-teal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%236f9bff' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E");
+  --miku-bullet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24'%3E%3Cpath fill='%236f9bff' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E"); }
+html[data-oshi="meiko"] { --oshi: #dd4444; --oshi-ink: #b02a2a; --oshi-on: #ffffff; --oshi-night: #ff6b6b; --oshi-hover: #c93535;
+  --miku-spark-teal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23dd4444' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E");
+  --miku-bullet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24'%3E%3Cpath fill='%23dd4444' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E"); }
+html[data-theme="dark"][data-oshi="meiko"] {
+  --miku-spark-teal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff6b6b' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E");
+  --miku-bullet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff6b6b' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E"); }
+html[data-theme="dark"][data-oshi="luka"] { --miku-pink: #2fe3d8; --miku-pink-soft: rgba(47, 227, 216, 0.35); }
+
+html[data-oshi] {
+  --miku-title-shadow: var(--oshi-ink);
+  --miku-teal: var(--oshi);
+  --miku-teal-ink: var(--oshi-ink);
+  --miku-teal-soft: color-mix(in srgb, var(--oshi) 32%, #fff);
+  --miku-teal-wash: color-mix(in srgb, var(--oshi) 8%, #fff);
+  --miku-teal-shade: color-mix(in srgb, var(--oshi) 85%, #000);
+  --miku-line: color-mix(in srgb, var(--oshi) 70%, var(--oshi-ink));
+  --miku-line-soft: color-mix(in srgb, var(--oshi) 32%, #fff);
+  --miku-btn: var(--oshi-ink);
+  --miku-btn-hover: var(--oshi-hover, var(--oshi));
+  --miku-on-btn-hover: var(--oshi-on);
+  --miku-hover-fill: var(--oshi-ink);
+  --miku-nav-ink: var(--oshi-ink);
+  --miku-hero-hint: var(--oshi-ink);
+  --miku-hl-keyword: var(--oshi-ink);
+  --miku-tint-1: color-mix(in srgb, var(--oshi) 55%, #fff);
+  --miku-card-shadow-hover: 0 12px 28px -18px color-mix(in srgb, var(--oshi-ink) 60%, transparent);
+  --miku-post-head: linear-gradient(120deg, var(--oshi-ink) 0%, var(--oshi) 58%, color-mix(in srgb, var(--oshi) 45%, #fff) 100%);
+  --miku-nav-line: linear-gradient(to right, var(--oshi), #90ddea 40%, #ffc4de 70%, #ffdd90);
+}
+
+/* 夜间：上面每一项都要重设，否则会盖住 [data-theme="dark"] 里的夜间值 */
+html[data-theme="dark"][data-oshi] {
+  --miku-teal: var(--oshi-night);
+  --miku-teal-ink: var(--oshi-night);
+  --miku-teal-soft: color-mix(in srgb, var(--oshi-night) 35%, transparent);
+  --miku-teal-wash: color-mix(in srgb, var(--oshi-night) 10%, transparent);
+  --miku-teal-shade: color-mix(in srgb, var(--oshi-night) 80%, #000);
+  --miku-line: rgba(253, 253, 253, 0.85);
+  --miku-line-soft: color-mix(in srgb, var(--oshi-night) 30%, transparent);
+  --miku-btn: #13264d;
+  --miku-btn-hover: var(--oshi-night);
+  --miku-on-btn-hover: #000821;
+  --miku-hover-fill: color-mix(in srgb, var(--oshi-night) 22%, transparent);
+  --miku-nav-ink: #fdfdfd;
+  --miku-hero-hint: #fdfdfd;
+  --miku-hl-keyword: var(--oshi-night);
+  --miku-marker: color-mix(in srgb, var(--oshi-night) 28%, transparent);
+  --miku-tint-1: color-mix(in srgb, var(--oshi-night) 40%, transparent);
+  --miku-card-shadow-hover: 0 0 26px -8px color-mix(in srgb, var(--oshi-night) 60%, transparent);
+  --miku-post-head: linear-gradient(120deg, #000821 0%, #0b2a55 60%, color-mix(in srgb, var(--oshi-night) 35%, #0b2a55) 100%);
+  --miku-nav-line: linear-gradient(to right, rgba(253, 253, 253, 0.9), rgba(253, 253, 253, 0.9));
+}
+
+/* 右下角的应援棒按钮和选色面板 */
+#miku-oshi-btn svg {
+  width: 16px;
+  height: 16px;
+  vertical-align: -2px;
+}
+
+#miku-oshi-btn .glow {
+  fill: var(--miku-teal);
+}
+
+.miku-oshi-panel {
+  position: fixed;
+  z-index: 10000;
+  width: 236px;
+  padding: 14px 14px 12px;
+  border: 1.5px solid var(--miku-line-soft);
+  border-radius: var(--miku-radius);
+  background: var(--miku-surface);
+  box-shadow: 0 18px 40px -20px rgba(0, 8, 33, 0.55);
+  color: var(--miku-ink);
+  font-family: var(--miku-font-display);
+  animation: mikuOshiIn 0.18s ease-out;
+}
+
+.miku-oshi-panel[hidden] {
+  display: none;
+}
+
+.miku-oshi-panel h4 {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  background: var(--miku-spark-teal) left center / 12px 12px no-repeat;
+  color: var(--miku-ink-strong);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+}
+
+.miku-oshi-panel h4 small {
+  margin-left: 6px;
+  color: var(--miku-muted);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+.miku-oshi-panel ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.miku-oshi-panel li {
+  margin: 0;
+}
+
+.miku-oshi-panel li::before {
+  display: none;
+}
+
+.miku-oshi-panel button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 6px 0 4px;
+  border: 0;
+  border-radius: var(--miku-radius-inner);
+  background: transparent;
+  color: var(--miku-ink);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.miku-oshi-panel button:hover,
+.miku-oshi-panel button:focus-visible {
+  background: var(--miku-teal-wash);
+  outline: none;
+}
+
+.miku-oshi-panel button i {
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--miku-surface);
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c) 60%, transparent);
+  transition: box-shadow 0.2s;
+}
+
+.miku-oshi-panel button[aria-pressed="true"] {
+  color: var(--miku-ink-strong);
+  font-weight: 700;
+}
+
+.miku-oshi-panel button[aria-pressed="true"] i {
+  box-shadow: 0 0 0 2.5px var(--c), 0 0 14px 2px color-mix(in srgb, var(--c) 70%, transparent);
+}
+
+@keyframes mikuOshiIn {
+  from { opacity: 0; transform: translateX(8px); }
+}
+
+[data-miku-off~="oshi"] #miku-oshi-btn {
+  display: none;
+}
+
+
 /* ---------- 6. 特效 ---------- */
 /* 顶部阅读进度条，进度由 js/miku.js 写入 */
 #miku-stage-progress {
@@ -3027,7 +3220,7 @@ html[data-theme] body.read-mode {
   border: 2px solid var(--miku-teal);
   border-radius: 999px;
   background: var(--miku-surface);
-  box-shadow: 0 12px 30px -14px rgba(11, 127, 121, 0.6);
+  box-shadow: 0 12px 30px -14px color-mix(in srgb, var(--miku-teal-ink) 60%, transparent);
   color: var(--miku-ink-strong);
   font-family: var(--miku-font-display);
   font-size: 15px;
