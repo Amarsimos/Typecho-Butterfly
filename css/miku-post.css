@@ -4,16 +4,16 @@
  * 必须排在 css/miku.css 之后；变量都在 miku.css 第 1 节。
  * ============================================================ */
 /* ---------- 5. 文章 ---------- */
-/* 页头：没有封面图时模板会输出 url(0)，这里换成渐变，同时省掉一次 404 请求 */
+/* 页头：没有封面图时模板输出 url()（旧版本是 url(0)），这里换成渐变 */
 #page-header.post-bg::before {
   background-color: rgba(0, 8, 33, 0.42);
 }
 
-#page-header.post-bg[style*="url(0)"] {
+#page-header.post-bg:is([style*="url()"], [style*="url(0)"]) {
   background-image: var(--miku-post-head) !important;
 }
 
-#page-header.post-bg[style*="url(0)"]::before {
+#page-header.post-bg:is([style*="url()"], [style*="url(0)"])::before {
   background-color: transparent;
   background-image:
     radial-gradient(1.6px 1.6px at 30px 40px, rgba(255, 255, 255, 0.9), transparent 70%),

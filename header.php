@@ -1,17 +1,5 @@
 <?php if (!defined('__TYPECHO_ROOT_DIR__')) exit; ?>
 <?php $this->need('includes/header_com.php'); ?>
-<style>
-#page-header{
-    background-image: url(<?php $this->options->headerimg();?>);
-} 
-<?php if (!empty($this->options->mobileHeaderImg)): ?>
-@media screen and (max-width: 768px) {
-    #page-header{
-        background-image: url(<?php $this->options->mobileHeaderImg();?>);
-    }
-}
-<?php endif; ?>
-</style>
 <body style="zoom: 1;">
     <div id="web_bg"></div>
 <div class="page" id="body-wrap">

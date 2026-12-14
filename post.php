@@ -162,7 +162,7 @@
       ?>
         <div class="next-post <?php echo empty($prevId) ? 'pull-full' : 'pull-right'; ?>">
           <a href="<?php echo $next['permalink']; ?>" title="<?php echo htmlspecialchars($next['title'], ENT_QUOTES, 'UTF-8'); ?>">
-            <img class="cover" onerror="this.onerror=null;this.src='<?php $this->options->themeUrl('img/404.jpg'); ?>'" class="<?php echo empty($prevId) ? 'next-cover' : 'prev-cover'; ?>" data-lazy-src="<?php echo get_ArticleThumbnail($next); ?>" src="<?php echo GetLazyLoad() ?>" alt="<?php echo htmlspecialchars($next['title'], ENT_QUOTES, 'UTF-8'); ?>">
+            <img class="cover <?php echo empty($prevId) ? 'next-cover' : 'prev-cover'; ?>" onerror="this.onerror=null;this.src='<?php $this->options->themeUrl('img/404.jpg'); ?>'" data-lazy-src="<?php echo get_ArticleThumbnail($next); ?>" src="<?php echo GetLazyLoad() ?>" alt="<?php echo htmlspecialchars($next['title'], ENT_QUOTES, 'UTF-8'); ?>">
             <div class="pagination-info">
               <div class="label">下一篇</div>
               <div class="next_info"><?php echo htmlspecialchars($next['title'], ENT_QUOTES, 'UTF-8'); ?></div>
