@@ -247,17 +247,9 @@
     ['luka', '巡音ルカ', '#ffbbcc'], ['kaito', 'KAITO', '#3366cc'], ['meiko', 'MEIKO', '#dd4444']
   ];
   const oshiOff = () => (document.documentElement.getAttribute('data-miku-off') || '').split(' ').includes('oshi');
-  const hide = document.getElementById('rightside-config-hide');
-  if (hide && !oshiOff()) {
-    const btn = document.createElement('button');
-    btn.id = 'miku-oshi-btn';
-    btn.type = 'button';
-    btn.title = '应援色';
-    btn.setAttribute('aria-haspopup', 'true');
-    btn.setAttribute('aria-expanded', 'false');
-    btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect class="glow" x="5.5" y="0.5" width="5" height="10" rx="2.5"/><rect x="6" y="10" width="4" height="5.5" rx="1" fill="currentColor"/></svg>';
-    hide.insertBefore(btn, document.getElementById('darkmode'));
-
+  /* The menu (#rightside-config-hide) is swapped by PJAX, so the button is re-added after every
+   * page switch; the panel lives on <body>, which PJAX keeps. */
+  if (!oshiOff()) {
     const panel = document.createElement('div');
     panel.className = 'miku-oshi-panel';
     panel.hidden = true;
@@ -267,10 +259,14 @@
       '<li><button type="button" data-oshi="' + k + '" style="--c:' + c + '"><i></i>' + name + '</button></li>').join('') + '</ul>';
     document.body.appendChild(panel);
 
+    const button = () => document.getElementById('miku-oshi-btn');
     const current = () => document.documentElement.getAttribute('data-oshi') || 'miku';
     const mark = () => panel.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.oshi === current())));
-    const close = () => { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
-    const open = () => {
+    const close = () => {
+      panel.hidden = true;
+      if (button()) button().setAttribute('aria-expanded', 'false');
+    };
+    const open = (btn) => {
       mark();
       panel.hidden = false;
       const r = btn.getBoundingClientRect();
@@ -279,7 +275,22 @@
       btn.setAttribute('aria-expanded', 'true');
       (panel.querySelector('[aria-pressed="true"]') || panel.querySelector('button')).focus();
     };
-    btn.addEventListener('click', (e) => { e.stopPropagation(); panel.hidden ? open() : close(); });
+    const mount = () => {
+      const hide = document.getElementById('rightside-config-hide');
+      if (!hide || button()) return;
+      const btn = document.createElement('button');
+      btn.id = 'miku-oshi-btn';
+      btn.type = 'button';
+      btn.title = '应援色';
+      btn.setAttribute('aria-haspopup', 'true');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect class="glow" x="5.5" y="0.5" width="5" height="10" rx="2.5"/><rect x="6" y="10" width="4" height="5.5" rx="1" fill="currentColor"/></svg>';
+      btn.addEventListener('click', (e) => { e.stopPropagation(); panel.hidden ? open(btn) : close(); });
+      hide.insertBefore(btn, document.getElementById('darkmode'));
+    };
+    mount();
+    document.addEventListener('pjax:complete', mount);
+
     panel.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-oshi]');
       if (!b) return;
@@ -291,7 +302,11 @@
       showToast('应援色：' + b.textContent + ' ✦');
     });
     document.addEventListener('click', (e) => { if (!panel.hidden && !panel.contains(e.target)) close(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { close(); btn.focus(); } });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || panel.hidden) return;
+      close();
+      if (button()) button().focus();
+    });
     window.addEventListener('resize', close, { passive: true });
     document.addEventListener('pjax:send', close);
   }
