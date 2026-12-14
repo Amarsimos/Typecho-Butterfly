@@ -120,6 +120,34 @@ $mikuEgg = new Typecho_Widget_Helper_Form_Element_Select(
 );
 $form->addInput($mikuEgg->multiMode());
 
+/* NEXT LIVE：侧边栏倒计时卡片（js/miku.js「NEXT LIVE」） */
+$mikuLive = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuLive',
+    array('birthday' => '倒数到初音ミク生日 8 月 31 日（默认）', 'custom' => '倒数到下面填的活动', 'off' => '关闭'),
+    'birthday',
+    'NEXT LIVE 倒计时卡片',
+    '侧边栏作者卡片下面的一张演唱会门票，倒数天、时、分、秒；到了当天显示 NOW ON STAGE。自定义活动结束 7 天内显示 THANK YOU，之后卡片自动隐藏。'
+);
+$form->addInput($mikuLive->multiMode());
+
+$mikuLiveName = new Typecho_Widget_Helper_Form_Element_Text(
+    'mikuLiveName', NULL, '', '活动名',
+    '「倒数到下面填的活动」时使用，例如 マジカルミライ 2027 东京场。'
+);
+$form->addInput($mikuLiveName);
+
+$mikuLiveDate = new Typecho_Widget_Helper_Form_Element_Text(
+    'mikuLiveDate', NULL, '', '开演时间',
+    '格式 2027-08-31 或 2027-08-31 18:00，按访客浏览器的本地时间计算。'
+);
+$form->addInput($mikuLiveDate);
+
+$mikuLiveUrl = new Typecho_Widget_Helper_Form_Element_Text(
+    'mikuLiveUrl', NULL, '', '活动链接（可选）',
+    '填了以后，点卡片上的活动名会打开这个地址。'
+);
+$form->addInput($mikuLiveUrl);
+
 /* NOW PLAYING：侧边栏音乐卡片。播放器用 APlayer（从上面「jsDelivr 镜像」加载），歌单来自 Meting 接口或手写列表 */
 $mikuMusic = new Typecho_Widget_Helper_Form_Element_Select(
     'mikuMusic',

@@ -934,15 +934,16 @@ h6,
 #aside-content .card-webinfo { --miku-label: "INFO"; }
 #aside-content #card-toc { --miku-label: "CONTENTS"; }
 #aside-content .miku-now-playing { --miku-label: "NOW PLAYING"; }
+#aside-content .miku-live { --miku-label: "NEXT LIVE"; }
 
-#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc, .miku-now-playing) > .item-headline {
+#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc, .miku-now-playing, .miku-live) > .item-headline {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   column-gap: 8px;
 }
 
-#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc, .miku-now-playing) > .item-headline::before {
+#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc, .miku-now-playing, .miku-live) > .item-headline::before {
   content: var(--miku-label);
   order: 1;
   font-family: var(--miku-font-display);
@@ -950,16 +951,16 @@ h6,
   letter-spacing: 0.08em;
 }
 
-#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc, .miku-now-playing) > .item-headline > * {
+#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc, .miku-now-playing, .miku-live) > .item-headline > * {
   order: 3;
 }
 
-#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc, .miku-now-playing) > .item-headline > i:first-child {
+#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc, .miku-now-playing, .miku-live) > .item-headline > i:first-child {
   order: 0;
   align-self: center;
 }
 
-#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc, .miku-now-playing) > .item-headline > span:first-of-type {
+#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc, .miku-now-playing, .miku-live) > .item-headline > span:first-of-type {
   order: 2;
   margin-left: 0;
   color: var(--miku-muted);
@@ -2157,6 +2158,93 @@ html.miku-loading::after {
   to { transform: rotate(360deg); }
 }
 
+/* ---------- NEXT LIVE 倒计时卡片（js/miku.js） ----------
+ * 一张演唱会门票：两侧半圆缺口 + 撕票虚线，下面四格大数字 */
+#aside-content .miku-live {
+  position: relative;
+  border: 2px solid var(--miku-line);
+  -webkit-mask: radial-gradient(circle 9px at 0 58%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% 58%, transparent 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 9px at 0 58%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% 58%, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+
+#aside-content .miku-live[hidden] {
+  display: none;
+}
+
+#aside-content .miku-live .miku-live-name {
+  margin-top: 4px;
+  color: var(--miku-ink-strong);
+  font-family: var(--miku-font-display);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+#aside-content .miku-live .miku-live-name a {
+  color: inherit;
+}
+
+#aside-content .miku-live .miku-live-name a:hover {
+  color: var(--miku-teal-ink);
+}
+
+#aside-content .miku-live .miku-live-date {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed var(--miku-line-soft);
+  color: var(--miku-pink);
+  font-family: var(--miku-font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+#aside-content .miku-live .miku-live-count {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  text-align: center;
+}
+
+#aside-content .miku-live .miku-live-count span {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0 4px;
+  border-radius: var(--miku-radius-inner);
+  background: var(--miku-teal-wash);
+}
+
+#aside-content .miku-live .miku-live-count b {
+  color: var(--miku-teal-ink);
+  font-family: var(--miku-font-display);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+#aside-content .miku-live .miku-live-count small {
+  color: var(--miku-muted);
+  font-family: var(--miku-font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+#aside-content .miku-live .miku-live-on {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 10px 0;
+  border-radius: var(--miku-radius-inner);
+  background: linear-gradient(90deg, var(--miku-teal), #90ddea 40%, #ffc4de 70%, #ffdd90);
+  color: #06312e;
+  font-family: var(--miku-font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
 /* ---------- NOW PLAYING 音乐卡片（js/miku-music.js） ----------
  * 播放器是 APlayer，这里把它的白底卡片拆掉，换成舞台屏幕的样子：封面圆角、葱绿进度条、播放时标题旁的频谱跳动 */
 /* 封面左下角的小频谱：暂停时静止，播放时跳动 */
@@ -2889,7 +2977,7 @@ html:not([data-season]) .miku-season-badge {
   padding-top: 52px;
 }
 
-[data-miku-off~="labels"] #aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc, .miku-now-playing) > .item-headline > span:first-of-type,
+[data-miku-off~="labels"] #aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc, .miku-now-playing, .miku-live) > .item-headline > span:first-of-type,
 [data-miku-off~="labels"] .relatedPosts > .headline > span,
 [data-miku-off~="labels"] #comments .comment-head .comment-headline > span {
   color: inherit;

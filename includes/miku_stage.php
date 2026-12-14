@@ -1,6 +1,21 @@
 <?php if (!defined('__TYPECHO_ROOT_DIR__')) exit; ?>
 <div id="miku-stage-progress" aria-hidden="true"></div>
-<script src="<?php $this->options->themeUrl('js/miku.js?v3.6.0'); ?>"></script>
+<?php
+/* miku: NEXT LIVE 倒计时卡片的设置，交给 js/miku.js */
+$mikuLiveMode = in_array($this->options->mikuLive, array('custom', 'off'), true) ? $this->options->mikuLive : 'birthday';
+if ($mikuLiveMode !== 'off') {
+    $mikuLiveConf = array('mode' => $mikuLiveMode);
+    if ($mikuLiveMode === 'custom') {
+        $mikuLiveConf['name'] = trim((string) $this->options->mikuLiveName);
+        $mikuLiveConf['date'] = trim((string) $this->options->mikuLiveDate);
+        $mikuLiveConf['url'] = trim((string) $this->options->mikuLiveUrl);
+    }
+    if ($mikuLiveMode === 'birthday' || ($mikuLiveConf['name'] !== '' && $mikuLiveConf['date'] !== '')) {
+        echo '<script>window.mikuLive = ' . json_encode($mikuLiveConf, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . ';</script>' . "\n";
+    }
+}
+?>
+<script src="<?php $this->options->themeUrl('js/miku.js?v3.7.0'); ?>"></script>
 <?php
 /* miku: NOW PLAYING 音乐卡片（config/miku_config.php「NOW PLAYING」；js/miku-music.js 负责画卡片和播放器） */
 $mikuMusicMode = (string) $this->options->mikuMusic;
