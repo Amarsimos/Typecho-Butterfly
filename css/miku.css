@@ -2375,6 +2375,65 @@ table thead {
   background-color: var(--miku-pink);
 }
 
+/* 图表、流程图、五线谱：放进和代码块一样的圆角线框里，左上角一枚小标签 */
+#article-container :is(.mermaid-wrap, .chartjs-wrap, .abcjs-wrap) {
+  position: relative;
+  margin: 1.4em 0;
+  padding: 34px 18px 18px;
+  border: 1.5px solid var(--miku-line-soft);
+  border-radius: var(--miku-radius-inner);
+  background: var(--miku-surface);
+}
+
+#article-container :is(.mermaid-wrap, .chartjs-wrap, .abcjs-wrap)::before {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  padding-left: 18px;
+  background: var(--miku-spark-teal) left center / 12px 12px no-repeat;
+  color: var(--miku-muted);
+  font-family: var(--miku-font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  line-height: 1;
+}
+
+#article-container .mermaid-wrap::before { content: "DIAGRAM"; }
+#article-container .chartjs-wrap::before { content: "CHART"; }
+#article-container .abcjs-wrap::before { content: "SCORE"; }
+
+#article-container .mermaid-wrap .mermaid-open-btn {
+  border-radius: 50%;
+  background: var(--miku-teal-wash);
+  color: var(--miku-teal-ink);
+}
+
+#article-container .mermaid-wrap .mermaid-open-btn:hover {
+  background: var(--miku-btn-hover);
+  color: var(--miku-on-btn-hover);
+}
+
+/* 五线谱：线是次要色，音符和标题是葱绿 */
+#article-container .abcjs-wrap {
+  color: var(--miku-muted);
+}
+
+#article-container .abcjs-wrap svg :is(.abcjs-notehead, .abcjs-stem, .abcjs-beam-elem, .abcjs-rest, .abcjs-flag) {
+  fill: var(--miku-teal-ink);
+  stroke: var(--miku-teal-ink);
+}
+
+#article-container .abcjs-wrap svg text {
+  fill: var(--miku-ink-strong);
+}
+
+/* 视频播放器（ArtPlayer）的主色 */
+.artplayer .art-video-player,
+.art-video-player {
+  --art-theme: var(--miku-teal) !important;
+}
+
 /* ---------- 6. 特效 ---------- */
 /* 顶部阅读进度条，进度由 js/miku.js 写入 */
 #miku-stage-progress {

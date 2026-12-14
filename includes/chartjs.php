@@ -79,6 +79,7 @@ $chartScriptUrl = 'https://' . $chartCdnHost . '/npm/chart.js@4/dist/chart.umd.m
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
         Chart.defaults.color = isDark ? 'rgba(255, 255, 255, 0.8)' : 'rgba(0, 0, 0, 0.8)';
         Chart.defaults.borderColor = isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.1)';
+        if (typeof window.mikuChartTheme === 'function') window.mikuChartTheme(Chart, isDark); // miku
 
         nodes.forEach((node) => {
           if (node.__chartInstance) {

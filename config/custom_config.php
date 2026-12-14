@@ -811,12 +811,13 @@ function themeConfig($form)
     $MermaidLightTheme = new Typecho_Widget_Helper_Form_Element_Select(
         'MermaidLightTheme',
         array(
-            'default' => 'default（默认）',
+            'miku' => '初音未来（跟随主题配色）', /* miku */
+            'default' => 'default',
             'forest' => 'forest',
             'neutral' => 'neutral',
             'base' => 'base',
         ),
-        'default',
+        'miku',
         'Mermaid 亮色模式主题',
         '介绍：浅色模式下 Mermaid 图表的配色主题'
     );
@@ -825,12 +826,13 @@ function themeConfig($form)
     $MermaidDarkTheme = new Typecho_Widget_Helper_Form_Element_Select(
         'MermaidDarkTheme',
         array(
-            'dark' => 'dark（默认）',
+            'miku' => '初音未来（跟随主题配色）', /* miku */
+            'dark' => 'dark',
             'neutral' => 'neutral',
             'forest' => 'forest',
             'default' => 'default',
         ),
-        'dark',
+        'miku',
         'Mermaid 暗黑模式主题',
         '介绍：深色模式下 Mermaid 图表的配色主题'
     );

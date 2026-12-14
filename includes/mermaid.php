@@ -1,7 +1,7 @@
 <?php if (!defined('__TYPECHO_ROOT_DIR__')) exit; ?>
 <?php
-$mermaidLightTheme = !empty($this->options->MermaidLightTheme) ? $this->options->MermaidLightTheme : 'default';
-$mermaidDarkTheme = !empty($this->options->MermaidDarkTheme) ? $this->options->MermaidDarkTheme : 'dark';
+$mermaidLightTheme = !empty($this->options->MermaidLightTheme) ? $this->options->MermaidLightTheme : 'miku'; // miku: 默认用主题配色
+$mermaidDarkTheme = !empty($this->options->MermaidDarkTheme) ? $this->options->MermaidDarkTheme : 'miku';
 $mermaidOpenInNewTab = ($this->options->MermaidOpenInNewTab !== 'off');
 $mermaidZoomPan = ($this->options->MermaidZoomPan !== 'off');
 $mermaidCdnHost = !empty($this->options->jsdelivrLink) ? $this->options->jsdelivrLink : 'cdn.jsdelivr.net';
@@ -252,11 +252,16 @@ $mermaidScriptUrl = 'https://' . $mermaidCdnHost . '/npm/mermaid@11/dist/mermaid
       if (!nodes.length) return;
       try {
         const mermaid = await loadMermaid();
-        mermaid.initialize({
+        /* miku: 选了「初音未来」时由 js/miku.js 提供 base 主题 + 配色变量 */
+        const theme = getMermaidTheme();
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const themeConfig = theme === 'miku'
+          ? (typeof window.mikuMermaidTheme === 'function' ? window.mikuMermaidTheme(isDark) : { theme: isDark ? 'dark' : 'default' })
+          : { theme };
+        mermaid.initialize(Object.assign({
           startOnLoad: false,
-          theme: getMermaidTheme(),
           securityLevel: 'loose'
-        });
+        }, themeConfig));
         for (const node of nodes) {
           const code = node.dataset.mermaidCode;
           if (!code) continue;
