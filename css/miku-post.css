@@ -1142,6 +1142,133 @@ html[data-theme] body.read-mode {
   color: #000821;
 }
 
+/* ---------- 打赏：差し入れ BOX ----------
+ * 演唱会后台收慰问品的箱子。按钮是粉色胶囊「差し入れ BOX」（原来的「打赏」两字缩成 0 号字，读屏仍会读到）；
+ * 弹出层是一张撕票边的卡片，每个二维码一圈 V 家色。 */
+.post-reward {
+  --reward-pop: var(--miku-surface);
+  margin-top: 64px;
+}
+
+.post-reward .reward-button {
+  padding: 9px 26px 9px 22px;
+  border: 2px solid var(--miku-pink);
+  border-radius: 999px;
+  background: var(--miku-pink);
+  color: #fff;
+  font-size: 0;
+  box-shadow: 0 6px 18px -8px var(--miku-pink);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.post-reward .reward-button i {
+  margin-right: 8px;
+  font-size: 15px;
+}
+
+.post-reward .reward-button::after {
+  content: "差し入れ BOX";
+  font-family: var(--miku-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.post-reward:hover .reward-button {
+  background: var(--miku-surface);
+  color: var(--miku-pink);
+  transform: translateY(-2px);
+}
+
+[data-theme="dark"] .post-reward .reward-button {
+  color: #000821;
+}
+
+[data-theme="dark"] .post-reward:hover .reward-button {
+  color: var(--miku-pink);
+}
+
+.post-reward .reward-main {
+  bottom: 52px;
+}
+
+.post-reward .reward-main .reward-all {
+  position: relative;
+  padding: 38px 18px 22px;
+  border: 1.5px solid var(--miku-line);
+  border-radius: var(--miku-radius);
+  background:
+    radial-gradient(circle at 1px 1px, var(--miku-teal-soft) 1px, transparent 1.6px) 0 0 / 18px 18px,
+    var(--miku-surface);
+  box-shadow: var(--miku-card-shadow-hover);
+}
+
+/* 顶上一行小标题 */
+.post-reward .reward-main .reward-all::before {
+  content: "✦ THANK YOU FOR THE SUPPORT ✦";
+  top: 12px;
+  bottom: auto;
+  height: auto;
+  color: var(--miku-teal-ink);
+  font-family: var(--miku-font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-align: center;
+}
+
+.post-reward .reward-main .reward-all::after {
+  bottom: -13px;
+  border-top-color: var(--miku-surface);
+  filter: drop-shadow(0 1.5px 0 var(--miku-line));
+}
+
+.post-reward .reward-main .reward-all .reward-item {
+  --vc: var(--miku-teal);
+  padding: 0 10px;
+}
+
+.post-reward .reward-main .reward-all .reward-item:nth-child(6n + 2) { --vc: var(--miku-pink); }
+.post-reward .reward-main .reward-all .reward-item:nth-child(6n + 3) { --vc: var(--vc-rin); }
+.post-reward .reward-main .reward-all .reward-item:nth-child(6n + 4) { --vc: var(--vc-kaito); }
+.post-reward .reward-main .reward-all .reward-item:nth-child(6n + 5) { --vc: var(--vc-luka); }
+.post-reward .reward-main .reward-all .reward-item:nth-child(6n + 6) { --vc: var(--vc-meiko); }
+
+.post-reward .reward-main .reward-all .reward-item a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.post-reward .reward-main .reward-all .reward-item img {
+  display: block;
+  padding: 6px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--vc);
+}
+
+.post-reward .reward-main .reward-all .reward-item .post-qr-code-desc {
+  display: inline-block;
+  width: auto;
+  margin-top: 12px;
+  padding: 2px 14px;
+  border-radius: 999px;
+  background: var(--vc);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* 夜间主题会把图片压暗，二维码不压，免得扫不出来 */
+[data-theme="dark"] .post-reward .reward-main .reward-all .reward-item img {
+  filter: none;
+}
+
+[data-theme="dark"] .post-reward .reward-main .reward-all .reward-item .post-qr-code-desc {
+  color: #000821;
+}
+
 /* ---------- 专辑卡片（系列文章，includes/miku_series.php） ----------
  * 正文之后一张「专辑」：左边一张 CD，右边专辑名和 TRACK 02 / 05，下面是曲目表，当前这篇高亮 */
 .miku-album {
