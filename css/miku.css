@@ -2434,6 +2434,314 @@ table thead {
   --art-theme: var(--miku-teal) !important;
 }
 
+/* 文章里的外挂组件：颜色名换成 V 家配色。
+   primary → ミク、info / blue → KAITO、warning / orange → リン、danger / red → MEIKO、pink → ルカ、green / success → 葱绿 */
+#article-container :is(.note, .hl-label, .inline-tag, .btn-beautify, .checkbox) {
+  --c: var(--miku-teal);
+  --c-ink: var(--miku-teal-ink);
+}
+
+#article-container :is(.note, .hl-label, .inline-tag, .btn-beautify, .checkbox):is(.default) { --c: #8fa3ab; --c-ink: var(--miku-muted); }
+#article-container :is(.note, .hl-label, .inline-tag, .btn-beautify, .checkbox):is(.info, .blue) { --c: var(--vc-kaito); --c-ink: var(--vc-kaito); }
+#article-container :is(.note, .hl-label, .inline-tag, .btn-beautify, .checkbox):is(.success, .green) { --c: #36b565; --c-ink: #1f8a4a; }
+#article-container :is(.note, .hl-label, .inline-tag, .btn-beautify, .checkbox):is(.warning, .orange) { --c: var(--vc-rin); --c-ink: #9a6a00; }
+#article-container :is(.note, .hl-label, .inline-tag, .btn-beautify, .checkbox):is(.danger, .red) { --c: var(--vc-meiko); --c-ink: #c03030; }
+#article-container :is(.note, .hl-label, .inline-tag, .btn-beautify, .checkbox):is(.pink) { --c: var(--miku-pink); --c-ink: var(--miku-pink); }
+#article-container :is(.note, .hl-label, .inline-tag, .btn-beautify, .checkbox):is(.purple) { --c: #9b7bea; --c-ink: #6e4fc4; }
+
+[data-theme="dark"] #article-container :is(.note, .hl-label, .inline-tag, .btn-beautify, .checkbox) { --c-ink: var(--c); }
+[data-theme="dark"] #article-container :is(.note, .hl-label, .inline-tag, .btn-beautify, .checkbox):is(.warning, .orange) { --c-ink: var(--vc-rin); }
+
+/* 提示框：圆角淡底，所有风格（flat / modern / simple）统一成一种 */
+#article-container .note {
+  margin: 0 0 12px;
+  padding: 14px 18px 14px 48px;
+  border: 1.5px solid color-mix(in srgb, var(--c) 45%, transparent) !important;
+  border-radius: var(--miku-radius-inner);
+  background: color-mix(in srgb, var(--c) 10%, var(--miku-surface)) !important;
+  color: var(--miku-ink) !important;
+}
+
+#article-container .note.no-icon {
+  padding-left: 18px;
+}
+
+#article-container .note > p {
+  margin: 0;
+}
+
+#article-container .note + br {
+  display: none;
+}
+
+#article-container .note:not(.no-icon)::before,
+#article-container .note > i:first-child {
+  position: absolute;
+  top: 50%;
+  left: 18px;
+  color: var(--c-ink) !important;
+  font-size: 16px;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+#article-container .note:has(> i:first-child)::before {
+  display: none;
+}
+
+/* 标记：淡底胶囊；行内标签：彩色粗字 */
+#article-container .hl-label {
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c) 22%, var(--miku-surface)) !important;
+  color: var(--miku-ink-strong);
+  font-weight: 600;
+}
+
+#article-container .inline-tag {
+  color: var(--c-ink);
+  font-weight: 700;
+}
+
+/* 按钮 */
+#article-container .btn-beautify {
+  margin: 0 6px 8px 0;
+  padding: 2px 18px;
+  border: 1.5px solid var(--c);
+  border-radius: 999px;
+  background: var(--c);
+  color: #fff;
+  font-family: var(--miku-font-display);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+#article-container .btn-beautify:not(.blue, .pink, .red, .purple, .orange, .green, .default) {
+  --c: var(--miku-teal-ink);
+  --c-ink: var(--miku-teal-ink);
+}
+
+[data-theme="dark"] #article-container .btn-beautify:not(.outline):is(:not(.blue, .pink, .red, .purple, .orange, .green, .default), .orange, .warning, .pink) {
+  color: #000821;
+}
+
+#article-container .btn-beautify.outline {
+  background: transparent;
+  color: var(--c-ink);
+}
+
+#article-container .btn-beautify:not(.outline):is(.orange, .warning) {
+  color: #3b2a00;
+}
+
+#article-container .btn-beautify.larger {
+  padding: 6px 26px;
+  font-size: 1.1em;
+}
+
+#article-container .btn-beautify:hover {
+  background: var(--miku-btn-hover);
+  border-color: var(--miku-btn-hover);
+  color: var(--miku-on-btn-hover);
+  transform: translateY(-2px);
+}
+
+/* 键盘按键：带一条葱绿底边的小键帽 */
+#article-container kbd,
+[data-theme="dark"] #article-container kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  margin: 0 2px;
+  padding: 1px 8px;
+  border: 1.5px solid var(--miku-line-soft);
+  border-bottom-width: 3px;
+  border-bottom-color: var(--miku-teal);
+  border-radius: 7px;
+  background: var(--miku-surface);
+  box-shadow: none;
+  color: var(--miku-ink-strong);
+  font-family: var(--miku-font-display);
+  font-size: 0.85em;
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* 复选框、单选 */
+#article-container .checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+
+#article-container .checkbox + br {
+  display: none;
+}
+
+#article-container .checkbox input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--c-ink);
+}
+
+/* 隐藏内容按钮 */
+#article-container :is(.hide-block, .hide-inline) > .hide-button {
+  padding: 3px 18px;
+  border-radius: 999px;
+  background: var(--miku-btn);
+  color: var(--miku-on-btn);
+  font-family: var(--miku-font-display);
+  font-weight: 700;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+#article-container :is(.hide-block, .hide-inline) > .hide-button::before {
+  content: "✦ ";
+}
+
+#article-container :is(.hide-block, .hide-inline) > .hide-button:hover {
+  background: var(--miku-btn-hover);
+  color: var(--miku-on-btn-hover);
+}
+
+#article-container .hide-block > .hide-content {
+  padding: 14px 18px;
+  border: 1.5px dashed var(--miku-teal-soft);
+  border-radius: var(--miku-radius-inner);
+}
+
+/* 折叠面板 */
+#article-container details.toggle {
+  margin: 0 0 16px;
+  border: 1.5px solid var(--miku-line-soft);
+  border-radius: var(--miku-radius-inner);
+  background: var(--miku-surface);
+  overflow: hidden;
+}
+
+#article-container details.toggle > .toggle-button {
+  padding: 10px 18px;
+  background: var(--miku-teal-wash);
+  color: var(--miku-ink-strong);
+  font-weight: 600;
+  list-style: none;
+}
+
+#article-container details.toggle > .toggle-button::-webkit-details-marker {
+  display: none;
+}
+
+#article-container details.toggle > .toggle-button::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 10px;
+  border-right: 2px solid var(--miku-teal-ink);
+  border-bottom: 2px solid var(--miku-teal-ink);
+  transform: translateY(-2px) rotate(-45deg);
+  transition: transform 0.2s;
+}
+
+#article-container details.toggle[open] > .toggle-button::before {
+  transform: translateY(-4px) rotate(45deg);
+}
+
+#article-container details.toggle > .toggle-content {
+  margin: 0;
+  padding: 14px 18px;
+}
+
+/* 标签页：胶囊标签，选中的填葱绿 */
+#article-container .tabs {
+  margin: 0 0 18px;
+  border: 1.5px solid var(--miku-line-soft);
+  border-radius: var(--miku-radius-inner);
+  background: var(--miku-surface);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+#article-container .tabs > .nav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 12px;
+  border-bottom: 1.5px dashed var(--miku-line-soft);
+  background: var(--miku-teal-wash);
+}
+
+#article-container .tabs > .nav-tabs > .tab button {
+  padding: 3px 16px;
+  border: 0 !important;
+  border-radius: 999px;
+  background: transparent !important;
+  color: var(--miku-ink);
+  font-weight: 600;
+}
+
+#article-container .tabs > .nav-tabs > .tab:not(.active) button:hover {
+  background: var(--miku-surface) !important;
+  color: var(--miku-teal-ink);
+}
+
+#article-container .tabs > .nav-tabs > .tab.active button {
+  background: var(--miku-btn) !important;
+  color: var(--miku-on-btn);
+}
+
+[data-theme="dark"] #article-container .tabs > .nav-tabs > .tab.active button,
+[data-theme="dark"] #article-container :is(.hide-block, .hide-inline) > .hide-button {
+  background: var(--miku-teal) !important;
+  color: #000821;
+}
+
+#article-container .tabs > .tab-contents .tab-item-content {
+  padding: 18px 22px;
+}
+
+#article-container .tabs .tab-to-top {
+  color: var(--miku-muted);
+}
+
+/* 图片说明（后台开「图片说明文字」时由 main.js 生成） */
+#article-container .img-alt {
+  margin: -4px 0 18px;
+  color: var(--miku-muted);
+  font-size: 13px;
+}
+
+#article-container .img-alt::before {
+  content: "✦ ";
+  color: var(--miku-teal);
+}
+
+/* 相册图片：圆角 */
+#article-container .gallery .fj-gallery-item img,
+#article-container .gallery-group {
+  border-radius: 8px;
+}
+
+/* 点开图片后的灯箱（Fancybox） */
+.fancybox__container {
+  --fancybox-bg: rgba(0, 8, 33, 0.94);
+  --fancybox-accent-color: var(--miku-teal);
+  --f-button-color: #e6eef5;
+  --f-button-hover-color: #2fe3d8;
+  --f-button-bg: rgba(12, 23, 48, 0.72);
+  --f-button-hover-bg: rgba(12, 23, 48, 0.9);
+  --f-progress-color: var(--miku-teal);
+}
+
+.fancybox__container .fancybox__thumbs .is-nav-selected .fancybox__thumb::after {
+  border-color: var(--miku-teal);
+}
+
 /* ---------- 6. 特效 ---------- */
 /* 顶部阅读进度条，进度由 js/miku.js 写入 */
 #miku-stage-progress {
