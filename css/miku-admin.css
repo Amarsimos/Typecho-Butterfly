@@ -1,0 +1,177 @@
+/* Typecho-Butterfly-Miku — 后台配色（plugins/MikuLogin 在登录页以外的后台页面加载）。
+ * 只换颜色，不改布局：深色导航换成夜空蓝并加一条三色彩条，蓝色主色换成葱绿，灰色底换成淡葱色。
+ * 对照 Typecho 1.3 admin/css/style.css 里的颜色逐条覆盖。 */
+body {
+  background: #f6fcfc;
+  color: #2c3a40;
+}
+
+a,
+.typecho-post-area #custom-field summary:hover,
+.typecho-post-area #custom-field .typecho-label a:hover {
+  color: #0b7f79;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #39c5bb;
+  outline-offset: 1px;
+}
+
+/* 导航：夜空蓝，底部一条 葱绿 / 青 / 粉 / 黄 彩条 */
+.typecho-head-nav,
+.typecho-head-nav menu,
+.typecho-head-nav .menu-bar {
+  background: #0c1730;
+}
+
+.typecho-head-nav {
+  box-shadow: inset 0 -3px 0 transparent;
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(to right, #39c5bb, #90ddea 40%, #ffc4de 70%, #ffdd90) 1;
+}
+
+.typecho-head-nav nav > menu > li:first-child,
+.typecho-head-nav nav > menu > li.operate a:first-child {
+  border-left-color: #1b2d52;
+}
+
+.typecho-head-nav nav > menu > li > a,
+.typecho-head-nav .menu-bar[open] summary {
+  border-color: #1b2d52;
+}
+
+.typecho-head-nav nav > menu > li > a:hover,
+.typecho-head-nav nav > menu > li > a:focus,
+.typecho-head-nav nav > menu > li:not(.operate):hover > a,
+.typecho-head-nav nav > menu > li.operate a:hover,
+.typecho-head-nav nav > menu > li menu,
+.typecho-head-nav nav {
+  background: #13264d;
+}
+
+.typecho-head-nav nav > menu > li:not(.operate).focus > a {
+  background: #13264d;
+  box-shadow: inset 0 -3px 0 #39c5bb;
+  color: #fff;
+}
+
+.typecho-head-nav nav > menu > li menu > li a:hover,
+.typecho-head-nav nav > menu > li menu > li a:focus {
+  background: #0c1730;
+  color: #2fe3d8;
+}
+
+/* 按钮 */
+.primary,
+#ui-datepicker-div .ui-datepicker-current-day a,
+div.token-input-dropdown ul li.token-input-selected-dropdown-item {
+  background-color: #0b7f79 !important;
+  color: #fff;
+}
+
+.primary:hover {
+  background-color: #096b66 !important;
+}
+
+.primary:active,
+.primary.active {
+  background-color: #085d59 !important;
+}
+
+.primary:disabled {
+  background-color: #5fb3ad !important;
+}
+
+.btn-warn,
+.btn.btn-warn {
+  background-color: #c4306f;
+  color: #fff;
+}
+
+.btn-warn:hover,
+.btn.btn-warn:hover {
+  background-color: #ac2862;
+}
+
+.btn,
+#ui-datepicker-div .ui-datepicker-current,
+#ui-datepicker-div .ui-datepicker-close {
+  background-color: #e3f4f3;
+  color: #2c3a40;
+}
+
+#ui-datepicker-div .ui-slider .ui-slider-handle {
+  background-color: #0b7f79;
+}
+
+/* 原来的浅灰底 */
+.typecho-pager li a:hover,
+.typecho-pager li.current a,
+.typecho-option-tabs li.current a,
+.typecho-option-tabs li.active a,
+.typecho-option-tabs li a:hover,
+.tag-list.typecho-list-notable li:hover,
+.typecho-page-title a,
+#wmd-button-bar .wmd-button-row li:hover,
+#wmd-button-bar .wmd-edittab a.active,
+#ui-datepicker-div .ui-datepicker-calendar a:hover,
+#ui-datepicker-div .ui-datepicker-today a,
+li.token-input-selected-token {
+  background-color: #e3f4f3;
+}
+
+.typecho-option-tabs li.current a,
+.typecho-option-tabs li.active a,
+.typecho-pager li.current a {
+  color: #0b7f79;
+  font-weight: bold;
+}
+
+.typecho-list-table tbody tr:hover,
+.dropdown-menu a:hover {
+  background-color: #f0fafa;
+}
+
+.typecho-list-table tbody tr.checked {
+  background-color: #ecfaf9;
+}
+
+#typecho-welcome {
+  border-left: 4px solid #39c5bb;
+  background-color: #ecfaf9;
+}
+
+/* 评论数等小气泡：粉色 */
+a.balloon-button {
+  background: #ffd9ea;
+  color: #b71e6f;
+}
+
+/* 编辑器 */
+#wmd-preview code {
+  color: #b71e6f;
+}
+
+#wmd-preview blockquote {
+  border-left-color: #39c5bb;
+}
+
+#wmd-preview hr {
+  border-color: #bdebe7;
+}
+
+.wmd-prompt-dialog {
+  background: #f6fcfc;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="url"]:focus,
+textarea:focus {
+  border-color: #39c5bb;
+}

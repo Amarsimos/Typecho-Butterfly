@@ -12,11 +12,11 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
 }
 
 /**
- * 把后台登录页、注册页换成 Butterfly-Miku 主题的初音未来风格（演唱会后台通行证）。样式文件在主题的 css/miku-login.css，换成别的主题时自动不生效。
+ * 把后台登录页、注册页换成 Butterfly-Miku 主题的初音未来风格（演唱会后台通行证），其他后台页面换成初音配色。样式文件在主题的 css/miku-login.css 和 css/miku-admin.css，换成别的主题时自动不生效。
  *
  * @package MikuLogin
  * @author Butterfly-Miku
- * @version 1.0.0
+ * @version 1.1.0
  */
 class Plugin implements PluginInterface
 {
@@ -31,6 +31,26 @@ class Plugin implements PluginInterface
 
     public static function config(Form $form)
     {
+        $skin = new Form\Element\Radio(
+            'adminSkin',
+            ['on' => '开启', 'off' => '关闭'],
+            'on',
+            '其他后台页面换成初音配色',
+            '导航栏换成夜空蓝加三色彩条，按钮和链接换成葱绿。只换颜色，不改布局。登录页的样式不受这一项影响。'
+        );
+        $form->addInput($skin);
+    }
+
+    /**
+     * 插件在加这个选项之前就启用过时，Typecho 里还没有它的设置，读取会抛异常：这时按「开启」处理。
+     */
+    private static function adminSkinOn(): bool
+    {
+        try {
+            return Options::alloc()->plugin('MikuLogin')->adminSkin !== 'off';
+        } catch (\Throwable $e) {
+            return true;
+        }
     }
 
     public static function personalConfig(Form $form)
@@ -43,11 +63,17 @@ class Plugin implements PluginInterface
     public static function header($header)
     {
         $script = basename((string) ($_SERVER['SCRIPT_NAME'] ?? ''));
+        $options = Options::alloc();
+
+        // 登录页、注册页以外的后台页面：只换配色（主题的 css/miku-admin.css），插件设置里可以关掉
         if ($script !== 'login.php' && $script !== 'register.php') {
-            return $header;
+            if (!self::adminSkinOn() || !is_file($options->themeFile($options->theme, 'css/miku-admin.css'))) {
+                return $header;
+            }
+            return $header . "\n" . '<link rel="stylesheet" href="'
+                . htmlspecialchars(Common::url('css/miku-admin.css?v1.0.1', $options->themeUrl)) . '">';
         }
 
-        $options = Options::alloc();
         if (!is_file($options->themeFile($options->theme, 'css/miku-login.css'))) {
             return $header;
         }
