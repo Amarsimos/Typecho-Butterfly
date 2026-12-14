@@ -57,7 +57,13 @@ $mikuCssUrl = function ($url) {
   <!--<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/justifiedGallery/dist/css/justifiedGallery.min.css">-->
   <link rel="stylesheet" href="<?php $this->options->themeUrl('index.css?v1.7.3'); ?>">
   <link rel="stylesheet" href="<?php $this->options->themeUrl('css/style.css?v1.8.2'); ?>">
-  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v3.16.1'); ?>">
+  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v3.17.0'); ?>">
+  <?php /* miku: 文章页样式。文章和独立页面同步加载；其他页面异步加载，PJAX 切到文章时已经在缓存里 */ ?>
+  <?php if ($this->is('single')) : ?>
+  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-post.css?v1.0.0'); ?>">
+  <?php else : ?>
+  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-post.css?v1.0.0'); ?>" media="print" onload="this.media='all'">
+  <?php endif; ?>
   <?php if ($this->options->mikuFontCjk !== 'off'): ?>
   <!-- miku: 中文圆体（寒蝉全圆体，SIL OFL 1.1）。按字切片，只下载页面用到的部分；异步加载，不阻塞渲染 -->
   <link rel="stylesheet" href="https://<?php $this->options->jsdelivrLink() ?>/npm/@chinese-fonts/hcqyt@2.0.0/dist/ChillRoundFRegular/result.css" media="print" onload="this.media='all'">
