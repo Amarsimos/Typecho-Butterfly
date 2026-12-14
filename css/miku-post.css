@@ -1022,6 +1022,92 @@ html[data-theme] body.read-mode {
   font-weight: 700;
 }
 
+/* ENCORE（相关推荐）：和照片墙相册一样的圆角封面卡片，左上角编号 ENCORE 01 */
+.relatedPosts > .relatedPosts-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+  counter-reset: miku-encore;
+}
+
+.relatedPosts > .relatedPosts-list > div {
+  width: auto;
+  height: 180px;
+  margin: 0;
+  border: 1.5px solid var(--miku-line-soft);
+  border-radius: var(--miku-radius);
+  background: #000821;
+  counter-increment: miku-encore;
+  transition: border-color 0.2s, transform 0.25s, box-shadow 0.25s;
+}
+
+.relatedPosts > .relatedPosts-list > div:hover {
+  border-color: var(--miku-pink);
+  box-shadow: var(--miku-card-shadow-hover);
+  transform: translateY(-3px);
+}
+
+.relatedPosts > .relatedPosts-list > div .cover {
+  object-fit: cover;
+  opacity: 0.6;
+}
+
+.relatedPosts > .relatedPosts-list > div:hover .cover {
+  opacity: 0.75;
+  transform: scale(1.05);
+}
+
+.relatedPosts > .relatedPosts-list .content {
+  top: auto;
+  bottom: 0;
+  padding: 44px 18px 14px;
+  background: linear-gradient(to top, rgba(0, 8, 33, 0.9), rgba(0, 8, 33, 0));
+  text-align: left;
+  transform: none;
+}
+
+.relatedPosts > .relatedPosts-list .content::before {
+  content: "ENCORE " counter(miku-encore, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: #ffe9b0;
+  font-family: var(--miku-font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+}
+
+.relatedPosts > .relatedPosts-list .content .date {
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--miku-font-display);
+  font-size: 12px;
+}
+
+.relatedPosts > .relatedPosts-list .content .title {
+  color: #fff;
+  font-family: var(--miku-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+@media screen and (max-width: 768px) {
+  .relatedPosts > .relatedPosts-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .relatedPosts > .relatedPosts-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .relatedPosts > .relatedPosts-list > div {
+    height: 150px;
+  }
+}
+
 /* ---------- 专辑卡片（系列文章，includes/miku_series.php） ----------
  * 正文之后一张「专辑」：左边一张 CD，右边专辑名和 TRACK 02 / 05，下面是曲目表，当前这篇高亮 */
 .miku-album {
