@@ -1,0 +1,389 @@
+/* Typecho-Butterfly-Miku — 后台登录页 / 注册页（由插件 plugins/MikuLogin 注入）
+ * 概念：演唱会的后台通行证。左边露出首页大图，右边是一张挂绳通行证卡片。 */
+
+@font-face {
+  font-family: "Miku Display";
+  src: url("fonts/fredoka-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF;
+}
+
+:root {
+  --ml-teal: #39c5bb;
+  --ml-teal-ink: #0b7f79;
+  --ml-teal-soft: #bdebe7;
+  --ml-teal-wash: rgba(57, 197, 187, 0.18);
+  --ml-pink: #d42580;
+  --ml-yellow: #ffdd90;
+  --ml-cyan: #90ddea;
+  --ml-pink-soft: #ffc4de;
+  --ml-ink: #1d282d;
+  --ml-muted: #5f747c;
+  --ml-bg: #f6fcfc;
+  --ml-surface: #ffffff;
+  --ml-field: #f6fcfc;
+  --ml-btn: #0b7f79;
+  --ml-on-btn: #ffffff;
+  --ml-btn-hover: #39c5bb;
+  --ml-on-btn-hover: #06312e;
+  --ml-veil: linear-gradient(100deg, rgba(246, 252, 252, 0) 30%, rgba(246, 252, 252, 0.78) 56%, #f6fcfc 74%);
+  --ml-veil-mobile: linear-gradient(180deg, rgba(246, 252, 252, 0.05) 0%, rgba(246, 252, 252, 0.8) 40%, #f6fcfc 56%);
+  --ml-shadow: 0 30px 60px -30px rgba(11, 127, 121, 0.6);
+  --ml-hero: var(--login-hero-day, none);
+  --ml-font: "Miku Display", "寒蝉全圆体", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --ml-tails: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 30'%3E%3Cpath d='M150 4c.5 5.6 3.4 8.5 9 9-5.6.5-8.5 3.4-9 9-.5-5.6-3.4-8.5-9-9 5.6-.5 8.5-3.4 9-9z'/%3E%3Crect x='126' y='8.5' width='9' height='9' rx='2'/%3E%3Crect x='165' y='8.5' width='9' height='9' rx='2'/%3E%3Cpath d='M126 9.5C90 2 40 6 0 27c44-13 90-14 126-10.5z'/%3E%3Cpath d='M121 19.5C97 20 70 23 46 29.5c26-3.5 51-6 75-7z'/%3E%3Cpath d='M174 9.5C210 2 260 6 300 27c-44-13-90-14-126-10.5z'/%3E%3Cpath d='M179 19.5C203 20 230 23 254 29.5c-26-3.5-51-6-75-7z'/%3E%3C/svg%3E");
+  --ml-spark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2339c5bb' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] {
+  --ml-teal: #2fe3d8;
+  --ml-teal-ink: #2fe3d8;
+  --ml-teal-soft: rgba(47, 227, 216, 0.35);
+  --ml-teal-wash: rgba(47, 227, 216, 0.16);
+  --ml-pink: #ff8fcb;
+  --ml-ink: #fdfdfd;
+  --ml-muted: #9cadbb;
+  --ml-bg: #000821;
+  --ml-surface: #0c1730;
+  --ml-field: #081127;
+  --ml-btn: #2fe3d8;
+  --ml-on-btn: #000821;
+  --ml-btn-hover: #ff8fcb;
+  --ml-on-btn-hover: #000821;
+  --ml-veil: linear-gradient(100deg, rgba(0, 8, 33, 0.1) 30%, rgba(0, 8, 33, 0.82) 56%, #000821 74%);
+  --ml-veil-mobile: linear-gradient(180deg, rgba(0, 8, 33, 0.1) 0%, rgba(0, 8, 33, 0.85) 40%, #000821 56%);
+  --ml-shadow: 0 0 40px -10px rgba(47, 227, 216, 0.45);
+  --ml-hero: var(--login-hero-night, var(--login-hero-day, none));
+  color-scheme: dark;
+}
+
+html.miku-login,
+html.miku-login body.body-100 {
+  min-height: 100%;
+  background: var(--ml-bg);
+}
+
+html.miku-login body.body-100 {
+  position: relative;
+  margin: 0;
+  color: var(--ml-ink);
+  font-family: var(--ml-font);
+}
+
+/* 首页大图铺满，右侧渐隐到底色；底色上有一层点阵 */
+html.miku-login body.body-100::before,
+html.miku-login body.body-100::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+html.miku-login body.body-100::before {
+  background: var(--ml-veil), var(--ml-hero) left center / cover no-repeat, var(--ml-bg);
+}
+
+html.miku-login body.body-100::after {
+  background: radial-gradient(circle, var(--ml-teal-soft) 1.2px, transparent 1.6px) 0 0 / 22px 22px;
+  -webkit-mask: linear-gradient(100deg, transparent 52%, #000 80%);
+  mask: linear-gradient(100deg, transparent 52%, #000 80%);
+  opacity: 0.7;
+}
+
+html.miku-login .typecho-login-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px max(6vw, 24px);
+}
+
+/* 通行证卡片 */
+html.miku-login .typecho-login {
+  position: relative;
+  box-sizing: border-box;
+  width: 360px;
+  max-width: 100%;
+  margin: 0 4vw 0 0;
+  padding: 70px 32px 26px;
+  border: 2px solid var(--ml-teal);
+  border-radius: 22px;
+  background:
+    linear-gradient(90deg, var(--ml-teal), var(--ml-cyan) 40%, var(--ml-pink-soft) 70%, var(--ml-yellow)) top / 100% 8px no-repeat,
+    var(--ml-surface);
+  box-shadow: var(--ml-shadow);
+  text-align: left;
+}
+
+/* 挂绳孔 */
+html.miku-login .typecho-login::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 64px;
+  height: 12px;
+  border: 2px solid var(--ml-teal-soft);
+  border-radius: 999px;
+  background: var(--ml-bg);
+  transform: translateX(-50%);
+}
+
+/* 右下角空心 01 */
+html.miku-login .typecho-login::after {
+  content: "01";
+  position: absolute;
+  right: 18px;
+  bottom: 8px;
+  color: transparent;
+  font-family: var(--ml-font);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+  -webkit-text-stroke: 1.5px var(--ml-teal-soft);
+  pointer-events: none;
+}
+
+html.miku-login .typecho-login h1 {
+  margin: 0 0 26px;
+  font-size: 0;
+  line-height: 1;
+  text-align: left;
+}
+
+html.miku-login .typecho-login h1::before {
+  content: "BACKSTAGE PASS";
+  display: block;
+  margin-bottom: 10px;
+  padding-left: 22px;
+  background: var(--ml-spark) left center / 14px 14px no-repeat;
+  color: var(--ml-pink);
+  font-family: var(--ml-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+}
+
+html.miku-login .typecho-login h1 a {
+  display: block;
+  overflow: hidden;
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--ml-ink);
+  font-family: var(--ml-font);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  text-decoration: none;
+  text-indent: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 站点名下面的双马尾分隔线 */
+html.miku-login .typecho-login h1::after {
+  content: "";
+  display: block;
+  width: 150px;
+  height: 15px;
+  margin-top: 12px;
+  background: var(--ml-teal);
+  -webkit-mask: var(--ml-tails) left center / contain no-repeat;
+  mask: var(--ml-tails) left center / contain no-repeat;
+}
+
+html.miku-login .typecho-login form p {
+  margin: 0 0 14px;
+}
+
+html.miku-login .typecho-login .text-l {
+  box-sizing: border-box;
+  height: 46px;
+  padding: 0 20px;
+  border: 1.5px solid var(--ml-teal-soft);
+  border-radius: 999px;
+  background: var(--ml-field);
+  color: var(--ml-ink);
+  font-family: var(--ml-font);
+  font-size: 15px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+html.miku-login .typecho-login .text-l::placeholder {
+  color: var(--ml-muted);
+}
+
+html.miku-login .typecho-login .text-l:focus {
+  border-color: var(--ml-teal);
+  outline: 0;
+  box-shadow: 0 0 0 4px var(--ml-teal-wash);
+}
+
+html.miku-login .typecho-login .submit {
+  margin-top: 22px;
+}
+
+html.miku-login .typecho-login .btn.primary {
+  height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ml-btn);
+  color: var(--ml-on-btn);
+  font-family: var(--ml-font);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+html.miku-login .typecho-login .btn.primary::after {
+  content: " ✦";
+  letter-spacing: 0;
+}
+
+html.miku-login .typecho-login .btn.primary:hover {
+  background: var(--ml-btn-hover);
+  color: var(--ml-on-btn-hover);
+  transform: translateY(-2px);
+}
+
+html.miku-login .typecho-login .btn.primary:focus-visible {
+  outline: 3px solid var(--ml-pink);
+  outline-offset: 3px;
+}
+
+html.miku-login .typecho-login label[for="remember"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ml-muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+html.miku-login .typecho-login input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--ml-teal-ink);
+}
+
+/* 底部：撕票线 + 返回首页 */
+html.miku-login .typecho-login .more-link {
+  position: relative;
+  margin: 22px -32px 0;
+  padding: 18px 32px 6px;
+  border-top: 2px dashed var(--ml-teal-soft);
+  color: var(--ml-muted);
+  font-size: 13px;
+  text-align: left;
+}
+
+html.miku-login .typecho-login .more-link::before,
+html.miku-login .typecho-login .more-link::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--ml-teal);
+  border-radius: 50%;
+  background: var(--ml-bg);
+}
+
+html.miku-login .typecho-login .more-link::before {
+  left: -12px;
+  clip-path: inset(0 0 0 50%);
+}
+
+html.miku-login .typecho-login .more-link::after {
+  right: -12px;
+  clip-path: inset(0 50% 0 0);
+}
+
+html.miku-login .typecho-login .more-link a {
+  color: var(--ml-teal-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+html.miku-login .typecho-login .more-link a:hover {
+  color: var(--ml-pink);
+}
+
+/* 登录失败等提示 */
+html.miku-login .message.popup {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  z-index: 10;
+  width: auto;
+  max-width: 90vw;
+  padding: 10px 22px;
+  border: 2px solid var(--ml-pink);
+  border-radius: 999px;
+  background: var(--ml-surface);
+  box-shadow: var(--ml-shadow);
+  color: var(--ml-ink);
+  font-family: var(--ml-font);
+  transform: translateX(-50%);
+}
+
+html.miku-login .message.popup.success {
+  border-color: var(--ml-teal);
+}
+
+html.miku-login .message.popup ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media screen and (max-width: 760px) {
+  html.miku-login body.body-100::before {
+    background: var(--ml-veil-mobile), var(--ml-hero) center top / auto 64vh no-repeat, var(--ml-bg);
+  }
+
+  html.miku-login body.body-100::after {
+    -webkit-mask: linear-gradient(180deg, transparent 45%, #000 75%);
+    mask: linear-gradient(180deg, transparent 45%, #000 75%);
+  }
+
+  html.miku-login .typecho-login-wrap {
+    align-items: flex-end;
+    justify-content: center;
+    padding: 28vh 18px 28px;
+  }
+
+  html.miku-login .typecho-login {
+    margin: 0;
+    padding: 64px 24px 22px;
+  }
+
+  html.miku-login .typecho-login .more-link {
+    margin: 22px -24px 0;
+    padding: 18px 24px 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.miku-login .typecho-login .btn.primary,
+  html.miku-login .typecho-login .text-l {
+    transition: none;
+  }
+
+  html.miku-login .typecho-login .btn.primary:hover {
+    transform: none;
+  }
+}
