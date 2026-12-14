@@ -21,7 +21,7 @@
   --miku-teal-ink: #0b7f79;
   --miku-teal-soft: #bdebe7;
   --miku-teal-wash: #ecfaf9;
-  --miku-pink: #e12885;
+  --miku-pink: #d42580; /* 比官网的 #e12885 深一点点，白底小字对比度 4.8:1 */
   --miku-pink-soft: #ffc4de;
   --miku-yellow: #ffdd90;
   --miku-cyan: #90ddea;
@@ -29,7 +29,7 @@
   /* 文字与线 */
   --miku-ink: #2c3a40;
   --miku-ink-strong: #1d282d;
-  --miku-muted: #6b8088;
+  --miku-muted: #5f747c;
   --miku-line: #1fa7a0;
   --miku-line-soft: #bdebe7;
 
@@ -58,6 +58,14 @@
 
   /* 三色点缀，首页卡片按顺序轮流使用 */
   --miku-tint-1: #90ddea;
+  /* VOCALOID 角色代表色（标签用）：初音ミク / 鏡音リン / 鏡音レン / 巡音ルカ / KAITO / MEIKO */
+  --vc-miku: #39c5bb;
+  --vc-rin: #ffcc11;
+  --vc-len: #ffee11;
+  --vc-luka: #ffbbcc;
+  --vc-kaito: #3366cc;
+  --vc-meiko: #dd4444;
+  --miku-negi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg transform='rotate(38 12 12)'%3E%3Cpath d='M10.4 12.6 8.5 2.4c.8-.9 2.2-.5 2.5.6l1.2 9.6Z' fill='%23238c4e'/%3E%3Cpath d='M11.8 12.6 13.5 1.6c1.1-.6 2.3.1 2.2 1.3l-1.6 9.7Z' fill='%2336b565'/%3E%3Crect x='9.8' y='11.4' width='4.4' height='9.6' rx='2.2' fill='%23f6fbea' stroke='%2393c97f' stroke-width='.7'/%3E%3Cpath d='M10.8 21.4l-.9 1.8M12 21.6v1.9M13.2 21.4l.9 1.8' stroke='%23bfae7d' stroke-width='.8' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
   --miku-tint-2: #ffc4de;
   --miku-tint-3: #ffdd90;
   --miku-teal-shade: #2aaca3;
@@ -78,7 +86,7 @@
   --miku-hl-number: #a15c00;
   --miku-hl-title: #2a6fb8;
   --miku-hl-builtin: #7a4fd0;
-  --miku-hl-comment: #8a9ba3;
+  --miku-hl-comment: #5f747c;
   --miku-bullet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24'%3E%3Cpath fill='%2339c5bb' d='M12 0C12.6 7 17 11.4 24 12 17 12.6 12.6 17 12 24 11.4 17 7 12.6 0 12 7 11.4 11.4 7 12 0Z'/%3E%3C/svg%3E");
 
   /* 形状与字体 */
@@ -173,6 +181,8 @@
   --miku-nav-ink: #fdfdfd;
 
   --miku-tint-1: rgba(47, 227, 216, 0.4);
+  --vc-kaito: #6f9bff;
+  --vc-meiko: #ff6b6b;
   --miku-tint-2: rgba(255, 143, 203, 0.4);
   --miku-tint-3: rgba(255, 233, 176, 0.36);
   --miku-teal-shade: #1fb9b0;
@@ -1129,19 +1139,53 @@ h6,
   letter-spacing: 0.03em;
 }
 
-#aside-content .card-tag-cloud a {
-  margin: 3px 4px 3px 0;
-  padding: 0 12px;
-  border: 1.5px solid var(--miku-line-soft);
+/* 标签：V 家六人的代表色。颜色由 js/miku.js 按标签名写入 data-vc，同一个标签在哪儿都是同一个颜色 */
+#aside-content .card-tag-cloud a,
+.tag-cloud-list a.tagslink,
+#post .tag_share .post-meta__tags {
+  --vc: var(--vc-miku);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1.5px solid color-mix(in srgb, var(--vc) 62%, transparent);
   border-radius: 999px;
-  line-height: 1.9;
+  background: color-mix(in srgb, var(--vc) 16%, var(--miku-surface));
+  color: var(--miku-ink-strong) !important;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
 }
 
-#aside-content .card-tag-cloud a:hover,
-.tag-cloud-list a:hover {
-  border-color: var(--miku-btn-hover);
-  background: var(--miku-btn-hover);
-  color: var(--miku-on-btn-hover) !important;
+#aside-content .card-tag-cloud a::before,
+.tag-cloud-list a.tagslink::before,
+#post .tag_share .post-meta__tags::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vc);
+}
+
+#aside-content .card-tags .card-tag-cloud a:hover,
+.tag-cloud-list a.tagslink:hover,
+#post .tag_share .post-meta__tags:hover {
+  border-color: var(--vc);
+  background: color-mix(in srgb, var(--vc) 40%, var(--miku-surface));
+  color: var(--miku-ink-strong) !important;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+[data-vc="rin"] { --vc: var(--vc-rin) !important; }
+[data-vc="len"] { --vc: var(--vc-len) !important; }
+[data-vc="luka"] { --vc: var(--vc-luka) !important; }
+[data-vc="kaito"] { --vc: var(--vc-kaito) !important; }
+[data-vc="meiko"] { --vc: var(--vc-meiko) !important; }
+
+#aside-content .card-tag-cloud a {
+  display: inline-flex !important;
+  margin: 3px 4px 3px 0;
+  padding: 0 12px 0 9px;
+  line-height: 1.9;
 }
 
 /* 目录 */
@@ -1541,25 +1585,12 @@ h6,
   content: none;
 }
 
-/* 标签页：三色胶囊 */
+/* 标签页：V 家配色胶囊（颜色规则见「4. 组件」） */
 .tag-cloud-list a.tagslink {
+  display: inline-flex !important;
   margin: 0 6px 10px 0 !important;
-  padding: 2px 16px;
-  border: 1.5px solid var(--miku-line-soft);
-  border-radius: 999px;
-  background: var(--miku-surface);
-  color: var(--miku-ink-strong) !important;
+  padding: 2px 16px 2px 12px;
   zoom: 1;
-}
-
-.tag-cloud-list a.tagslink:nth-child(3n + 1) { background: var(--miku-tint-1); border-color: transparent; }
-.tag-cloud-list a.tagslink:nth-child(3n + 2) { background: var(--miku-tint-2); border-color: transparent; }
-.tag-cloud-list a.tagslink:nth-child(3n) { background: var(--miku-tint-3); border-color: transparent; }
-
-.tag-cloud-list a.tagslink:hover {
-  background: var(--miku-btn-hover);
-  color: var(--miku-on-btn-hover) !important;
-  transform: translateY(-2px);
 }
 
 /* 友链 = GUESTS：线框卡片，头像套一圈葱绿 */
@@ -1659,29 +1690,29 @@ h6,
 }
 
 /* 分类 / 标签 / 搜索结果列表（archive.php）：日期块由模板输出，信息行只留分类和评论 */
-#recent-posts > .recent-post-item > .recent-post-info > .miku-date ~ .article-meta-wrap {
+#recent-posts > .recent-post-item > .recent-post-info > .miku-date.is-list ~ .article-meta-wrap {
   font-size: 0;
 }
 
-#recent-posts > .recent-post-item > .recent-post-info > .miku-date ~ .article-meta-wrap > :is(.fa-history, .article-meta-label, time),
-#recent-posts > .recent-post-item > .recent-post-info > .miku-date ~ .article-meta-wrap .article-meta__separator,
-#recent-posts > .recent-post-item > .recent-post-info > .miku-date ~ .article-meta-wrap .post-meta-date[itemprop="author"],
-#recent-posts > .recent-post-item > .recent-post-info > .miku-date ~ .article-meta-wrap .article-meta__icon {
+#recent-posts > .recent-post-item > .recent-post-info > .miku-date.is-list ~ .article-meta-wrap > :is(.fa-history, .article-meta-label, time),
+#recent-posts > .recent-post-item > .recent-post-info > .miku-date.is-list ~ .article-meta-wrap .article-meta__separator,
+#recent-posts > .recent-post-item > .recent-post-info > .miku-date.is-list ~ .article-meta-wrap .post-meta-date[itemprop="author"],
+#recent-posts > .recent-post-item > .recent-post-info > .miku-date.is-list ~ .article-meta-wrap .article-meta__icon {
   display: none;
 }
 
-#recent-posts > .recent-post-item > .recent-post-info > .miku-date ~ .article-meta-wrap > .article-meta {
+#recent-posts > .recent-post-item > .recent-post-info > .miku-date.is-list ~ .article-meta-wrap > .article-meta {
   display: flex;
   align-items: center;
   gap: 6px 14px;
   font-size: 13px;
 }
 
-#recent-posts > .recent-post-item > .recent-post-info > .miku-date ~ .article-meta-wrap > .article-meta > .post-meta-date:not([itemprop]) {
+#recent-posts > .recent-post-item > .recent-post-info > .miku-date.is-list ~ .article-meta-wrap > .article-meta > .post-meta-date:not([itemprop]) {
   font-size: 0;
 }
 
-#recent-posts > .recent-post-item > .recent-post-info > .miku-date ~ .article-meta-wrap > .article-meta > .post-meta-date:not([itemprop]) > a {
+#recent-posts > .recent-post-item > .recent-post-info > .miku-date.is-list ~ .article-meta-wrap > .article-meta > .post-meta-date:not([itemprop]) > a {
   display: inline-block;
   padding: 0 10px;
   border-radius: 999px;
@@ -1692,11 +1723,11 @@ h6,
   line-height: 1.7;
 }
 
-#recent-posts > .recent-post-item > .recent-post-info > .miku-date ~ .article-meta-wrap > .article-meta > .post-meta-date:not([itemprop]) > a + a {
+#recent-posts > .recent-post-item > .recent-post-info > .miku-date.is-list ~ .article-meta-wrap > .article-meta > .post-meta-date:not([itemprop]) > a + a {
   margin-left: 6px;
 }
 
-#recent-posts > .recent-post-item > .recent-post-info > .miku-date ~ .article-meta-wrap > .article-meta > .fa-comments {
+#recent-posts > .recent-post-item > .recent-post-info > .miku-date.is-list ~ .article-meta-wrap > .article-meta > .fa-comments {
   margin-right: -8px;
 }
 
@@ -2215,17 +2246,6 @@ table thead {
   color: var(--miku-teal-ink);
 }
 
-#post .tag_share .post-meta__tags {
-  border: 1.5px solid var(--miku-line-soft);
-  border-radius: 999px;
-  color: var(--miku-teal-ink);
-}
-
-#post .tag_share .post-meta__tags:hover {
-  border-color: var(--miku-btn-hover);
-  background: var(--miku-btn-hover);
-  color: var(--miku-on-btn-hover);
-}
 
 #pagination.pagination-post {
   border-radius: var(--miku-radius-inner);
@@ -2382,6 +2402,241 @@ table thead {
   }
 }
 
+/* 彩蛋 1：悬停「回到顶部」时箭头换成一根晃动的大葱 */
+#rightside #go-up:hover {
+  background: var(--miku-surface);
+}
+
+#rightside #go-up:hover .scroll-percent + i::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background: var(--miku-negi) center / contain no-repeat;
+  vertical-align: -6px;
+  animation: mikuNegi 0.36s ease-in-out infinite alternate;
+}
+
+@keyframes mikuNegi {
+  from { transform: rotate(-16deg); }
+  to { transform: rotate(16deg); }
+}
+
+/* 彩蛋 2：阅读进度正好 39% 时，按钮变粉并说「サンキュー！」 */
+#rightside #go-up.is-39:not(:hover) {
+  background: var(--miku-pink);
+  color: #fff;
+}
+
+#rightside #go-up.is-39::after {
+  content: "サンキュー！";
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 12px);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--miku-pink);
+  color: #fff;
+  font-family: var(--miku-font-display);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  pointer-events: none;
+  animation: mikuPop 0.3s ease-out;
+}
+
+@keyframes mikuPop {
+  from { opacity: 0; transform: translate(6px, -50%) scale(0.8); }
+}
+
+/* 彩蛋 3：键盘输入 39 / miku 弹出的小提示，由 js/miku.js 生成 */
+.miku-toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px 10px 14px;
+  border: 2px solid var(--miku-teal);
+  border-radius: 999px;
+  background: var(--miku-surface);
+  box-shadow: 0 12px 30px -14px rgba(11, 127, 121, 0.6);
+  color: var(--miku-ink-strong);
+  font-family: var(--miku-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  transform: translateX(-50%);
+  animation: mikuToast 3.2s ease-in-out forwards;
+  pointer-events: none;
+}
+
+.miku-toast::before {
+  content: "39";
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--miku-pink);
+  color: #fff;
+  font-size: 13px;
+}
+
+@keyframes mikuToast {
+  0% { opacity: 0; transform: translate(-50%, 16px); }
+  10%, 85% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, 8px); }
+}
+
+/* 彩蛋 4：3 月 9 日（ミクの日）和 8 月 31 日（生日）首屏多一枚徽章 */
+.miku-day-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 4px 16px 4px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--miku-pink);
+  font-family: var(--miku-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-shadow: none;
+}
+
+.miku-day-badge b {
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--miku-pink);
+  color: #fff;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .miku-day-badge {
+  background: rgba(0, 8, 33, 0.86);
+}
+
+/* ---------- 6b. 单栏 ---------- */
+/* 右下角「单栏 / 双栏」切换成单栏时（宽屏），以及平板宽度下侧边栏掉到底部时：
+   首页第一篇做成通栏头条，其余两篇一排；文章页收窄到适合阅读的宽度 */
+@media screen and (min-width: 900px) {
+  html.hide-aside .layout > div:first-child {
+    width: 100%;
+    max-width: 1080px;
+  }
+
+  html.hide-aside .layout > div:first-child:not(.recent-posts) {
+    max-width: 880px;
+  }
+
+  html.hide-aside #article-container.post-content {
+    font-size: 15.5px;
+  }
+}
+
+@media screen and (min-width: 900px) {
+  html.hide-aside #content-inner > #recent-posts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    column-gap: 20px;
+  }
+
+  html.hide-aside #page-header ~ #content-inner > #recent-posts > .recent-post-item:not(:first-of-type):not(:nth-of-type(even):last-of-type) {
+    flex: 0 0 calc(50% - 10px);
+    flex-direction: column;
+    align-self: stretch;
+    align-items: stretch;
+    height: auto;
+  }
+
+  html.hide-aside #page-header ~ #content-inner > #recent-posts > .recent-post-item:not(:first-of-type):not(:nth-of-type(even):last-of-type) .post_cover {
+    order: 0;
+    width: 100%;
+    height: 200px;
+  }
+
+  html.hide-aside #page-header ~ #content-inner > #recent-posts > .recent-post-item:not(:first-of-type):not(:nth-of-type(even):last-of-type) > .recent-post-info {
+    flex: 1;
+    width: 100%;
+    padding: 22px 26px 62px;
+    justify-content: flex-start;
+  }
+
+  html.hide-aside #page-header ~ #content-inner > #recent-posts > .recent-post-item:not(:first-of-type):not(:nth-of-type(even):last-of-type) > .recent-post-info > .article-title {
+    font-size: 1.45em;
+  }
+
+  html.hide-aside #page-header ~ #content-inner > #recent-posts > .recent-post-item:first-of-type {
+    height: 20em;
+  }
+}
+
+@media screen and (min-width: 769px) and (max-width: 899px) {
+  html #content-inner > #recent-posts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    column-gap: 20px;
+  }
+
+  html #page-header ~ #content-inner > #recent-posts > .recent-post-item:not(:first-of-type):not(:nth-of-type(even):last-of-type) {
+    flex: 0 0 calc(50% - 10px);
+    flex-direction: column;
+    align-self: stretch;
+    align-items: stretch;
+    height: auto;
+  }
+
+  html #page-header ~ #content-inner > #recent-posts > .recent-post-item:not(:first-of-type):not(:nth-of-type(even):last-of-type) .post_cover {
+    order: 0;
+    width: 100%;
+    height: 200px;
+  }
+
+  html #page-header ~ #content-inner > #recent-posts > .recent-post-item:not(:first-of-type):not(:nth-of-type(even):last-of-type) > .recent-post-info {
+    flex: 1;
+    width: 100%;
+    padding: 22px 26px 62px;
+    justify-content: flex-start;
+  }
+
+  html #page-header ~ #content-inner > #recent-posts > .recent-post-item:not(:first-of-type):not(:nth-of-type(even):last-of-type) > .recent-post-info > .article-title {
+    font-size: 1.45em;
+  }
+
+  html #page-header ~ #content-inner > #recent-posts > .recent-post-item:first-of-type {
+    height: 20em;
+  }
+}
+
+/* 单栏的文章页：宽屏下目录浮在右侧空白里 */
+@media screen and (min-width: 1400px) {
+  html.hide-aside .layout > #aside-content {
+    display: block;
+    width: 0;
+    padding: 0;
+  }
+
+  html.hide-aside .layout > #aside-content > :not(.sticky_layout),
+  html.hide-aside .layout > #aside-content > .sticky_layout > :not(#card-toc) {
+    display: none;
+  }
+
+  html.hide-aside .layout > #aside-content #card-toc {
+    position: fixed;
+    top: 96px;
+    right: max(24px, calc((100vw - 880px) / 2 - 290px));
+    width: 250px;
+    max-height: calc(100vh - 150px);
+  }
+}
+
 /* ---------- 7. 偏好 ---------- */
 /* 后台「初音未来主题」里关掉的功能。<html data-miku-off="..."> 由 includes/header_com.php 输出 */
 [data-miku-off~="herodeco"] #page-header.full_page #site-info::before,
@@ -2402,8 +2657,24 @@ table thead {
 [data-miku-off~="labels"] .article-sort-item-info::before,
 [data-miku-off~="labels"] #pagination .pagination-info .label::before,
 [data-miku-off~="labels"] .relatedPosts > .headline::before,
-[data-miku-off~="labels"] #comments .comment-head .comment-headline::before {
+[data-miku-off~="labels"] #comments .comment-head .comment-headline::before,
+[data-miku-off~="egg"] #rightside #go-up.is-39::after,
+[data-miku-off~="egg"] .miku-day-badge {
   display: none;
+}
+
+[data-miku-off~="egg"] #rightside #go-up:hover .scroll-percent + i::before {
+  content: "\f062";
+  width: auto;
+  height: auto;
+  background: none;
+  vertical-align: baseline;
+  animation: none;
+}
+
+[data-miku-off~="egg"] #rightside #go-up.is-39:not(:hover) {
+  background: var(--miku-btn);
+  color: var(--miku-on-btn);
 }
 
 [data-miku-off~="penlight"][data-theme="dark"] #footer-wrap {
@@ -2493,6 +2764,12 @@ table thead {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  #rightside #go-up:hover .scroll-percent + i::before,
+  #rightside #go-up.is-39::after,
+  .miku-toast {
+    animation: none;
+  }
+
   #article-container :is(p, li, td, blockquote) > a:not(:has(img)),
   #recent-posts > .recent-post-item > .recent-post-info > .content > a:last-child,
   #aside-content .card-info #card-info-btn,

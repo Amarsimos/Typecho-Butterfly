@@ -86,3 +86,9 @@ $mikuSpark = new Typecho_Widget_Helper_Form_Element_Select(
     '点击页面时飞出的 ✦。访客系统开启「减少动态效果」时始终不显示。'
 );
 $form->addInput($mikuSpark->multiMode());
+
+$mikuEgg = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuEgg', $mikuSwitch, 'on', '彩蛋',
+    '悬停「回到顶部」时变成晃动的大葱；阅读进度正好 39% 时按钮说「サンキュー！」；在页面上键入 39 或 miku 弹出感谢提示；3 月 9 日和 8 月 31 日首页大图上多一枚徽章。'
+);
+$form->addInput($mikuEgg->multiMode());
