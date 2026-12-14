@@ -75,6 +75,15 @@ $mikuPenlight = new Typecho_Widget_Helper_Form_Element_Select(
 );
 $form->addInput($mikuPenlight->multiMode());
 
+$mikuSeason = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuSeason',
+    array('auto' => '按日期自动（默认）：12–2 月「雪」，3–4 月「桜」', 'snow' => '一直用「雪」', 'sakura' => '一直用「桜」', 'off' => '关闭'),
+    'auto',
+    '季节皮肤',
+    '「雪」：冰蓝底色、页面飘雪、首屏多一枚 SNOW SEASON 徽章；「桜」：淡粉底色、飘落樱花瓣。只换底色和装饰，不改主色和应援色。访客系统开启「减少动态效果」时不飘落。'
+);
+$form->addInput($mikuSeason->multiMode());
+
 $mikuLoading = new Typecho_Widget_Helper_Form_Element_Select(
     'mikuLoading', $mikuSwitch, 'on', '加载画面',
     '打开页面时显示双马尾转圈和「NOW LOADING ✦」，页面加载完（最多 2.5 秒）自动淡出；开启 PJAX 时，切换页面超过 0.3 秒才会出现。'

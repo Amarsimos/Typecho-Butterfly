@@ -11,15 +11,28 @@ foreach (array('mikuHeroDeco' => 'herodeco', 'mikuLabels' => 'labels', 'mikuH2Nu
     if ($this->options->$mikuKey === 'off') $mikuOff[] = $mikuFlag;
 }
 $mikuTitlePos = $this->options->mikuTitlePos === 'center' ? 'center' : 'corner';
+$mikuSeason = in_array($this->options->mikuSeason, array('snow', 'sakura', 'off'), true) ? $this->options->mikuSeason : 'auto';
 $mikuHeroDay = trim((string) $this->options->mikuHeroDay) !== '' ? trim((string) $this->options->mikuHeroDay) : (string) $this->options->headerimg;
 $mikuHeroNight = trim((string) $this->options->mikuHeroNight) !== '' ? trim((string) $this->options->mikuHeroNight) : $mikuHeroDay;
 $mikuCssUrl = function ($url) {
     return "url('" . str_replace(array('\\', "'", '<', "\n", "\r"), array('%5C', '%27', '%3C', '', ''), (string) $url) . "')";
 };
 ?>
-<html data-theme="light" class="" data-miku-title="<?php echo $mikuTitlePos; ?>" data-miku-off="<?php echo implode(' ', $mikuOff); ?>">
+<html data-theme="light" class="" data-miku-title="<?php echo $mikuTitlePos; ?>" data-miku-off="<?php echo implode(' ', $mikuOff); ?>" data-miku-season="<?php echo $mikuSeason; ?>">
 
 <head>
+  <?php if ($mikuSeason !== 'off') : ?>
+  <script>
+    /* miku: 季节皮肤（css/miku.css「季节皮肤」）。localStorage miku_season=snow|sakura|none 可以预览 */
+    (function () {
+      var root = document.documentElement, mode = root.getAttribute('data-miku-season'), m = new Date().getMonth() + 1, v = '';
+      if (mode === 'snow' || mode === 'sakura') v = mode;
+      else v = (m === 12 || m <= 2) ? 'snow' : (m <= 4 ? 'sakura' : '');
+      try { var f = localStorage.getItem('miku_season'); if (f === 'snow' || f === 'sakura') v = f; else if (f === 'none') v = ''; } catch (e) {}
+      if (v) root.setAttribute('data-season', v);
+    })();
+  </script>
+  <?php endif; ?>
   <?php if (!in_array('loading', $mikuOff)) : ?>
   <script>
     /* miku: 加载画面（css/miku.css「加载画面」）。footer.php 的 PJAX 钩子会调用 preloader.initLoading / endLoading */
@@ -57,7 +70,7 @@ $mikuCssUrl = function ($url) {
   <!--<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/justifiedGallery/dist/css/justifiedGallery.min.css">-->
   <link rel="stylesheet" href="<?php $this->options->themeUrl('index.css?v1.7.3'); ?>">
   <link rel="stylesheet" href="<?php $this->options->themeUrl('css/style.css?v1.8.2'); ?>">
-  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v3.17.0'); ?>">
+  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v3.18.2'); ?>">
   <?php /* miku: 文章页样式。文章和独立页面同步加载；其他页面异步加载，PJAX 切到文章时已经在缓存里 */ ?>
   <?php if ($this->is('single')) : ?>
   <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-post.css?v1.1.2'); ?>">

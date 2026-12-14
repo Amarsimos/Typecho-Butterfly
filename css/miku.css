@@ -2532,6 +2532,183 @@ html.miku-loading::after {
   background: rgba(0, 8, 33, 0.86);
 }
 
+/* ---------- 季节皮肤 ----------
+ * <head> 里的脚本按日期写 <html data-season="snow|sakura">（后台「季节皮肤」）。只换底色和装饰，主色和应援色不动。
+ * 飘落层是 js/miku.js 插入的 #miku-season：两层平铺的雪花 / 花瓣用 transform 循环下落，不占布局、不挡点击。 */
+html[data-season="snow"] {
+  --miku-bg: #f4f9ff;
+  --miku-hero-fade: #e6f2ff;
+  --miku-hero-fade-mid: rgba(230, 242, 255, 0.4);
+  --miku-season-1: rgba(120, 186, 245, 0.55);
+  --miku-season-2: rgba(150, 200, 245, 0.5);
+}
+
+html[data-season="sakura"] {
+  --miku-bg: #fff8fb;
+  --miku-hero-fade: #ffeef5;
+  --miku-hero-fade-mid: rgba(255, 238, 245, 0.4);
+  --miku-season-1: rgba(255, 160, 195, 0.7);
+  --miku-season-2: rgba(255, 190, 212, 0.6);
+}
+
+html[data-theme="dark"][data-season] {
+  --miku-bg: #000821;
+  --miku-hero-fade: #000821;
+  --miku-hero-fade-mid: rgba(0, 8, 33, 0.5);
+}
+
+html[data-theme="dark"][data-season="snow"] {
+  --miku-season-1: rgba(255, 255, 255, 0.8);
+  --miku-season-2: rgba(200, 228, 255, 0.55);
+}
+
+html[data-theme="dark"][data-season="sakura"] {
+  --miku-season-1: rgba(255, 183, 207, 0.9);
+  --miku-season-2: rgba(255, 214, 228, 0.6);
+}
+
+html[data-season="snow"]:not([data-theme="dark"]) #content-inner::before {
+  background-image:
+    radial-gradient(620px 300px at 6% 0, rgba(159, 208, 255, 0.42), transparent 72%),
+    radial-gradient(520px 280px at 97% 40px, rgba(207, 196, 255, 0.3), transparent 72%),
+    radial-gradient(460px 240px at 58% 0, rgba(144, 221, 234, 0.3), transparent 72%),
+    linear-gradient(180deg, #e6f2ff 0, rgba(244, 249, 255, 0) 460px);
+}
+
+html[data-season="sakura"]:not([data-theme="dark"]) #content-inner::before {
+  background-image:
+    radial-gradient(620px 300px at 6% 0, rgba(255, 196, 222, 0.42), transparent 72%),
+    radial-gradient(520px 280px at 97% 40px, rgba(144, 221, 234, 0.28), transparent 72%),
+    radial-gradient(460px 240px at 58% 0, rgba(255, 221, 144, 0.24), transparent 72%),
+    linear-gradient(180deg, #ffeef5 0, rgba(255, 248, 251, 0) 460px);
+}
+
+#miku-season {
+  display: none;
+}
+
+html[data-season] #miku-season {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+html[data-season] #miku-season::before,
+html[data-season] #miku-season::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background-repeat: repeat;
+  will-change: transform;
+}
+
+/* 雪：近处大而快、远处小而慢 */
+html[data-season="snow"] #miku-season::before {
+  top: -320px;
+  height: calc(100% + 320px);
+  background-image:
+    radial-gradient(circle at 60px 80px, var(--miku-season-1) 0 2.4px, transparent 3.2px),
+    radial-gradient(circle at 300px 260px, var(--miku-season-1) 0 1.8px, transparent 2.6px);
+  background-size: 420px 320px;
+  animation: mikuFall320 13s linear infinite;
+}
+
+html[data-season="snow"] #miku-season::after {
+  top: -240px;
+  height: calc(100% + 240px);
+  background-image:
+    radial-gradient(circle at 40px 60px, var(--miku-season-2) 0 1.3px, transparent 1.9px),
+    radial-gradient(circle at 250px 170px, var(--miku-season-2) 0 1.1px, transparent 1.7px);
+  background-size: 360px 240px;
+  animation: mikuFall240 19s linear infinite;
+}
+
+/* 桜：花瓣是斜放的椭圆 */
+html[data-season="sakura"] #miku-season::before {
+  top: -320px;
+  height: calc(100% + 320px);
+  background-image:
+    radial-gradient(ellipse 6px 3.4px at 50px 70px, var(--miku-season-1) 0 80%, transparent 100%),
+    radial-gradient(ellipse 3.6px 5.4px at 290px 230px, var(--miku-season-1) 0 80%, transparent 100%);
+  background-size: 420px 320px;
+  animation: mikuFall320 15s linear infinite;
+}
+
+html[data-season="sakura"] #miku-season::after {
+  top: -240px;
+  height: calc(100% + 240px);
+  background-image:
+    radial-gradient(ellipse 4px 2.4px at 60px 50px, var(--miku-season-2) 0 80%, transparent 100%),
+    radial-gradient(ellipse 2.4px 4px at 250px 170px, var(--miku-season-2) 0 80%, transparent 100%);
+  background-size: 360px 240px;
+  animation: mikuFall240 21s linear infinite;
+}
+
+@keyframes mikuFall320 {
+  from { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(14px, 160px, 0); }
+  to { transform: translate3d(0, 320px, 0); }
+}
+
+@keyframes mikuFall240 {
+  from { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-10px, 120px, 0); }
+  to { transform: translate3d(0, 240px, 0); }
+}
+
+/* 首屏徽章：和 3/9、8/31 的纪念日徽章同一个样式 */
+.miku-season-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 8px 14px 0;
+  padding: 4px 16px 4px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #2a6fb8;
+  font-family: var(--miku-font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-shadow: none;
+}
+
+.miku-season-badge b {
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: #6fb6ff;
+  color: #fff;
+  letter-spacing: 0;
+}
+
+html[data-season="sakura"] .miku-season-badge {
+  color: #c4306f;
+}
+
+html[data-season="sakura"] .miku-season-badge b {
+  background: #ff8fb5;
+}
+
+[data-theme="dark"] .miku-season-badge {
+  background: rgba(0, 8, 33, 0.86);
+  color: #cfe6ff;
+}
+
+html[data-theme="dark"][data-season="sakura"] .miku-season-badge {
+  color: #ffd6e4;
+}
+
+html:not([data-season]) .miku-season-badge {
+  display: none;
+}
+
 /* ---------- 6b. 单栏 ---------- */
 /* 右下角「单栏 / 双栏」切换成单栏时（宽屏），以及平板宽度下侧边栏掉到底部时：
    首页第一篇做成通栏头条，其余两篇一排；文章页收窄到适合阅读的宽度 */
@@ -2775,6 +2952,10 @@ html.miku-loading::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html[data-season] #miku-season {
+    display: none;
+  }
+
   html::after,
   #aside-content .miku-now-playing.is-playing .miku-eq i {
     animation: none;

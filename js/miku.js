@@ -204,7 +204,26 @@
     info.prepend(badge);
   };
 
-  const onPage = () => { paintTags(); badgeHero(); };
+  /* Seasonal skin: the head script sets <html data-season>; add the falling layer and a hero badge. */
+  if (!document.getElementById('miku-season')) {
+    const layer = document.createElement('div');
+    layer.id = 'miku-season';
+    layer.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(layer);
+  }
+  const seasonHero = () => {
+    const season = document.documentElement.getAttribute('data-season');
+    const info = document.querySelector('#page-header.full_page #site-info');
+    if (!season || !info || info.querySelector('.miku-season-badge')) return;
+    const badge = document.createElement('div');
+    badge.className = 'miku-season-badge';
+    const b = document.createElement('b');
+    b.textContent = season === 'snow' ? '❄' : '✿';
+    badge.append(b, season === 'snow' ? 'SNOW SEASON · 雪' : 'SAKURA SEASON · 桜');
+    info.prepend(badge);
+  };
+
+  const onPage = () => { paintTags(); badgeHero(); seasonHero(); };
   onPage();
   document.addEventListener('pjax:complete', onPage);
 
