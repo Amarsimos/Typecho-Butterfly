@@ -3114,6 +3114,65 @@ html[data-theme="dark"][data-oshi] {
 }
 
 
+/* ---------- 加载画面 ----------
+ * 画在 <html> 的两个伪元素上，<head> 里的脚本一开始就能加 html.miku-loading，不必改各个模板的 <body>。
+ * ::before 是底板和「NOW LOADING ✦」，::after 是转圈：两段葱绿弧线是双马尾，两颗粉点是发饰。
+ * 首次打开等 load 事件（最多 2.5 秒）；PJAX 切页超过 0.3 秒才出现。没有 JS 时不会出现。 */
+html::before,
+html::after {
+  position: fixed;
+  z-index: 100000;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+
+html::before {
+  content: "NOW LOADING ✦";
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 150px;
+  background:
+    radial-gradient(circle at 1px 1px, var(--miku-teal-soft) 1px, transparent 1.6px) 0 0 / 22px 22px,
+    var(--miku-bg);
+  color: var(--miku-teal-ink);
+  font-family: var(--miku-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+}
+
+html::after {
+  content: "";
+  top: 50%;
+  left: 50%;
+  width: 84px;
+  height: 84px;
+  margin: -62px 0 0 -42px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 5px, var(--miku-pink) 0 4.5px, transparent 5px),
+    radial-gradient(circle at 50% calc(100% - 5px), var(--miku-pink) 0 4.5px, transparent 5px),
+    conic-gradient(from 10deg, var(--miku-teal) 0 140deg, transparent 140deg 190deg, var(--miku-teal) 190deg 330deg, transparent 330deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 32px, #000 33px);
+  mask: radial-gradient(circle, transparent 0 32px, #000 33px);
+  animation: mikuSpin 1.1s linear infinite;
+}
+
+html.miku-loading::before,
+html.miku-loading::after {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+@keyframes mikuSpin {
+  to { transform: rotate(360deg); }
+}
+
 /* ---------- 6. 特效 ---------- */
 /* 顶部阅读进度条，进度由 js/miku.js 写入 */
 #miku-stage-progress {
@@ -3520,6 +3579,10 @@ html[data-theme="dark"][data-oshi] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html::after {
+    animation: none;
+  }
+
   #rightside #go-up:hover .scroll-percent + i::before,
   #rightside #go-up.is-39::after,
   .miku-toast {

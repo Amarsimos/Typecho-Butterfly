@@ -7,7 +7,7 @@
 <?php
 /* miku: 后台「初音未来主题」的选项。关掉的功能写到 <html> 上，供 css/miku.css 和 js/miku.js 判断 */
 $mikuOff = array();
-foreach (array('mikuHeroDeco' => 'herodeco', 'mikuLabels' => 'labels', 'mikuH2Number' => 'h2num', 'mikuTwintail' => 'twintail', 'mikuPenlight' => 'penlight', 'mikuOshi' => 'oshi', 'mikuProgress' => 'progress', 'mikuSpark' => 'spark', 'mikuEgg' => 'egg') as $mikuKey => $mikuFlag) {
+foreach (array('mikuHeroDeco' => 'herodeco', 'mikuLabels' => 'labels', 'mikuH2Number' => 'h2num', 'mikuTwintail' => 'twintail', 'mikuPenlight' => 'penlight', 'mikuOshi' => 'oshi', 'mikuLoading' => 'loading', 'mikuProgress' => 'progress', 'mikuSpark' => 'spark', 'mikuEgg' => 'egg') as $mikuKey => $mikuFlag) {
     if ($this->options->$mikuKey === 'off') $mikuOff[] = $mikuFlag;
 }
 $mikuTitlePos = $this->options->mikuTitlePos === 'center' ? 'center' : 'corner';
@@ -20,6 +20,22 @@ $mikuCssUrl = function ($url) {
 <html data-theme="light" class="" data-miku-title="<?php echo $mikuTitlePos; ?>" data-miku-off="<?php echo implode(' ', $mikuOff); ?>">
 
 <head>
+  <?php if (!in_array('loading', $mikuOff)) : ?>
+  <script>
+    /* miku: 加载画面（css/miku.css「加载画面」）。footer.php 的 PJAX 钩子会调用 preloader.initLoading / endLoading */
+    (function () {
+      var root = document.documentElement, timer = 0;
+      var done = function () { clearTimeout(timer); root.classList.remove('miku-loading'); };
+      root.classList.add('miku-loading');
+      window.addEventListener('load', done);
+      timer = setTimeout(done, 2500);
+      window.preloader = {
+        initLoading: function () { clearTimeout(timer); timer = setTimeout(function () { root.classList.add('miku-loading'); timer = setTimeout(done, 8000); }, 300); },
+        endLoading: done
+      };
+    })();
+  </script>
+  <?php endif; ?>
   <?php if (!in_array('oshi', $mikuOff)) : ?>
   <script>try{var mikuOshi=localStorage.getItem('miku_oshi');if(/^(rin|len|luka|kaito|meiko)$/.test(mikuOshi))document.documentElement.setAttribute('data-oshi',mikuOshi)}catch(e){}</script>
   <?php endif; ?>
@@ -41,7 +57,7 @@ $mikuCssUrl = function ($url) {
   <!--<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/justifiedGallery/dist/css/justifiedGallery.min.css">-->
   <link rel="stylesheet" href="<?php $this->options->themeUrl('index.css?v1.7.3'); ?>">
   <link rel="stylesheet" href="<?php $this->options->themeUrl('css/style.css?v1.8.2'); ?>">
-  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v3.13.1'); ?>">
+  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v3.14.0'); ?>">
   <?php if ($this->options->mikuFontCjk !== 'off'): ?>
   <!-- miku: 中文圆体（寒蝉全圆体，SIL OFL 1.1）。按字切片，只下载页面用到的部分；异步加载，不阻塞渲染 -->
   <link rel="stylesheet" href="https://<?php $this->options->jsdelivrLink() ?>/npm/@chinese-fonts/hcqyt@2.0.0/dist/ChillRoundFRegular/result.css" media="print" onload="this.media='all'">

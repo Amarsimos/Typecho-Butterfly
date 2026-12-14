@@ -75,6 +75,12 @@ $mikuPenlight = new Typecho_Widget_Helper_Form_Element_Select(
 );
 $form->addInput($mikuPenlight->multiMode());
 
+$mikuLoading = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuLoading', $mikuSwitch, 'on', '加载画面',
+    '打开页面时显示双马尾转圈和「NOW LOADING ✦」，页面加载完（最多 2.5 秒）自动淡出；开启 PJAX 时，切换页面超过 0.3 秒才会出现。'
+);
+$form->addInput($mikuLoading->multiMode());
+
 $mikuOshi = new Typecho_Widget_Helper_Form_Element_Select(
     'mikuOshi', $mikuSwitch, 'on', '应援色切换',
     '右下角齿轮菜单里多一个应援棒按钮，访客可以在初音ミク、鏡音リン、鏡音レン、巡音ルカ、KAITO、MEIKO 六种代表色之间切换全站主色，选择记在访客自己的浏览器里。'
