@@ -130,7 +130,7 @@ function getThemeFieldMap($cid)
         return $fieldCache[$cid];
     }
 
-    $cache_key = 'theme_fields_' . $cid;
+    $cache_key = 'theme_fields_v2_' . $cid;
     $cached = getCache($cache_key, 86400);
     if (is_array($cached)) {
         $fieldCache[$cid] = $cached;
@@ -138,14 +138,23 @@ function getThemeFieldMap($cid)
     }
 
     $db = Typecho_Db::get();
-    $rows = $db->fetchAll($db->select('name', 'str_value', 'int_value', 'float_value')
+    $rows = $db->fetchAll($db->select('name', 'type', 'str_value', 'int_value', 'float_value')
         ->from('table.fields')
         ->where('cid = ?', $cid));
 
     $fields = array();
     foreach ($rows as $row) {
         $value = null;
-        if (array_key_exists('str_value', $row) && $row['str_value'] !== null && $row['str_value'] !== '') {
+        // 按字段类型取值：空的字符串字段（例如没填的「封面图」）保持为空字符串，
+        // 不能退回到 int_value 的 0，否则模板会输出 background-image: url(0)，多出一个 404 请求
+        $type = isset($row['type']) ? (string)$row['type'] : '';
+        if ($type === 'str') {
+            $value = $row['str_value'] !== null ? (string)$row['str_value'] : '';
+        } elseif ($type === 'int' && $row['int_value'] !== null) {
+            $value = $row['int_value'];
+        } elseif ($type === 'float' && $row['float_value'] !== null) {
+            $value = $row['float_value'];
+        } elseif (array_key_exists('str_value', $row) && $row['str_value'] !== null && $row['str_value'] !== '') {
             $value = $row['str_value'];
         } elseif (array_key_exists('int_value', $row) && $row['int_value'] !== null) {
             $value = $row['int_value'];
@@ -1204,7 +1213,8 @@ function ArtPlayer($text)
 // 重写文章图片加载
 function getImageAttributeValue($imgTag, $attribute)
 {
-    $pattern = '/\b' . preg_quote($attribute, '/') . '\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))/i';
+    // 属性名前面必须是空白：用 \b 时 src 会匹配到 data-lazy-src 里的 src
+    $pattern = '/(?<=\s)' . preg_quote($attribute, '/') . '\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))/i';
 
     if (preg_match($pattern, $imgTag, $matches)) {
         foreach (array(1, 2, 3) as $index) {
@@ -1563,6 +1573,14 @@ function renderButterflyPhotoGalleryList($excludeCid = 0)
 
 function PostImage($text)
 {
+    // Typecho 自带的 Markdown（HyperDown）处理 ![说明](地址 "标题") 时会输出
+    // <img src="地址" alt=" title="标题"" title=" title="标题"">，说明文字丢失、属性也坏了。
+    // 先修成合法的标签（说明文字已无法找回，用标题代替），再交给下面的懒加载改写。
+    $text = preg_replace(
+        '/<img src="([^"]*)" alt=" title="(.*?)"" title=" title="\2"">/u',
+        '<img src="$1" alt="$2" title="$2">',
+        $text
+    );
     $text = preg_replace_callback('/<img\b[^>]*>/i', function ($matches) {
         $imgTag = $matches[0];
         $src = getImageAttributeValue($imgTag, 'src');

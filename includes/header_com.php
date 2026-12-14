@@ -463,6 +463,19 @@
       }
     </style>
   <?php endif ?>
+  <?php /* 首页大图。放在公共 <head> 里：开启 PJAX 时 <head> 不会被替换，从其他页面切回首页大图仍然在 */ ?>
+  <style>
+    #page-header.full_page {
+      background-image: url(<?php $this->options->headerimg(); ?>);
+    }
+    <?php if (!empty($this->options->mobileHeaderImg)) : ?>
+    @media screen and (max-width: 768px) {
+      #page-header.full_page {
+        background-image: url(<?php $this->options->mobileHeaderImg(); ?>);
+      }
+    }
+    <?php endif; ?>
+  </style>
 </head>
 
 <body>
