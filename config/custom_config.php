@@ -1317,6 +1317,14 @@ function themeFields($layout)
         '介绍：这篇文章看来不需要封面'
     );
     $layout->addItem($NoCover);
+
+    /* miku: 系列文章，同名的文章在文末排成「专辑」曲目（includes/miku_series.php） */
+    $series = new Typecho_Widget_Helper_Form_Element_Text(
+        'series', NULL, NULL,
+        '系列 / 专辑',
+        '给几篇文章填同一个名字，它们会在文末显示成一张专辑，按发布时间排成 TRACK 01、02……留空则不显示。'
+    );
+    $layout->addItem($series);
 }
 
 function themeInit($archive)

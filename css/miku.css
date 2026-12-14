@@ -3386,6 +3386,175 @@ html.miku-loading::after {
   font-size: 13px;
 }
 
+/* ---------- 专辑卡片（系列文章，includes/miku_series.php） ----------
+ * 正文之后一张「专辑」：左边一张 CD，右边专辑名和 TRACK 02 / 05，下面是曲目表，当前这篇高亮 */
+.miku-album {
+  position: relative;
+  margin: 36px 0 8px;
+  padding: 20px 24px 14px;
+  border: 2px solid var(--miku-line);
+  border-radius: var(--miku-radius);
+  background:
+    radial-gradient(circle at 1px 1px, var(--miku-teal-soft) 1px, transparent 1.6px) 0 0 / 18px 18px,
+    var(--miku-surface);
+}
+
+.miku-album-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+
+.miku-album-disc {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--miku-surface) 0 4px, var(--miku-pink) 4.5px 13px, var(--miku-teal) 13.5px 16px, transparent 16.5px),
+    conic-gradient(from 30deg, rgba(255, 255, 255, 0) 0 40deg, rgba(255, 255, 255, 0.28) 60deg, rgba(255, 255, 255, 0) 80deg 220deg, rgba(255, 255, 255, 0.2) 240deg, rgba(255, 255, 255, 0) 260deg),
+    repeating-radial-gradient(circle, #1d282d 0 1.5px, #2c3a40 1.5px 3px);
+  box-shadow: 0 0 0 3px var(--miku-teal-soft);
+  transition: transform 0.8s ease;
+}
+
+.miku-album:hover .miku-album-disc {
+  transform: rotate(200deg);
+}
+
+.miku-album-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.miku-album-eyebrow {
+  color: var(--miku-teal-ink);
+  font-family: var(--miku-font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+}
+
+.miku-album-eyebrow small {
+  margin-left: 6px;
+  color: var(--miku-muted);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.miku-album-name {
+  overflow: hidden;
+  color: var(--miku-ink-strong);
+  font-family: var(--miku-font-display);
+  font-size: 20px;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.miku-album-count {
+  color: var(--miku-muted);
+  font-family: var(--miku-font-display);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+.miku-album-count b {
+  color: var(--miku-pink);
+}
+
+.miku-album-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.miku-album-list li {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 10px;
+  border-top: 1px dashed var(--miku-line-soft);
+  border-radius: 0;
+}
+
+.miku-album-list li::before {
+  display: none;
+}
+
+.miku-album-list .no {
+  color: var(--miku-muted);
+  font-family: var(--miku-font-display);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.miku-album-list .title {
+  overflow: hidden;
+  color: var(--miku-ink);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.miku-album-list a.title:hover {
+  color: var(--miku-teal-ink);
+}
+
+.miku-album-list time {
+  color: var(--miku-muted);
+  font-family: var(--miku-font-display);
+  font-size: 12px;
+}
+
+.miku-album-list li.is-current {
+  border-top-color: transparent;
+  border-radius: 999px;
+  background: var(--miku-teal-wash);
+}
+
+.miku-album-list li.is-current + li {
+  border-top-color: transparent;
+}
+
+.miku-album-list li.is-current .no {
+  color: var(--miku-pink);
+}
+
+.miku-album-list li.is-current .no::before {
+  content: "▶ ";
+  font-size: 9px;
+  vertical-align: 1px;
+}
+
+.miku-album-list li.is-current .title {
+  color: var(--miku-ink-strong);
+  font-weight: 700;
+}
+
+@media screen and (max-width: 600px) {
+  .miku-album {
+    padding: 16px 14px 10px;
+  }
+
+  .miku-album-list li {
+    grid-template-columns: 30px 1fr;
+  }
+
+  .miku-album-list time {
+    display: none;
+  }
+
+  .miku-album-name {
+    font-size: 18px;
+    white-space: normal;
+  }
+}
+
 /* ---------- 6. 特效 ---------- */
 /* 顶部阅读进度条，进度由 js/miku.js 写入 */
 #miku-stage-progress {
@@ -3795,6 +3964,10 @@ html.miku-loading::after {
   html::after,
   #aside-content .miku-now-playing.is-playing .miku-eq i {
     animation: none;
+  }
+
+  .miku-album-disc {
+    transition: none;
   }
 
   #rightside #go-up:hover .scroll-percent + i::before,

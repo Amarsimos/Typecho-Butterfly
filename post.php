@@ -64,6 +64,7 @@
     <article class="post-content" id="article-container">
       <?php echo getCachedPostContent($this); ?>
     </article>
+    <?php $this->need('includes/miku_series.php'); /* miku */ ?>
     <div class="post-copyright">
       <div class="post-copyright__author">
         <span class="post-copyright-meta"> <?php _e('作者: '); ?> </span>
