@@ -933,15 +933,16 @@ h6,
 #aside-content .card-archives { --miku-label: "SETLIST"; }
 #aside-content .card-webinfo { --miku-label: "INFO"; }
 #aside-content #card-toc { --miku-label: "CONTENTS"; }
+#aside-content .miku-now-playing { --miku-label: "NOW PLAYING"; }
 
-#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc) > .item-headline {
+#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc, .miku-now-playing) > .item-headline {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   column-gap: 8px;
 }
 
-#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc) > .item-headline::before {
+#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc, .miku-now-playing) > .item-headline::before {
   content: var(--miku-label);
   order: 1;
   font-family: var(--miku-font-display);
@@ -949,16 +950,16 @@ h6,
   letter-spacing: 0.08em;
 }
 
-#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc) > .item-headline > * {
+#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc, .miku-now-playing) > .item-headline > * {
   order: 3;
 }
 
-#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc) > .item-headline > i:first-child {
+#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc, .miku-now-playing) > .item-headline > i:first-child {
   order: 0;
   align-self: center;
 }
 
-#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc) > .item-headline > span:first-of-type {
+#aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc, .miku-now-playing) > .item-headline > span:first-of-type {
   order: 2;
   margin-left: 0;
   color: var(--miku-muted);
@@ -3173,6 +3174,218 @@ html.miku-loading::after {
   to { transform: rotate(360deg); }
 }
 
+/* ---------- NOW PLAYING 音乐卡片（js/miku-music.js） ----------
+ * 播放器是 APlayer，这里把它的白底卡片拆掉，换成舞台屏幕的样子：封面圆角、葱绿进度条、播放时标题旁的频谱跳动 */
+/* 封面左下角的小频谱：暂停时静止，播放时跳动 */
+#aside-content .miku-now-playing .miku-eq {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 18px;
+  padding: 3px 5px;
+  border-radius: 6px;
+  background: rgba(0, 8, 33, 0.72);
+  pointer-events: none;
+}
+
+#aside-content .miku-now-playing .miku-eq i {
+  width: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--miku-teal);
+}
+
+#aside-content .miku-now-playing.is-playing .miku-eq i {
+  animation: mikuEq 0.9s ease-in-out infinite alternate;
+}
+
+#aside-content .miku-now-playing.is-playing .miku-eq i:nth-child(2) { animation-delay: -0.3s; background: var(--miku-pink); }
+#aside-content .miku-now-playing.is-playing .miku-eq i:nth-child(3) { animation-delay: -0.6s; }
+#aside-content .miku-now-playing.is-playing .miku-eq i:nth-child(4) { animation-delay: -0.15s; background: var(--miku-yellow); }
+
+@keyframes mikuEq {
+  from { height: 3px; }
+  to { height: 12px; }
+}
+
+#aside-content .miku-now-playing .aplayer {
+  margin: 0;
+  border-radius: var(--miku-radius-inner);
+  background: transparent;
+  box-shadow: none;
+  color: var(--miku-ink);
+  font-family: var(--miku-font-body);
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-body {
+  display: flex;
+  gap: 12px;
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-pic {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border: 2px solid var(--miku-teal);
+  border-radius: 12px;
+  background-color: var(--miku-teal-wash);
+  box-shadow: 4px 4px 0 var(--miku-teal-soft);
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-info {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 2px 0 0;
+  border: 0;
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-music {
+  height: auto;
+  margin: 0 0 4px;
+  padding: 0;
+  white-space: normal;
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-title {
+  display: block;
+  overflow: hidden;
+  color: var(--miku-ink-strong);
+  font-family: var(--miku-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-author {
+  color: var(--miku-muted);
+  font-size: 12px;
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-lrc {
+  height: 22px;
+  margin: 2px 0 4px;
+  text-align: left;
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-lrc::before,
+#aside-content .miku-now-playing .aplayer .aplayer-lrc::after {
+  display: none;
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-lrc p {
+  color: var(--miku-muted);
+  font-size: 12px;
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-lrc p.aplayer-lrc-current {
+  color: var(--miku-teal-ink);
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-controller {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-controller .aplayer-bar-wrap {
+  flex: 1 0 100%;
+  margin: 2px 0 6px;
+  padding: 4px 0;
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-controller .aplayer-time {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  height: auto;
+  padding: 0;
+  font-size: 11px;
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-controller .aplayer-time .aplayer-time-inner {
+  margin-right: auto;
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-controller .aplayer-time .aplayer-icon {
+  position: static;
+  margin: 0;
+  width: 16px;
+  height: 16px;
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--miku-teal-soft);
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-loaded {
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--miku-teal) 45%, transparent);
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-played {
+  height: 4px;
+  border-radius: 2px;
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-time {
+  color: var(--miku-muted);
+  font-family: var(--miku-font-display);
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-icon path {
+  fill: var(--miku-muted);
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-icon:hover path {
+  fill: var(--miku-teal-ink);
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-list {
+  margin-top: 10px;
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-list ol {
+  border-top: 1px dashed var(--miku-line-soft);
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-list ol li {
+  border-top: 0;
+  background: transparent;
+  color: var(--miku-ink);
+  font-size: 12px;
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-list ol li:hover {
+  background: var(--miku-teal-wash);
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-list ol li.aplayer-list-light {
+  background: var(--miku-teal-wash);
+  color: var(--miku-teal-ink);
+  font-weight: 700;
+}
+
+#aside-content .miku-now-playing .aplayer .aplayer-list ol li .aplayer-list-author,
+#aside-content .miku-now-playing .aplayer .aplayer-list ol li .aplayer-list-index {
+  color: var(--miku-muted);
+}
+
+#aside-content .miku-now-playing .miku-player-empty {
+  margin: 0;
+  color: var(--miku-muted);
+  font-size: 13px;
+}
+
 /* ---------- 6. 特效 ---------- */
 /* 顶部阅读进度条，进度由 js/miku.js 写入 */
 #miku-stage-progress {
@@ -3496,7 +3709,7 @@ html.miku-loading::after {
   padding-top: 52px;
 }
 
-[data-miku-off~="labels"] #aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc) > .item-headline > span:first-of-type,
+[data-miku-off~="labels"] #aside-content :is(.card-announcement, .card-recent-post, #card-newest-comments, .card-categories, .card-tags, .card-archives, .card-webinfo, #card-toc, .miku-now-playing) > .item-headline > span:first-of-type,
 [data-miku-off~="labels"] .relatedPosts > .headline > span,
 [data-miku-off~="labels"] #comments .comment-head .comment-headline > span {
   color: inherit;
@@ -3579,7 +3792,8 @@ html.miku-loading::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html::after {
+  html::after,
+  #aside-content .miku-now-playing.is-playing .miku-eq i {
     animation: none;
   }
 

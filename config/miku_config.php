@@ -104,3 +104,49 @@ $mikuEgg = new Typecho_Widget_Helper_Form_Element_Select(
     '悬停「回到顶部」时变成晃动的大葱；阅读进度正好 39% 时按钮说「サンキュー！」；在页面上键入 39 或 miku 弹出感谢提示；3 月 9 日和 8 月 31 日首页大图上多一枚徽章。'
 );
 $form->addInput($mikuEgg->multiMode());
+
+/* NOW PLAYING：侧边栏音乐卡片。播放器用 APlayer（从上面「jsDelivr 镜像」加载），歌单来自 Meting 接口或手写列表 */
+$mikuMusic = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuMusic',
+    array('off' => '关闭（默认）', 'meting' => '从音乐平台歌单读取（Meting）', 'custom' => '使用下面手写的歌曲列表'),
+    'off',
+    'NOW PLAYING 音乐卡片',
+    '在侧边栏作者卡片下面放一张演唱会风格的播放器卡片。开启 PJAX 时，切换页面音乐不会中断。'
+);
+$form->addInput($mikuMusic->multiMode());
+
+$mikuMusicServer = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuMusicServer',
+    array('netease' => '网易云音乐', 'tencent' => 'QQ 音乐', 'kugou' => '酷狗音乐'),
+    'netease',
+    '音乐平台',
+    '「从音乐平台歌单读取」时使用。'
+);
+$form->addInput($mikuMusicServer->multiMode());
+
+$mikuMusicType = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuMusicType',
+    array('playlist' => '歌单', 'album' => '专辑', 'song' => '单曲', 'artist' => '歌手热门'),
+    'playlist',
+    'ID 类型',
+    '下面填的 ID 是歌单、专辑、单曲还是歌手。'
+);
+$form->addInput($mikuMusicType->multiMode());
+
+$mikuMusicId = new Typecho_Widget_Helper_Form_Element_Text(
+    'mikuMusicId', NULL, '', '歌单 ID',
+    '例如网易云歌单链接 music.163.com/#/playlist?id=<b>123456</b> 里的数字。'
+);
+$form->addInput($mikuMusicId);
+
+$mikuMusicApi = new Typecho_Widget_Helper_Form_Element_Text(
+    'mikuMusicApi', NULL, '', 'Meting 接口地址（可选）',
+    '留空使用公共接口 https://api.i-meto.com/meting/api?server=:server&type=:type&id=:id&r=:r 。公共接口不保证一直可用，自建的 Meting API 填在这里，保留 :server :type :id 占位符。'
+);
+$form->addInput($mikuMusicApi);
+
+$mikuMusicList = new Typecho_Widget_Helper_Form_Element_Textarea(
+    'mikuMusicList', NULL, '', '手写歌曲列表',
+    '「使用下面手写的歌曲列表」时使用。一行一首：<code>歌名 | 歌手 | 音频地址 | 封面地址</code>，封面可省略。音频要能被浏览器直接播放（mp3、m4a 等）。'
+);
+$form->addInput($mikuMusicList);
