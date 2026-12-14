@@ -1109,6 +1109,39 @@ html[data-theme] body.read-mode {
   }
 }
 
+/* 评论区：按昵称给每位评论者一种 V 家色（js/miku.js 写 data-vc），头像外圈和昵称下划线用它；
+ * 博主自己的回复挂一个 STAFF 胶囊 */
+#comments .comment-author[data-vc] .vimg {
+  box-shadow: 0 0 0 2px var(--miku-surface), 0 0 0 4.5px var(--vc);
+}
+
+#comments .comment-author[data-vc] .vnick {
+  text-decoration: underline 2px var(--vc);
+  text-underline-offset: 4px;
+}
+
+#comments .comment-by-author > div > .comment-author .vnick::after {
+  content: "STAFF";
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--miku-pink);
+  color: #fff;
+  font-family: var(--miku-font-display);
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  text-decoration: none;
+  vertical-align: 1px;
+}
+
+[data-theme="dark"] #comments .comment-by-author > div > .comment-author .vnick::after {
+  color: #000821;
+}
+
 /* ---------- 专辑卡片（系列文章，includes/miku_series.php） ----------
  * 正文之后一张「专辑」：左边一张 CD，右边专辑名和 TRACK 02 / 05，下面是曲目表，当前这篇高亮 */
 .miku-album {

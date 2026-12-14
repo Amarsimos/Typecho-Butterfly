@@ -168,18 +168,22 @@
     [/kaito|カイト/i, 'kaito'],
     [/meiko|メイコ/i, 'meiko']
   ];
+  const vcFor = (name) => {
+    for (const [re, key] of VC_NAMES) if (re.test(name)) return key;
+    let h = 0x811c9dc5; /* FNV-1a over the UTF-8 bytes */
+    for (const b of new TextEncoder().encode(name)) h = Math.imul(h ^ b, 0x01000193) >>> 0;
+    return VC[h % VC.length];
+  };
   const paintTags = () => {
     document.querySelectorAll('.tag-cloud-list a, #aside-content .card-tag-cloud a, .post-meta__tags').forEach((a) => {
       const name = (a.textContent || '').trim();
-      if (!name) return;
-      let vc = null;
-      for (const [re, key] of VC_NAMES) if (re.test(name)) { vc = key; break; }
-      if (!vc) {
-        let h = 0x811c9dc5; /* FNV-1a over the UTF-8 bytes */
-        for (const b of new TextEncoder().encode(name)) h = Math.imul(h ^ b, 0x01000193) >>> 0;
-        vc = VC[h % VC.length];
-      }
-      a.setAttribute('data-vc', vc);
+      if (name) a.setAttribute('data-vc', vcFor(name));
+    });
+    /* Commenters get a penlight colour from their nickname: the same name is always the same colour. */
+    document.querySelectorAll('#comments .comment-author').forEach((box) => {
+      const nick = box.querySelector('.vnick');
+      const name = nick ? nick.textContent.trim() : '';
+      if (name) box.setAttribute('data-vc', vcFor(name));
     });
   };
 

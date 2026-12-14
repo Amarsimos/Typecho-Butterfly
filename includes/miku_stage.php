@@ -15,7 +15,7 @@ if ($mikuLiveMode !== 'off') {
     }
 }
 ?>
-<script src="<?php $this->options->themeUrl('js/miku.js?v3.7.0'); ?>"></script>
+<script src="<?php $this->options->themeUrl('js/miku.js?v3.7.1'); ?>"></script>
 <?php
 /* miku: NOW PLAYING 音乐卡片（config/miku_config.php「NOW PLAYING」；js/miku-music.js 负责画卡片和播放器） */
 $mikuMusicMode = (string) $this->options->mikuMusic;
