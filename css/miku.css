@@ -2815,3 +2815,91 @@ html #rightside :is(a, button):focus-visible {
 #comments .comment-ua {
   color: var(--miku-muted);
 }
+
+/* ---------- 首屏字幕带（视觉补充三；header.php；开关 mikuTicker） ----------
+ * 两条略微倾斜的带子：后面一条粉色，前面一条葱绿、白字慢速横向滚动 */
+#page-header.full_page .miku-ticker {
+  position: absolute;
+  right: -4%;
+  bottom: 26px;
+  left: -4%;
+  z-index: 2;
+  height: 46px;
+  pointer-events: none;
+  opacity: var(--hero-fade, 1);
+}
+
+#page-header.full_page .miku-ticker-back,
+#page-header.full_page .miku-ticker-band {
+  position: absolute;
+  inset: 0;
+}
+
+#page-header.full_page .miku-ticker-back {
+  background: var(--miku-pink);
+  opacity: 0.85;
+  transform: rotate(1.4deg) translateY(4px);
+}
+
+#page-header.full_page .miku-ticker-band {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: var(--miku-teal-ink);
+  box-shadow: 0 6px 18px -10px rgba(0, 8, 33, 0.6);
+  transform: rotate(-1.6deg);
+}
+
+#page-header.full_page .miku-ticker-track {
+  display: flex;
+  flex: none;
+  white-space: nowrap;
+  animation: mikuTicker 60s linear infinite;
+}
+
+#page-header.full_page .miku-ticker-track span {
+  color: #fff;
+  font-family: var(--miku-font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+@keyframes mikuTicker {
+  to { transform: translateX(-50%); }
+}
+
+[data-theme="dark"] #page-header.full_page .miku-ticker-band {
+  background: #0b1b3f;
+  border-block: 2px solid var(--miku-teal);
+}
+
+[data-theme="dark"] #page-header.full_page .miku-ticker-track span {
+  color: var(--miku-teal);
+}
+
+/* 字幕带占了底部：SCROLL 提示往上挪 */
+#page-header.full_page:has(.miku-ticker) #scroll-down {
+  bottom: 84px;
+}
+
+@media (max-width: 768px) {
+  #page-header.full_page .miku-ticker {
+    bottom: 16px;
+    height: 36px;
+  }
+
+  #page-header.full_page .miku-ticker-track span {
+    font-size: 13px;
+  }
+
+  #page-header.full_page:has(.miku-ticker) #scroll-down {
+    bottom: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page-header.full_page .miku-ticker-track {
+    animation: none;
+  }
+}

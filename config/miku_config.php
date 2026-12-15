@@ -223,6 +223,18 @@ $mikuPostHead = new Typecho_Widget_Helper_Form_Element_Select(
 );
 $form->addInput($mikuPostHead->multiMode());
 
+$mikuTicker = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuTicker', $mikuSwitch, 'on', '首屏字幕带',
+    '首页大图下沿一条慢速横向滚动的字幕带（魔法未来官网常用的样式）。访客系统开了「减少动态效果」时不滚动。'
+);
+$form->addInput($mikuTicker->multiMode());
+
+$mikuTickerText = new Typecho_Widget_Helper_Form_Element_Text(
+    'mikuTickerText', null, '', '字幕带文字',
+    '留空就是「站名 ✦ 昼の企画展 ✦ 夜のライブ ✦ NOW ON STAGE」。'
+);
+$form->addInput($mikuTickerText);
+
 /* NEXT LIVE：侧边栏倒计时卡片（js/miku.js「NEXT LIVE」） */
 $mikuLive = new Typecho_Widget_Helper_Form_Element_Select(
     'mikuLive',
