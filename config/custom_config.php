@@ -8,8 +8,11 @@ function themeConfig($form)
     $currentUser = Typecho_Widget::widget('Widget_User');
 
     $db = Typecho_Db::get();
-    $themeOptionName = 'theme:butterfly';
-    $themeBackupOptionName = 'theme:butterflybf';
+    // Typecho stores a theme's settings under "theme:<folder name>", so use this
+    // theme's own folder instead of assuming it is installed as "butterfly".
+    $themeDirName = basename(dirname(__DIR__));
+    $themeOptionName = 'theme:' . $themeDirName;
+    $themeBackupOptionName = 'theme:' . $themeDirName . 'bf';
     $themeConfigRedirectUrl = rtrim(Helper::options()->siteUrl, '/') . '/admin/options-theme.php';
     $themeConfigNotice = '';
     $themeConfigNoticeRedirect = false;
