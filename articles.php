@@ -58,6 +58,7 @@ $buildPageUrl = function ($page) use ($paginationBase, $pageQuery, $paginationFr
 <?php if($this -> authorId == $this -> user -> uid): ?>            
 <?php endif; ?>
         </section>
+   <?php /* miku: 出勤表（后台「初音未来主题 → 归档出勤表」） */ if ($currentPage === 1 && $this->options->mikuStageLog !== 'off' && function_exists('Miku_StageLog')) echo Miku_StageLog(); ?>
    <?php $year=0;
     $output = '<div class="article-sort-title">文章总览 - '.$totalPosts.' </div><div class="article-sort">';
     foreach($archives as $archive):

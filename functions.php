@@ -1002,6 +1002,7 @@ function ParseCode($text)
     $text = Font($text);
     $text = ArtPlayer($text);
     $text = Miku_Song($text); // miku: 歌曲卡片
+    $text = Miku_Lyrics($text); // miku: 歌词块
     $text = ParseGallery($text);
     $text = PostImage($text);
     $codeBlocks = convertProtectedCodeBlocksToButterflyHtml($codeBlocks);
@@ -1203,6 +1204,98 @@ function Miku_Song($text)
     };
     $text = preg_replace_callback('/<p>\s*\[song\s+([^\]]*)\]\s*<\/p>/iu', $render, $text);
     return preg_replace_callback('/\[song\s+([^\]]*)\]/iu', $render, $text);
+}
+
+/**
+ * miku: 歌词块
+ * [lyrics title="曲名" vocal="初音ミク" trans="1"]
+ * 第一行原文
+ * 第一行译文
+ * （空一行 = 下一段）
+ * [/lyrics]
+ * trans="1" 时每两行配成「原文 + 译文」；不写 trans 就每行都是原文。title、vocal 都可省略，vocal 决定竖线颜色。
+ * 运行在 Markdown 渲染之后：空行已经变成 </p><p>，换行已经变成 <br>，行内的 HTML 是 Markdown 输出的，原样保留。
+ */
+function Miku_Lyrics($text)
+{
+    return preg_replace_callback('#(?:<p>\s*)?\[lyrics(\s[^\]]*)?\](.*?)\[/lyrics\](?:\s*</p>)?#isu', function ($m) {
+        $a = Miku_Song_Attrs(isset($m[1]) ? $m[1] : '');
+        $e = function ($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); };
+        $pair = !empty($a['trans']) && !in_array(strtolower($a['trans']), array('0', 'no', 'off', 'false'), true);
+        $body = preg_replace('#^\s*(?:<br\s*/?>|</p>)\s*#i', '', $m[2]);
+        $stanzas = preg_split('#\s*</p>\s*<p>\s*#i', trim($body));
+        $html = '';
+        foreach ($stanzas as $stanza) {
+            $lines = array_values(array_filter(array_map('trim', preg_split('#<br\s*/?>#i', $stanza)), 'strlen'));
+            if (!$lines) continue;
+            $html .= '<div class="miku-lyrics-stanza">';
+            for ($i = 0; $i < count($lines); $i += $pair ? 2 : 1) {
+                $html .= '<p class="miku-lyrics-line"><span class="miku-lyrics-orig">' . $lines[$i] . '</span>';
+                if ($pair && isset($lines[$i + 1])) $html .= '<span class="miku-lyrics-trans">' . $lines[$i + 1] . '</span>';
+                $html .= '</p>';
+            }
+            $html .= '</div>';
+        }
+        if ($html === '') return $m[0];
+        $vocal = isset($a['vocal']) ? $a['vocal'] : '';
+        $head = '<small class="miku-lyrics-kicker">♪ LYRICS</small>';
+        if (!empty($a['title'])) $head .= '<b class="miku-lyrics-title">' . $e($a['title']) . '</b>';
+        if ($vocal !== '') $head .= '<span class="miku-lyrics-feat">feat. ' . $e($vocal) . '</span>';
+        return '<figure class="miku-lyrics' . ($pair ? ' is-pair' : '') . '" data-vc="' . Miku_Song_Vc($vocal) . '">'
+            . '<figcaption class="miku-lyrics-head">' . $head . '</figcaption>' . $html . '</figure>';
+    }, $text);
+}
+
+/**
+ * miku: 归档页顶部的「出勤表」：过去 53 周每天发了几篇，一格一天（周一在最上面）。
+ * 颜色深浅表示篇数（0 / 1 / 2 / 3 / 4+），3 月 9 日和 8 月 31 日多一圈粉色。
+ */
+function Miku_StageLog()
+{
+    $db = Typecho_Db::get();
+    $today = strtotime(date('Y-m-d'));
+    $start = strtotime('-52 weeks', $today);
+    $start -= ((int) date('N', $start) - 1) * 86400; // 往回对齐到周一
+    $start = strtotime(date('Y-m-d', $start));
+    $rows = $db->fetchAll($db->select('created')->from('table.contents')
+        ->where('type = ?', 'post')->where('status = ?', 'publish')
+        ->where('created >= ?', $start)->where('created <= ?', time()));
+    $count = array();
+    foreach ($rows as $r) {
+        $d = date('Y-m-d', $r['created']);
+        $count[$d] = isset($count[$d]) ? $count[$d] + 1 : 1;
+    }
+    $cells = '';
+    $months = '';
+    $lastMonth = '';
+    $col = 0;
+    for ($t = $start; $t <= $today; $t = strtotime('+1 day', $t)) {
+        $d = date('Y-m-d', $t);
+        if (date('N', $t) === '1') {
+            $col++;
+            if (date('n', $t) !== $lastMonth) {
+                $lastMonth = date('n', $t);
+                if ($col < 52) $months .= '<span style="grid-column:' . $col . '">' . $lastMonth . '月</span>';
+            }
+        }
+        $n = isset($count[$d]) ? $count[$d] : 0;
+        $md = date('m-d', $t);
+        $cells .= '<i data-l="' . min($n, 4) . '"' . ($md === '03-09' || $md === '08-31' ? ' class="is-miku"' : '')
+            . ' title="' . $d . ' · ' . ($n ? $n . ' 篇' : '休演') . '"></i>';
+    }
+    $posts = array_sum($count);
+    $days = count($count);
+    return '<section class="miku-stagelog" aria-label="出勤表：过去一年发了 ' . $posts . ' 篇，' . $days . ' 天有更新">'
+        . '<div class="miku-stagelog-head"><h2>STAGE LOG<small>出勤表</small></h2>'
+        . '<p>过去一年 <b>' . $posts . '</b> 篇 · 出勤 <b>' . $days . '</b> 天</p></div>'
+        . '<div class="miku-stagelog-scroll"><div class="miku-stagelog-board">'
+        . '<div class="miku-stagelog-months" aria-hidden="true">' . $months . '</div>'
+        . '<div class="miku-stagelog-days" aria-hidden="true"><span>一</span><span></span><span>三</span><span></span><span>五</span><span></span><span>日</span></div>'
+        . '<div class="miku-stagelog-grid" role="img" aria-hidden="true">' . $cells . '</div>'
+        . '</div></div>'
+        . '<div class="miku-stagelog-legend" aria-hidden="true">少<i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i>多'
+        . '<span><i class="is-miku" data-l="0"></i>ミクの日</span></div>'
+        . '</section>';
 }
 
 function ArtPlayer($text)
@@ -2118,6 +2211,8 @@ class myyodux
                 $a = Miku_Song_Attrs($m[1]);
                 return empty($a['title']) ? '' : '♪ ' . htmlspecialchars($a['title'], ENT_QUOTES, 'UTF-8') . ' ';
             }, $text);
+            // miku: 摘要里去掉歌词块的标签，只留歌词文字
+            $text = preg_replace('#\[/?lyrics(?:\s[^\]]*)?\]#iu', '', $text);
             //   $text = preg_replace("/\n\s*){3,}/sm",' ',$text);
         }
         return $text;

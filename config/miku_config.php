@@ -169,6 +169,12 @@ $mikuKeys = new Typecho_Widget_Helper_Form_Element_Select(
 );
 $form->addInput($mikuKeys->multiMode());
 
+$mikuStageLog = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuStageLog', $mikuSwitch, 'on', '归档出勤表',
+    '归档页顶部的日历热力图：过去一年每天发了几篇，颜色越深越多；3 月 9 日和 8 月 31 日带一圈粉色。'
+);
+$form->addInput($mikuStageLog->multiMode());
+
 /* NEXT LIVE：侧边栏倒计时卡片（js/miku.js「NEXT LIVE」） */
 $mikuLive = new Typecho_Widget_Helper_Form_Element_Select(
     'mikuLive',

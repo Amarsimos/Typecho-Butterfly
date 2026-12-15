@@ -530,3 +530,150 @@
   color: var(--miku-nav-ink);
   text-shadow: none;
 }
+
+/* ---------- 归档出勤表（functions.php Miku_StageLog）----------
+ * 一格一天，53 列 × 7 行，周一在最上面。单一葱绿色，越深越多；3/9、8/31 套一圈粉色。 */
+.miku-stagelog {
+  --cell: 11px;
+  --gap: 3px;
+  margin: 0 0 26px;
+  padding: 16px 12px 14px;
+  border: 1.5px solid var(--miku-line-soft);
+  border-radius: var(--miku-radius);
+  background: var(--miku-surface);
+}
+
+.miku-stagelog-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 10px;
+}
+
+#archive .miku-stagelog-head h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  color: var(--miku-ink-strong);
+  font-family: var(--miku-font-display);
+  font-size: 1.2em;
+  letter-spacing: 0.06em;
+}
+
+#archive .miku-stagelog-head h2::before,
+#archive .miku-stagelog-head h2::after {
+  content: none;
+}
+
+.miku-stagelog-head h2 small {
+  color: var(--miku-muted);
+  font-size: 0.6em;
+  letter-spacing: 0.2em;
+}
+
+.miku-stagelog-head p {
+  margin: 0;
+  color: var(--miku-muted);
+  font-size: 13px;
+}
+
+.miku-stagelog-head b {
+  color: var(--miku-teal-ink);
+  font-family: var(--miku-font-display);
+  font-size: 1.15em;
+}
+
+.miku-stagelog-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.miku-stagelog-board {
+  display: grid;
+  grid-template-columns: auto max-content;
+  grid-template-rows: auto auto;
+  gap: 4px 6px;
+  width: max-content;
+  margin: 0 auto;
+}
+
+.miku-stagelog-months {
+  display: grid;
+  grid-column: 2;
+  grid-template-columns: repeat(53, var(--cell));
+  column-gap: var(--gap);
+  color: var(--miku-muted);
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.miku-stagelog-days {
+  display: grid;
+  grid-row: 2;
+  grid-template-rows: repeat(7, var(--cell));
+  row-gap: var(--gap);
+  color: var(--miku-muted);
+  font-size: 10px;
+  line-height: var(--cell);
+}
+
+.miku-stagelog-grid {
+  display: grid;
+  grid-row: 2;
+  grid-column: 2;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, var(--cell));
+  grid-auto-columns: var(--cell);
+  gap: var(--gap);
+}
+
+.miku-stagelog i {
+  display: block;
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--miku-teal) 9%, var(--miku-surface));
+}
+
+.miku-stagelog i[data-l="1"] { background: color-mix(in srgb, var(--miku-teal) 38%, var(--miku-surface)); }
+.miku-stagelog i[data-l="2"] { background: color-mix(in srgb, var(--miku-teal) 62%, var(--miku-surface)); }
+.miku-stagelog i[data-l="3"] { background: color-mix(in srgb, var(--miku-teal) 84%, var(--miku-surface)); }
+.miku-stagelog i[data-l="4"] { background: color-mix(in srgb, var(--miku-teal) 72%, #0b1b3f); }
+
+[data-theme="dark"] .miku-stagelog i[data-l="4"] { background: color-mix(in srgb, var(--miku-teal) 70%, #fff); }
+
+.miku-stagelog i.is-miku {
+  box-shadow: 0 0 0 1.5px var(--miku-pink);
+}
+
+.miku-stagelog-grid i:hover {
+  outline: 2px solid var(--miku-ink-strong);
+  outline-offset: 1px;
+}
+
+.miku-stagelog-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 10px;
+  color: var(--miku-muted);
+  font-size: 11px;
+}
+
+.miku-stagelog-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 12px;
+}
+
+@media (max-width: 600px) {
+  .miku-stagelog { --cell: 10px; padding: 14px 12px 12px; }
+}
