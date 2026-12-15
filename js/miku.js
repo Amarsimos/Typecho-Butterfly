@@ -168,21 +168,6 @@
   onPage();
   document.addEventListener('pjax:complete', onPage);
 
-  /* 打印 / 存成 PDF：先把还没加载的懒加载图片都加载上，文末印出本文地址（css/miku-post.css「打印」） */
-  /* 夜间模式下打印也用白纸黑字：打印前临时切到日间（不记到本地），打印完换回来 */
-  let printTheme = '';
-  window.addEventListener('beforeprint', () => {
-    if (window.lazyLoadInstance && window.lazyLoadInstance.loadAll) window.lazyLoadInstance.loadAll();
-    const art = document.getElementById('article-container');
-    if (art) art.setAttribute('data-print-src', decodeURI(location.href.split('#')[0]));
-    printTheme = document.documentElement.getAttribute('data-theme');
-    if (printTheme === 'dark') document.documentElement.setAttribute('data-theme', 'light');
-  });
-  window.addEventListener('afterprint', () => {
-    if (printTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-    printTheme = '';
-  });
-
   /* 出勤表在窄屏上横向滚动：一开始就停在最近的一周 */
   const stageLogEnd = () => document.querySelectorAll('.miku-stagelog-scroll').forEach((el) => { el.scrollLeft = el.scrollWidth; });
   stageLogEnd();
