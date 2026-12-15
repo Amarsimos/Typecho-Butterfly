@@ -1000,6 +1000,7 @@ function ParseCode($text)
     $text = Bf_Mark($text);
     $text = Font($text);
     $text = ArtPlayer($text);
+    $text = Miku_Song($text); // miku: 歌曲卡片
     $text = ParseGallery($text);
     $text = PostImage($text);
     $codeBlocks = convertProtectedCodeBlocksToButterflyHtml($codeBlocks);
@@ -1128,6 +1129,79 @@ function Font($text)
         return '<font style="font-size: ' . $text[1] . 'px;color:' . $text[2] . '">' . $text[3] . '</font>';
     }, $text);
     return $text;
+}
+
+/* miku: 歌曲卡片短代码
+ * [song title="メルト" producer="ryo (supercell)" vocal="初音ミク" year="2007" url="https://www.nicovideo.jp/watch/sm1715919"]
+ * 只有 title 必填；cover 可选（封面图地址）。卡片颜色跟演唱者走：写了哪位 V 家就用谁的代表色，没写或认不出来用ミク色。
+ * 独占一段时连同外面的 <p> 一起替换。 */
+function Miku_Song_Vc($vocal)
+{
+    $names = array(
+        'miku' => '/初音|ミク|miku/iu',
+        'rin' => '/鏡音リン|镜音铃|kagamine\s*rin/iu',
+        'len' => '/鏡音レン|镜音连|kagamine\s*len/iu',
+        'luka' => '/巡音|ルカ|luka/iu',
+        'kaito' => '/kaito|カイト/iu',
+        'meiko' => '/meiko|メイコ/iu',
+    );
+    $best = 'miku';
+    $at = PHP_INT_MAX;
+    foreach ($names as $key => $re) {
+        if (preg_match($re, $vocal, $m, PREG_OFFSET_CAPTURE) && $m[0][1] < $at) {
+            $best = $key;
+            $at = $m[0][1];
+        }
+    }
+    return $best;
+}
+
+function Miku_Song_Attrs($raw)
+{
+    $raw = str_replace(array('&quot;', '&#8221;', '&#8220;', '“', '”'), '"', $raw);
+    preg_match_all('/([a-z]+)\s*=\s*"([^"]*)"/i', $raw, $m, PREG_SET_ORDER);
+    $out = array();
+    foreach ($m as $pair) {
+        $out[strtolower($pair[1])] = trim(html_entity_decode($pair[2], ENT_QUOTES, 'UTF-8'));
+    }
+    return $out;
+}
+
+function Miku_Song($text)
+{
+    $render = function ($m) {
+        $a = Miku_Song_Attrs($m[1]);
+        if (empty($a['title'])) return $m[0];
+        $e = function ($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); };
+        $vocal = isset($a['vocal']) ? $a['vocal'] : '';
+        $url = isset($a['url']) && preg_match('#^https?://#i', $a['url']) ? $a['url'] : '';
+        $cover = isset($a['cover']) && preg_match('#^(https?://|/)#i', $a['cover']) ? $a['cover'] : '';
+        $site = 'LISTEN';
+        if ($url !== '') {
+            $host = strtolower((string) parse_url($url, PHP_URL_HOST));
+            foreach (array('nicovideo.jp' => 'niconico', 'nico.ms' => 'niconico', 'youtube.com' => 'YouTube', 'youtu.be' => 'YouTube',
+                'bilibili.com' => 'bilibili', 'b23.tv' => 'bilibili', 'music.163.com' => '网易云', 'y.qq.com' => 'QQ 音乐',
+                'spotify.com' => 'Spotify', 'music.apple.com' => 'Apple Music', 'piapro.jp' => 'piapro', 'karent.jp' => 'KARENT') as $h => $label) {
+                if ($host === $h || substr($host, -strlen('.' . $h)) === '.' . $h) { $site = $label; break; }
+            }
+        }
+        $meta = array();
+        if (!empty($a['producer'])) $meta[] = '<span class="miku-song-by">' . $e($a['producer']) . '</span>';
+        if ($vocal !== '') $meta[] = '<span class="miku-song-feat">feat. ' . $e($vocal) . '</span>';
+        $kicker = '♪ TRACK' . (!empty($a['year']) ? ' · ' . $e($a['year']) : '');
+        return '<div class="miku-song" data-vc="' . Miku_Song_Vc($vocal) . '">'
+            . ($cover !== ''
+                ? '<img class="miku-song-cover" src="' . $e($cover) . '" alt="" loading="lazy" decoding="async">'
+                : '<span class="miku-song-disc" aria-hidden="true"></span>')
+            . '<div class="miku-song-body"><small class="miku-song-kicker">' . $kicker . '</small>'
+            . '<b class="miku-song-title">' . $e($a['title']) . '</b>'
+            . ($meta ? '<span class="miku-song-meta">' . implode('', $meta) . '</span>' : '')
+            . '</div>'
+            . ($url !== '' ? '<a class="miku-song-link" href="' . $e($url) . '" target="_blank" rel="noopener noreferrer">▶ ' . $site . '</a>' : '')
+            . '</div>';
+    };
+    $text = preg_replace_callback('/<p>\s*\[song\s+([^\]]*)\]\s*<\/p>/iu', $render, $text);
+    return preg_replace_callback('/\[song\s+([^\]]*)\]/iu', $render, $text);
 }
 
 function ArtPlayer($text)
@@ -2038,6 +2112,11 @@ class myyodux
         $text = empty($text) ? $con : $text;
         if (!$obj->is('single')) {
             $text = preg_replace("/\[hide\](.*?)\[\/hide\]/sm", '', $text);
+            // miku: 摘要里的歌曲卡片短代码只留「♪ 曲名」
+            $text = preg_replace_callback('/\[song\s+([^\]]*)\]/iu', function ($m) {
+                $a = Miku_Song_Attrs($m[1]);
+                return empty($a['title']) ? '' : '♪ ' . htmlspecialchars($a['title'], ENT_QUOTES, 'UTF-8') . ' ';
+            }, $text);
             //   $text = preg_replace("/\n\s*){3,}/sm",' ',$text);
         }
         return $text;

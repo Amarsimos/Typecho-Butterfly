@@ -1437,3 +1437,130 @@ html[data-theme] body.read-mode {
     white-space: normal;
   }
 }
+
+/* ---------- 歌曲卡片 [song …]（functions.php Miku_Song）----------
+ * 左边一张唱片（或封面图），中间曲名、作者和演唱者，右边是去听的链接。颜色跟演唱者的代表色走。 */
+#article-container .miku-song {
+  --vc: var(--vc-miku);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 20px 0;
+  padding: 14px 18px 14px 14px;
+  border: 1.5px solid color-mix(in srgb, var(--vc) 70%, transparent);
+  border-radius: 18px;
+  background:
+    radial-gradient(160px 90px at 0 0, color-mix(in srgb, var(--vc) 22%, transparent), transparent 75%),
+    var(--miku-surface);
+  line-height: 1.45;
+}
+
+#article-container .miku-song-disc,
+#article-container .miku-song-cover {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  margin: 0;
+  border-radius: 50%;
+}
+
+#article-container .miku-song-disc {
+  background:
+    radial-gradient(circle, var(--vc) 0 9px, var(--miku-surface) 9.5px 11px, transparent 11.5px),
+    conic-gradient(from 30deg, rgba(255, 255, 255, 0.22), transparent 18%, rgba(255, 255, 255, 0.14) 50%, transparent 68%),
+    repeating-radial-gradient(circle, #1d282d 0 1.6px, #2c3a42 2px 3.2px);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vc) 35%, transparent);
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+#article-container .miku-song:hover .miku-song-disc {
+  transform: rotate(200deg);
+}
+
+#article-container .miku-song-cover {
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vc) 35%, transparent);
+}
+
+#article-container .miku-song-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+#article-container .miku-song-kicker {
+  color: var(--miku-muted);
+  font-family: var(--miku-font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+#article-container .miku-song-title {
+  overflow: hidden;
+  color: var(--miku-ink-strong);
+  font-family: var(--miku-font-display);
+  font-size: 19px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#article-container .miku-song-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  color: var(--miku-ink);
+  font-size: 13px;
+}
+
+#article-container .miku-song-by + .miku-song-feat {
+  padding-left: 10px;
+  border-left: 2px solid var(--vc);
+}
+
+#article-container a.miku-song-link {
+  flex: 0 0 auto;
+  padding: 6px 14px;
+  border: 1.5px solid var(--vc);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--vc) 22%, var(--miku-surface));
+  color: var(--miku-ink-strong);
+  font-family: var(--miku-font-display);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+#article-container a.miku-song-link:hover {
+  background: var(--vc);
+  color: #fff;
+  text-decoration: none;
+}
+
+#article-container .miku-song[data-vc="rin"] a.miku-song-link:hover,
+#article-container .miku-song[data-vc="len"] a.miku-song-link:hover,
+#article-container .miku-song[data-vc="luka"] a.miku-song-link:hover {
+  color: #1d282d;
+}
+
+@media screen and (max-width: 600px) {
+  #article-container .miku-song {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 10px 14px;
+  }
+
+  #article-container a.miku-song-link {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #article-container .miku-song-disc {
+    transition: none;
+  }
+}
