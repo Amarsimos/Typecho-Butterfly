@@ -145,7 +145,7 @@
     <script data-pjax src="https://cdn.cbd.int/hexo-butterfly-clock-anzhiyu/lib/clock.min.js"></script>
     <link rel="stylesheet" href="https://cdn.cbd.int/hexo-butterfly-clock-anzhiyu/lib/clock.min.css">
   <?php endif ?>
-  <?php $this->header('commentReply=1&description=0&keywords=0&generator=0&template=0&pingback=0&xmlrpc=0&wlw=0&rss2=0&rss1=0&antiSpam=0&atom&social=0'); ?>
+  <?php $this->header('commentReply=1&description=0&keywords=0&generator=0&template=0&pingback=0&xmlrpc=0&wlw=0&rss2=0&rss1=0&antiSpam=&atom&social=0'); ?><?php /* antiSpam 要留空才不输出：写 0 时 Typecho 会输出 <script src="0">（文章页 404） */ ?>
   <?php if ($this->options->NewTabLink == 'on' || $this->options->ExternalLinkConfirm == 'on') : ?>
     <script data-pjax>
       (function() {
