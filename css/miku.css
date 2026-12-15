@@ -3124,6 +3124,113 @@ html[data-season="sakura"] #miku-season::after {
   to { transform: translate3d(0, 240px, 0); }
 }
 
+/* 夏「夏祭り」（6–8 月）：官方没有夏季版初音，夏天是マジカルミライ和 8/31 生日的季节，
+ * 所以借夏日祭的意象：页面上方偶尔绽开一朵小烟花。四朵错开 3 秒，用 V 家色，8/31 当天放得更勤。
+ * 秋「夜空」（9–11 月）：秋天是 MIKU EXPO 世界巡演和「夜空プログラム」的季节，借夜空意象：偶尔划过一颗流星。
+ * 两季都只动 transform 和 opacity，烟花和流星是 js/miku.js 往 #miku-season 里放的 <i>。 */
+html[data-season="summer"] {
+  --miku-bg: #f5fdff;
+  --miku-hero-fade: #e2f7fa;
+  --miku-hero-fade-mid: rgba(226, 247, 250, 0.4);
+}
+
+html[data-season="autumn"] {
+  --miku-bg: #fffaf4;
+  --miku-hero-fade: #fdeedd;
+  --miku-hero-fade-mid: rgba(253, 238, 221, 0.4);
+}
+
+html[data-season="summer"]:not([data-theme="dark"]) #content-inner::before {
+  background-image:
+    radial-gradient(620px 300px at 6% 0, rgba(130, 220, 240, 0.42), transparent 72%),
+    radial-gradient(520px 280px at 97% 40px, rgba(255, 221, 144, 0.36), transparent 72%),
+    radial-gradient(460px 240px at 58% 0, rgba(144, 221, 234, 0.3), transparent 72%),
+    linear-gradient(180deg, #e2f7fa 0, rgba(245, 253, 255, 0) 460px);
+}
+
+html[data-season="autumn"]:not([data-theme="dark"]) #content-inner::before {
+  background-image:
+    radial-gradient(620px 300px at 6% 0, rgba(255, 206, 150, 0.4), transparent 72%),
+    radial-gradient(520px 280px at 97% 40px, rgba(207, 196, 255, 0.34), transparent 72%),
+    radial-gradient(460px 240px at 58% 0, rgba(144, 221, 234, 0.24), transparent 72%),
+    linear-gradient(180deg, #fdeedd 0, rgba(255, 250, 244, 0) 460px);
+}
+
+#miku-season > i {
+  display: none;
+}
+
+/* 烟花：两圈 12 道光点，从中心放大后淡出 */
+html[data-season="summer"] #miku-season > i {
+  position: absolute;
+  display: block;
+  width: 150px;
+  height: 150px;
+  margin: -75px 0 0 -75px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(var(--fw) 0 5deg, transparent 5deg 30deg);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 50%, #000 53% 61%, transparent 64% 78%, #000 81% 90%, transparent 93%);
+  mask: radial-gradient(circle closest-side, transparent 50%, #000 53% 61%, transparent 64% 78%, #000 81% 90%, transparent 93%);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: mikuFirework 12s ease-out infinite;
+}
+
+html[data-season="summer"] #miku-season > i:nth-child(1) { --fw: var(--vc-miku); left: 14%; top: 18%; }
+html[data-season="summer"] #miku-season > i:nth-child(2) { --fw: var(--vc-luka); left: 84%; top: 12%; width: 120px; height: 120px; margin: -60px 0 0 -60px; animation-delay: 3s; }
+html[data-season="summer"] #miku-season > i:nth-child(3) { --fw: var(--vc-rin); left: 70%; top: 32%; width: 100px; height: 100px; margin: -50px 0 0 -50px; animation-delay: 6s; }
+html[data-season="summer"] #miku-season > i:nth-child(4) { --fw: var(--vc-kaito); left: 30%; top: 9%; width: 130px; height: 130px; margin: -65px 0 0 -65px; animation-delay: 9s; }
+
+/* 8/31 生日当天：间隔减半 */
+html[data-season="summer"][data-season-fest] #miku-season > i {
+  animation-duration: 6s;
+}
+
+html[data-season="summer"][data-season-fest] #miku-season > i:nth-child(2) { animation-delay: 1.5s; }
+html[data-season="summer"][data-season-fest] #miku-season > i:nth-child(3) { animation-delay: 3s; }
+html[data-season="summer"][data-season-fest] #miku-season > i:nth-child(4) { animation-delay: 4.5s; }
+
+@keyframes mikuFirework {
+  0% { transform: scale(0.15); opacity: 0; }
+  2% { opacity: var(--fw-alpha, 0.55); }
+  12% { transform: scale(1); opacity: var(--fw-alpha, 0.55); }
+  22%, 100% { transform: scale(1.12); opacity: 0; }
+}
+
+html[data-theme="dark"][data-season="summer"] #miku-season > i {
+  --fw-alpha: 0.9;
+}
+
+/* 流星：亮头在左，往左下划过 */
+html[data-season="autumn"] #miku-season > i {
+  position: absolute;
+  display: block;
+  width: 190px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #fff 0 5px, var(--star, rgba(57, 197, 187, 0.9)) 14px, transparent);
+  filter: drop-shadow(0 0 4px rgba(57, 197, 187, 0.9));
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: mikuMeteor 14s linear infinite;
+}
+
+html[data-season="autumn"] #miku-season > i:nth-child(1) { left: 72%; top: 8%; }
+html[data-season="autumn"] #miku-season > i:nth-child(2) { left: 36%; top: 4%; animation-delay: 5s; width: 140px; }
+html[data-season="autumn"] #miku-season > i:nth-child(3) { left: 92%; top: 26%; animation-delay: 9.5s; }
+html[data-season="autumn"] #miku-season > i:nth-child(4) { display: none; }
+
+@keyframes mikuMeteor {
+  0% { transform: rotate(-24deg) translateX(0); opacity: 0; }
+  1% { opacity: 1; }
+  7% { transform: rotate(-24deg) translateX(-460px); opacity: 0; }
+  100% { transform: rotate(-24deg) translateX(-460px); opacity: 0; }
+}
+
+html[data-theme="dark"][data-season="autumn"] #miku-season > i {
+  --star: rgba(200, 250, 246, 0.9);
+}
+
 /* 首屏徽章：和 3/9、8/31 的纪念日徽章同一个样式 */
 .miku-season-badge {
   display: inline-flex;
@@ -3165,6 +3272,13 @@ html[data-season="sakura"] .miku-season-badge b {
 html[data-theme="dark"][data-season="sakura"] .miku-season-badge {
   color: #ffd6e4;
 }
+
+html[data-season="summer"] .miku-season-badge { color: #b9560f; }
+html[data-season="summer"] .miku-season-badge b { background: #ff9f43; }
+html[data-season="autumn"] .miku-season-badge { color: #5b4bc4; }
+html[data-season="autumn"] .miku-season-badge b { background: #8a7cf0; }
+html[data-theme="dark"][data-season="summer"] .miku-season-badge { color: #ffd8b0; }
+html[data-theme="dark"][data-season="autumn"] .miku-season-badge { color: #dcd6ff; }
 
 html:not([data-season]) .miku-season-badge {
   display: none;

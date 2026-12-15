@@ -12,7 +12,7 @@ foreach (array('mikuHeroDeco' => 'herodeco', 'mikuLabels' => 'labels', 'mikuH2Nu
     if ($this->options->$mikuKey === 'off') $mikuOff[] = $mikuFlag;
 }
 $mikuTitlePos = $this->options->mikuTitlePos === 'center' ? 'center' : 'corner';
-$mikuSeason = in_array($this->options->mikuSeason, array('snow', 'sakura', 'off'), true) ? $this->options->mikuSeason : 'auto';
+$mikuSeason = in_array($this->options->mikuSeason, array('snow', 'sakura', 'summer', 'autumn', 'off'), true) ? $this->options->mikuSeason : 'auto';
 $mikuHeroDay = trim((string) $this->options->mikuHeroDay) !== '' ? trim((string) $this->options->mikuHeroDay) : (string) $this->options->headerimg;
 $mikuHeroNight = trim((string) $this->options->mikuHeroNight) !== '' ? trim((string) $this->options->mikuHeroNight) : $mikuHeroDay;
 $mikuCssUrl = function ($url) {
@@ -24,13 +24,14 @@ $mikuCssUrl = function ($url) {
 <head>
   <?php if ($mikuSeason !== 'off') : ?>
   <script>
-    /* miku: 季节皮肤（css/miku.css「季节皮肤」）。localStorage miku_season=snow|sakura|none 可以预览 */
+    /* miku: 季节皮肤（css/miku.css「季节皮肤」）。localStorage miku_season=snow|sakura|summer|autumn|none 可以预览 */
     (function () {
-      var root = document.documentElement, mode = root.getAttribute('data-miku-season'), m = new Date().getMonth() + 1, v = '';
-      if (mode === 'snow' || mode === 'sakura') v = mode;
-      else v = (m === 12 || m <= 2) ? 'snow' : (m <= 4 ? 'sakura' : '');
-      try { var f = localStorage.getItem('miku_season'); if (f === 'snow' || f === 'sakura') v = f; else if (f === 'none') v = ''; } catch (e) {}
+      var root = document.documentElement, mode = root.getAttribute('data-miku-season'), d = new Date(), m = d.getMonth() + 1, v = '', all = /^(snow|sakura|summer|autumn)$/;
+      if (all.test(mode)) v = mode;
+      else v = (m === 12 || m <= 2) ? 'snow' : m <= 4 ? 'sakura' : m === 5 ? '' : m <= 8 ? 'summer' : 'autumn';
+      try { var f = localStorage.getItem('miku_season'); if (all.test(f)) v = f; else if (f === 'none') v = ''; } catch (e) {}
       if (v) root.setAttribute('data-season', v);
+      if (m === 8 && d.getDate() === 31) root.setAttribute('data-season-fest', '');
     })();
   </script>
   <?php endif; ?>
@@ -71,7 +72,7 @@ $mikuCssUrl = function ($url) {
   <!--<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/justifiedGallery/dist/css/justifiedGallery.min.css">-->
   <link rel="stylesheet" href="<?php $this->options->themeUrl('index.css?v1.7.3'); ?>">
   <link rel="stylesheet" href="<?php $this->options->themeUrl('css/style.css?v1.8.2'); ?>">
-  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v3.24.1'); ?>">
+  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v3.25.1'); ?>">
   <?php /* miku: 文章页样式。文章和独立页面同步加载；其他页面异步加载，PJAX 切到文章时已经在缓存里 */ ?>
   <?php if ($this->is('single')) : ?>
   <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-post.css?v1.3.2'); ?>">

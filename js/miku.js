@@ -120,6 +120,7 @@
     const layer = document.createElement('div');
     layer.id = 'miku-season';
     layer.setAttribute('aria-hidden', 'true');
+    layer.innerHTML = '<i></i><i></i><i></i><i></i>'; /* summer fireworks / autumn shooting stars */
     document.body.appendChild(layer);
   }
   const seasonHero = () => {
@@ -129,8 +130,14 @@
     const badge = document.createElement('div');
     badge.className = 'miku-season-badge';
     const b = document.createElement('b');
-    b.textContent = season === 'snow' ? '❄' : '✿';
-    badge.append(b, season === 'snow' ? 'SNOW SEASON · 雪' : 'SAKURA SEASON · 桜');
+    const [mark, text] = {
+      snow: ['❄', 'SNOW SEASON · 雪'],
+      sakura: ['✿', 'SAKURA SEASON · 桜'],
+      summer: ['✺', 'SUMMER FES · 夏祭り'],
+      autumn: ['☾', 'NIGHT SKY · 夜空']
+    }[season] || ['✦', ''];
+    b.textContent = mark;
+    badge.append(b, text);
     info.prepend(badge);
   };
 
