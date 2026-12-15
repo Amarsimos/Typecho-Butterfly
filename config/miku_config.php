@@ -235,6 +235,12 @@ $mikuTickerText = new Typecho_Widget_Helper_Form_Element_Text(
 );
 $form->addInput($mikuTickerText);
 
+$mikuBeam = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuBeam', $mikuSwitch, 'on', '夜间舞台灯',
+    '夜间模式下，首页大图上有三道舞台追光（葱绿、粉、白）缓慢来回扫动。白天不显示；访客系统开了「减少动态效果」时停在原位不动。'
+);
+$form->addInput($mikuBeam->multiMode());
+
 /* NEXT LIVE：侧边栏倒计时卡片（js/miku.js「NEXT LIVE」） */
 $mikuLive = new Typecho_Widget_Helper_Form_Element_Select(
     'mikuLive',

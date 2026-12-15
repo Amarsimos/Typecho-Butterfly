@@ -2903,3 +2903,93 @@ html #rightside :is(a, button):focus-visible {
     animation: none;
   }
 }
+
+/* ---------- 夜间舞台灯（视觉补充四；header.php；开关 mikuBeam） ----------
+ * 三道从顶部打下来的追光，叠加模式提亮，缓慢来回扫动；白天不显示 */
+#page-header.full_page .miku-beams {
+  display: none;
+}
+
+[data-theme="dark"] #page-header.full_page .miku-beams {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: calc(var(--hero-fade, 1) * 0.9);
+}
+
+#page-header.full_page .miku-beams i {
+  position: absolute;
+  top: -6%;
+  width: 60vw;
+  min-width: 360px;
+  height: 125%;
+  transform-origin: 50% 0;
+  background: conic-gradient(from 161deg at 50% 0%, transparent 0deg, var(--beam) 13deg, var(--beam) 25deg, transparent 38deg, transparent 360deg);
+  -webkit-mask: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 92%);
+  mask: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 92%);
+  animation: mikuBeam 11s ease-in-out infinite alternate;
+}
+
+/* 光源：顶上一个小光点 */
+#page-header.full_page .miku-beams i::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff, var(--beam) 45%, transparent 70%);
+  transform: translate(-50%, -30%);
+}
+
+#page-header.full_page .miku-beams i:nth-child(1) {
+  --beam: rgba(47, 227, 216, 0.7);
+  --from: -24deg;
+  --to: 10deg;
+  left: 12%;
+}
+
+#page-header.full_page .miku-beams i:nth-child(2) {
+  --beam: rgba(255, 90, 165, 0.68);
+  --from: 18deg;
+  --to: -14deg;
+  left: 44%;
+  animation-duration: 13s;
+  animation-delay: -4s;
+}
+
+#page-header.full_page .miku-beams i:nth-child(3) {
+  --beam: rgba(255, 255, 255, 0.42);
+  --from: 26deg;
+  --to: -6deg;
+  left: 74%;
+  animation-duration: 9s;
+  animation-delay: -2s;
+}
+
+@keyframes mikuBeam {
+  from { transform: translateX(-50%) rotate(var(--from)); }
+  to { transform: translateX(-50%) rotate(var(--to)); }
+}
+
+@media (max-width: 768px) {
+  #page-header.full_page .miku-beams i {
+    width: 70vw;
+  }
+
+  #page-header.full_page .miku-beams i:nth-child(3) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page-header.full_page .miku-beams i {
+    animation: none;
+    transform: translateX(-50%) rotate(var(--from));
+  }
+}

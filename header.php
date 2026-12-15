@@ -12,6 +12,9 @@
             </div>
         </div>
         <div id="scroll-down"><i class="fas fa-angle-down scroll-down-effects"></i></div>
+<?php if ($this->options->mikuBeam !== 'off') : /* miku: 夜间舞台灯，只在夜间显示，样式在 css/miku.css「舞台灯」 */ ?>
+        <div class="miku-beams" aria-hidden="true"><i></i><i></i><i></i></div>
+<?php endif; ?>
 <?php if ($this->options->mikuTicker !== 'off') : /* miku: 首屏底部的滚动字幕带，样式在 css/miku.css「字幕带」 */
     $mikuTick = trim((string) $this->options->mikuTickerText);
     if ($mikuTick === '') $mikuTick = $this->options->title . ' ✦ 昼の企画展 ✦ 夜のライブ ✦ NOW ON STAGE';
