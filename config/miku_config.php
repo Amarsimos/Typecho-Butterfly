@@ -211,6 +211,12 @@ $mikuProse = new Typecho_Widget_Helper_Form_Element_Select(
 );
 $form->addInput($mikuProse->multiMode());
 
+$mikuAutoCover = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuAutoCover', $mikuSwitch, 'on', '自动海报封面',
+    '没有设封面、正文里也没有图片的文章，首页卡片和侧边栏缩略图用自动生成的海报封面（三色几何 + 大号编号，每篇不同），不再都用同一张默认图。'
+);
+$form->addInput($mikuAutoCover->multiMode());
+
 /* NEXT LIVE：侧边栏倒计时卡片（js/miku.js「NEXT LIVE」） */
 $mikuLive = new Typecho_Widget_Helper_Form_Element_Select(
     'mikuLive',

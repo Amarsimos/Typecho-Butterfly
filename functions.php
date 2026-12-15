@@ -74,6 +74,7 @@ function get_ArticleThumbnail($widget)
 
     if ($cid > 0) {
         $cachedThumb = getCache('post_thumb_' . $cid, 604800);
+        if ($cachedThumb === $random && function_exists('Miku_Auto_Cover_On') && Miku_Auto_Cover_On()) $cachedThumb = false; // miku: 默认图换成自动封面
         if ($cachedThumb !== false && !empty($cachedThumb)) {
             return $cachedThumb;
         }
@@ -109,6 +110,10 @@ function get_ArticleThumbnail($widget)
                 }
                 return $random;
             }
+        }
+        // miku: 没有任何图片时用自动生成的海报封面（不写缓存，后台关掉开关立即恢复默认图）
+        if (function_exists('Miku_Auto_Cover_On') && Miku_Auto_Cover_On()) {
+            return Miku_Auto_Cover($cid);
         }
         if ($cid > 0) {
             setCache('post_thumb_' . $cid, $random);
@@ -1665,6 +1670,70 @@ function Miku_Mark_Own_Numbers($html)
         $attrs = preg_match('/\bclass="/', $m[1]) ? preg_replace('/\bclass="/', 'class="miku-own-no ', $m[1], 1) : $m[1] . ' class="miku-own-no"';
         return '<h2' . $attrs . '>' . $m[2] . '</h2>';
     }, (string) $html);
+}
+
+/**
+ * miku: 没有封面、正文也没有图片的文章，自动生成一张海报风封面（SVG，直接写进页面，不多发请求）。
+ * 底色、几何图形和小星星按文章编号决定，每篇不同；右下角大号空心编号。开关「自动海报封面」（mikuAutoCover）。
+ */
+function Miku_Auto_Cover_On()
+{
+    return Helper::options()->mikuAutoCover !== 'off';
+}
+
+function Miku_Auto_Cover($cid)
+{
+    $cid = (int) $cid;
+    $h = abs(crc32('miku-cover|' . $cid));
+    $pal = array(
+        array('#39c5bb', '#7fd8ff', '#e12885', '#ffffff'),
+        array('#ff8fc0', '#ffc9a8', '#0b7f79', '#ffffff'),
+        array('#4f7fe0', '#39c5bb', '#ffd34f', '#ffffff'),
+        array('#f4a6c8', '#b8a6f2', '#0b7f79', '#ffffff'),
+        array('#ffd34f', '#86e0c6', '#e12885', '#ffffff'),
+        array('#1b2a6b', '#2fb8b0', '#ff5aa5', '#ffffff'),
+    );
+    list($a, $b, $acc, $ink) = $pal[$h % count($pal)];
+    $layout = intdiv($h, 7) % 3;
+    $flip = (intdiv($h, 23) % 2) === 1;
+    $star = function ($x, $y, $s, $fill, $op = 1) {
+        return '<path transform="translate(' . $x . ' ' . $y . ') scale(' . $s . ')" d="M0-12C.6-5 5-.6 12 0 5 .6.6 5 0 12-.6 5-5 .6-12 0-5-.6-.6-5 0-12Z" fill="' . $fill . '" opacity="' . $op . '"/>';
+    };
+    $shapes = '';
+    if ($layout === 0) {
+        $shapes .= '<circle cx="610" cy="120" r="190" fill="' . $ink . '" opacity=".16"/>';
+        $shapes .= '<path d="M-40 360L420 40 500 110 40 450Z" fill="' . $acc . '" opacity=".82"/>';
+        $shapes .= '<path d="M-40 430L470 70 500 92-20 470Z" fill="' . $ink . '" opacity=".55"/>';
+    } elseif ($layout === 1) {
+        $shapes .= '<path d="M0 300L800 120V210L0 390Z" fill="' . $ink . '" opacity=".2"/>';
+        $shapes .= '<path d="M0 250L800 70V112L0 292Z" fill="' . $acc . '" opacity=".85"/>';
+        $shapes .= '<circle cx="150" cy="105" r="70" fill="none" stroke="' . $ink . '" stroke-width="10" opacity=".55"/>';
+    } else {
+        for ($i = 0; $i < 4; $i++) {
+            $shapes .= '<circle cx="620" cy="225" r="' . (210 - $i * 46) . '" fill="none" stroke="' . ($i === 1 ? $acc : $ink) . '" stroke-width="' . ($i === 1 ? 16 : 6) . '" opacity="' . ($i === 1 ? '.85' : '.35') . '"/>';
+        }
+        $shapes .= '<circle cx="620" cy="225" r="40" fill="' . $acc . '" opacity=".9"/>';
+    }
+    $stars = $star(110 + ($h % 90), 330 - (intdiv($h, 3) % 60), 2.2, $ink, .9)
+        . $star(250 + (intdiv($h, 11) % 120), 90 + (intdiv($h, 13) % 50), 1.2, $ink, .75)
+        . $star(470 + (intdiv($h, 17) % 80), 360, .9, $acc, .9);
+    $num = sprintf('%02d', $cid % 100);
+    $dots = $flip
+        ? '<rect x="0" y="0" width="380" height="450" fill="url(#d)" mask="url(#ml)"/>'
+        : '<rect x="420" y="0" width="380" height="450" fill="url(#d)" mask="url(#mr)"/>';
+    $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">'
+        . '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' . $a . '"/><stop offset="1" stop-color="' . $b . '"/></linearGradient>'
+        . '<pattern id="d" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.4" fill="' . $ink . '" opacity=".35"/></pattern>'
+        . '<linearGradient id="fr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>'
+        . '<linearGradient id="fl" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>'
+        . '<mask id="mr"><rect x="420" width="380" height="450" fill="url(#fr)"/></mask>'
+        . '<mask id="ml"><rect width="380" height="450" fill="url(#fl)"/></mask></defs>'
+        . '<rect width="800" height="450" fill="url(#g)"/>'
+        . $dots . $shapes . $stars
+        . '<text x="612" y="410" text-anchor="end" font-family="Fredoka,\'Arial Rounded MT Bold\',\'Helvetica Neue\',Arial,sans-serif" font-size="150" font-weight="700" fill="none" stroke="' . $ink . '" stroke-width="5" opacity=".95">' . $num . '</text>'
+        . '<text x="606" y="250" text-anchor="end" font-family="\'Helvetica Neue\',Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="7" fill="' . $ink . '" opacity=".9">TRACK</text>'
+        . '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,' . rawurlencode($svg);
 }
 
 function ArtPlayer($text)
