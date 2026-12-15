@@ -93,7 +93,8 @@ function get_ArticleThumbnail($widget)
         return $thumbUrl[1][0];
     } else {
         // 判断是否有Thumb文件夹
-        $theme_dir = dirname(dirname(__FILE__)) . '/butterfly';
+        // 随机缩略图放在本主题自己的 thumb/ 里；原来写死了 "butterfly" 文件夹，主题装在别的文件夹名下时图片地址会 404
+        $theme_dir = __DIR__;
         if (is_dir($theme_dir . '/thumb')) {
             // 获取thumb目录下所有图片文件
             $images = array();
