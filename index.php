@@ -5,7 +5,7 @@
  * 在线更新只从 Amarsimos/Typecho-Butterfly 的 Release 获取。
  * @package Typecho-Butterfly-Miku
  * @author Amarsimos（原主题：wehao）
- * @version 1.0.0-miku
+ * @version 1.0.1-miku
  * @link https://github.com/Amarsimos/Typecho-Butterfly
  */
 if (!defined('__TYPECHO_ROOT_DIR__')) exit;
