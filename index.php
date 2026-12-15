@@ -1,14 +1,12 @@
 <?php
 /**
- * <span>主题最新版本：<span id="latest">获取中...</span><script>fetch('https://ty.wehao.org').then(res => res.json()).then(({ver}) => {document.getElementById("latest").textContent = ver})</script></span>
- * 这是 Typecho 版本的 butterfly 主题
- * 主题为移植至Typecho，你可以替换原butterfly主题的index.css文件
- * 当前适配 hexo-butterfly 4.6.0
- * <a href="https://www.haoi.net">个人网站</a> | <a href="https://blog.haoi.net/archives/typecho-butterfly.html">主题使用文档</a>
+ * 初音未来风格的 Typecho 主题：昼の企画展 / 夜のライブ。<br>
+ * 基于 <a href="https://github.com/wehaox/Typecho-Butterfly" target="_blank" rel="noopener">wehaox/Typecho-Butterfly</a>（Hexo Butterfly 的 Typecho 移植）改造，遵循 Apache-2.0 许可。
+ * 在线更新只从 Amarsimos/Typecho-Butterfly 的 Release 获取。
  * @package Typecho-Butterfly-Miku
- * @author b站:wehao-
- * @version 1.8.6
- * @link https://space.bilibili.com/34174433
+ * @author Amarsimos（原主题：wehao）
+ * @version 1.0.0-miku
+ * @link https://github.com/Amarsimos/Typecho-Butterfly
  */
 if (!defined('__TYPECHO_ROOT_DIR__')) exit;
 /** 文章置顶 */

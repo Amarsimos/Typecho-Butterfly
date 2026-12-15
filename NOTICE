@@ -1,0 +1,21 @@
+Typecho-Butterfly-Miku
+Copyright 2026 Amarsimos
+
+This theme is a modified version of Typecho-Butterfly
+(https://github.com/wehaox/Typecho-Butterfly) by wehao and contributors,
+itself a Typecho port of the Hexo theme Butterfly
+(https://github.com/jerryc127/hexo-theme-butterfly).
+Both are distributed under the Apache License, Version 2.0; see LICENSE.
+
+Changes in this version (branch miku/main): a Hatsune Miku styled visual
+redesign ("昼の企画展 / 夜のライブ") and the features that go with it. The
+Miku-specific code lives mainly in css/miku*.css, js/miku*.js,
+includes/miku_*.php, config/miku_config.php, the Miku_* functions in
+functions.php and plugins/MikuLogin/; other changed files are marked with
+"miku" comments. The online updater fetches releases from
+https://github.com/Amarsimos/Typecho-Butterfly only.
+
+Hatsune Miku is a character of Crypton Future Media, INC. This theme is an
+unofficial fan work and is not affiliated with or endorsed by Crypton
+Future Media. The bundled font fonts/ChillRoundM.ttf is distributed under
+the SIL Open Font License 1.1 (see the license file next to it).

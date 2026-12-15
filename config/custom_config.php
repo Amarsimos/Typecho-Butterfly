@@ -223,10 +223,10 @@ function themeConfig($form)
         <aside class="theme-config-sidebar">
             <div class="theme-config-sidebar-inner">
                 <div class="theme-config-panel theme-config-sidebar-header">
-                    <div class="theme-config-sidebar-eyebrow">Butterfly Theme</div>
+                    <div class="theme-config-sidebar-eyebrow">Butterfly-Miku</div>
                     <h2>后台设置导航</h2>
                     <p>当前版本：<?php echo htmlspecialchars($currentVersion, ENT_QUOTES, 'UTF-8'); ?></p>
-                    <?php /* 主题更新功能暂时隐藏
+                    <?php /* miku: 原主题把更新面板藏起来了；初音版的更新源是 Amarsimos 的 fork（config/theme_updater.php），所以重新显示 */ ?>
                     <p>最新版本：<?php echo htmlspecialchars($themeUpdateState['latest_version_display'], ENT_QUOTES, 'UTF-8'); ?></p>
                     <div class="theme-config-update-box" style="margin-top:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.06);">
                         <div style="font-size:13px;line-height:1.8;color:#444;word-break:break-word;">
@@ -244,7 +244,6 @@ function themeConfig($form)
                             <a class="btn btn-s" href="<?php echo htmlspecialchars($themeUpdateState['release_url'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;">前往Release下载</a>
                         </form>
                     </div>
-                    */ ?>
                     <button type="button" class="theme-config-nav-toggle" id="themeConfigNavToggle" aria-expanded="false" aria-controls="themeConfigNavList">展开功能导航</button>
                 </div>
                 <div class='set_toc theme-config-panel'>

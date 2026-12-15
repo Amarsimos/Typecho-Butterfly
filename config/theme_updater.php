@@ -4,10 +4,12 @@
 function butterflyGetThemeUpdaterConfig()
 {
     return array(
-        'repo' => 'wehaox/Typecho-Butterfly',
-        'release_api' => 'https://api.github.com/repos/wehaox/Typecho-Butterfly/releases/latest',
-        'release_page' => 'https://github.com/wehaox/Typecho-Butterfly/releases',
-        'cache_key' => 'butterfly_theme_latest_release',
+        // miku: 只从初音版的 fork 取更新。原作者仓库的 Release 是原版主题，装上会覆盖掉全部初音改动。
+        // Release 里要附一个 zip（文件名带 butterfly、不带 static），压缩包里是主题文件（有 index.php 和 functions.php）。
+        'repo' => 'Amarsimos/Typecho-Butterfly',
+        'release_api' => 'https://api.github.com/repos/Amarsimos/Typecho-Butterfly/releases/latest',
+        'release_page' => 'https://github.com/Amarsimos/Typecho-Butterfly/releases',
+        'cache_key' => 'butterfly_miku_theme_latest_release',
         'cache_ttl' => 600,
         'lock_ttl' => 1800,
     );
