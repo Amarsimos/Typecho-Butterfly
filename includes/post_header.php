@@ -5,6 +5,7 @@
 <div class="page" id="body-wrap">
     <?php if (is_array($this->options->beautifyBlock) && in_array('PostShowTopimg',$this->options->beautifyBlock)): ?>
      <header id="page-header" class="post-bg" style="background-image: url(<?php GetRandomThumbnailPost($this); ?>)">
+            <div class="miku-head-deco" aria-hidden="true"><i>TRACK</i><b><?php printf('%02d', (int) $this->cid % 100); ?></b></div><?php /* miku: 没有封面时的海报装饰（网点、光带、大号编号），样式在 css/miku-post.css */ ?>
             <div id="post-info">
           <h1 class="post-title"><?php $this->title() ?>
           <?php if($this->user->hasLogin()):?>

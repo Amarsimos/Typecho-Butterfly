@@ -1952,3 +1952,88 @@ html:not([data-miku-off~="prose"]) #article-container .table-wrap tbody tr:hover
     min-width: 0;
   }
 }
+
+/* ---------- 文章页头海报（视觉补充二；没有封面图时；开关 mikuPostHead → data-miku-off~="posthead"） ----------
+ * includes/post_header.php 里的 .miku-head-deco：右半边网点渐隐、斜向光带、大号空心 TRACK 编号 */
+#page-header .miku-head-deco {
+  display: none;
+}
+
+html:not([data-miku-off~="posthead"]) #page-header.post-bg:is([style*="url()"], [style*="url(0)"]) .miku-head-deco {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+html:not([data-miku-off~="posthead"]) #page-header.post-bg:is([style*="url()"], [style*="url(0)"]) #post-info {
+  z-index: 1;
+}
+
+.miku-head-deco::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 55%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.34) 1.7px, transparent 2.2px) 0 0 / 15px 15px;
+  -webkit-mask: linear-gradient(to left, #000 10%, transparent 90%);
+  mask: linear-gradient(to left, #000 10%, transparent 90%);
+}
+
+.miku-head-deco::after {
+  content: "";
+  position: absolute;
+  inset: -30% -10%;
+  background: repeating-linear-gradient(115deg, transparent 0 150px, rgba(255, 255, 255, 0.08) 150px 196px, transparent 196px 340px, rgba(255, 255, 255, 0.05) 340px 352px, transparent 352px 520px);
+}
+
+.miku-head-deco b,
+.miku-head-deco i {
+  position: absolute;
+  right: max(4vw, 28px);
+  font-family: var(--miku-font-display);
+  font-style: normal;
+  line-height: 0.9;
+  color: transparent;
+}
+
+.miku-head-deco b {
+  bottom: 74px;
+  font-size: clamp(96px, 13vw, 200px);
+  font-weight: 700;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.5);
+}
+
+.miku-head-deco i {
+  bottom: calc(74px + clamp(96px, 13vw, 200px) * 0.92);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5em;
+}
+
+[data-theme="dark"] .miku-head-deco b {
+  -webkit-text-stroke-color: rgba(47, 227, 216, 0.45);
+}
+
+@media (max-width: 768px) {
+  .miku-head-deco b {
+    top: 92px;
+    bottom: auto;
+    font-size: 72px;
+    -webkit-text-stroke-width: 1.5px;
+  }
+
+  .miku-head-deco i {
+    top: 76px;
+    bottom: auto;
+    font-size: 10px;
+  }
+
+  .miku-head-deco::before {
+    width: 80%;
+  }
+}

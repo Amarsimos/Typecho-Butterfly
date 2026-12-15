@@ -103,9 +103,9 @@ $mikuCssUrl = function ($url) {
   <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v3.32.1'); ?>">
   <?php /* miku: 文章页样式。文章和独立页面同步加载；其他页面异步加载，PJAX 切到文章时已经在缓存里 */ ?>
   <?php if ($this->is('single')) : ?>
-  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-post.css?v1.11.1'); ?>">
+  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-post.css?v1.12.2'); ?>">
   <?php else : ?>
-  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-post.css?v1.11.1'); ?>" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-post.css?v1.12.2'); ?>" media="print" onload="this.media='all'">
   <?php endif; ?>
   <?php
   /* miku: 按需加载的样式。独立页面、分类 / 标签列表、404 同步加载 miku-pages.css，首页和文章页异步加载（PJAX 切过去时已在缓存里）；

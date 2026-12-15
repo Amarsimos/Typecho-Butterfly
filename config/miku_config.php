@@ -217,6 +217,12 @@ $mikuAutoCover = new Typecho_Widget_Helper_Form_Element_Select(
 );
 $form->addInput($mikuAutoCover->multiMode());
 
+$mikuPostHead = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuPostHead', $mikuSwitch, 'on', '文章页头海报',
+    '没有封面图的文章，页头在葱绿渐变上加网点、斜向光带和大号空心「TRACK 编号」。有封面图的文章不受影响。'
+);
+$form->addInput($mikuPostHead->multiMode());
+
 /* NEXT LIVE：侧边栏倒计时卡片（js/miku.js「NEXT LIVE」） */
 $mikuLive = new Typecho_Widget_Helper_Form_Element_Select(
     'mikuLive',
