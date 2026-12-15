@@ -1329,6 +1329,7 @@ function themeFields($layout)
 
 function themeInit($archive)
 {    
+    if (function_exists('Miku_Cheer_Handle')) Miku_Cheer_Handle($archive); // miku: 挥应援棒
 
     // 初始化数据库中必要列
     $db = Typecho_Db::get();

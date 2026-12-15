@@ -1697,3 +1697,128 @@ html[data-theme] body.read-mode {
   margin-bottom: 10px;
 }
 
+
+/* ---------- 挥应援棒（includes/miku_cheer.php）----------
+ * 文末居中一根应援棒：颜色跟着应援色（--miku-teal）走；点一下挥两下，四周迸出 ✦。 */
+.miku-cheer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 28px 0 8px;
+}
+
+.miku-cheer-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 22px 8px 14px;
+  border: 1.5px solid var(--miku-teal);
+  border-radius: 999px;
+  background: var(--miku-surface);
+  color: var(--miku-teal-ink);
+  font-family: var(--miku-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--miku-dur-2) var(--miku-ease-out), color var(--miku-dur-2) var(--miku-ease-out), transform var(--miku-dur-1) var(--miku-ease-out);
+}
+
+.miku-cheer-btn:hover {
+  background: var(--miku-teal-wash);
+}
+
+.miku-cheer-btn:active {
+  transform: scale(0.96);
+}
+
+.miku-cheer-stick {
+  width: 16px;
+  height: 32px;
+  transform-origin: 50% 90%;
+  overflow: visible;
+}
+
+.miku-cheer-stick .glow { fill: color-mix(in srgb, var(--miku-teal) 30%, transparent); }
+.miku-cheer-stick .core { fill: color-mix(in srgb, var(--miku-teal) 55%, #fff); }
+.miku-cheer-stick .grip { fill: var(--miku-ink-strong); }
+
+/* 应援过：棒子亮起来，按钮变成实心 */
+.miku-cheer-btn[aria-pressed="true"] {
+  background: var(--miku-teal);
+  color: #fff;
+  cursor: default;
+}
+
+[data-theme="dark"] .miku-cheer-btn[aria-pressed="true"] {
+  color: #000821;
+}
+
+.miku-cheer-btn[aria-pressed="true"] .miku-cheer-stick .glow {
+  fill: color-mix(in srgb, #fff 55%, transparent);
+  filter: drop-shadow(0 0 4px #fff);
+}
+
+.miku-cheer-btn[aria-pressed="true"] .miku-cheer-stick .core { fill: #fff; }
+
+.miku-cheer-btn.is-busy { opacity: 0.8; }
+
+.miku-cheer-btn.is-wave .miku-cheer-stick {
+  animation: mikuCheerWave 0.7s var(--miku-ease-out);
+}
+
+.miku-cheer-btn.is-wave::before,
+.miku-cheer-btn.is-wave::after {
+  content: "✦";
+  position: absolute;
+  top: 2px;
+  left: 18px;
+  color: var(--miku-pink);
+  font-size: 14px;
+  pointer-events: none;
+  animation: mikuCheerSpark 0.7s var(--miku-ease-out) forwards;
+}
+
+.miku-cheer-btn.is-wave::after {
+  left: 6px;
+  color: var(--miku-yellow);
+  animation-name: mikuCheerSpark2;
+}
+
+@keyframes mikuCheerWave {
+  20% { transform: rotate(-22deg); }
+  45% { transform: rotate(18deg); }
+  70% { transform: rotate(-10deg); }
+}
+
+@keyframes mikuCheerSpark {
+  from { opacity: 1; transform: translate(0, 0) scale(0.6); }
+  to { opacity: 0; transform: translate(14px, -22px) scale(1.2) rotate(90deg); }
+}
+
+@keyframes mikuCheerSpark2 {
+  from { opacity: 1; transform: translate(0, 0) scale(0.6); }
+  to { opacity: 0; transform: translate(-12px, -20px) scale(1.1) rotate(-90deg); }
+}
+
+.miku-cheer-count {
+  margin: 0;
+  color: var(--miku-muted);
+  font-size: 13px;
+}
+
+.miku-cheer-count b {
+  color: var(--miku-teal-ink);
+  font-family: var(--miku-font-display);
+  font-size: 1.15em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .miku-cheer-btn.is-wave .miku-cheer-stick,
+  .miku-cheer-btn.is-wave::before,
+  .miku-cheer-btn.is-wave::after {
+    animation: none;
+    display: none;
+  }
+}

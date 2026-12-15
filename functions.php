@@ -1298,6 +1298,84 @@ function Miku_StageLog()
         . '</section>';
 }
 
+/**
+ * miku: 「挥应援棒」点赞。
+ * 计数存在自建的小表 {prefix}miku_cheer（cid、总数、当天日期、当天已应援访客的 10 位摘要），第一次用到时自动建表。
+ * 不用文章自定义字段：那样会出现在编辑页里，保存文章时还会被改回旧值。
+ * 同一访客（IP 加站点密钥的摘要，不存 IP 本身）每篇每天只算一次。
+ */
+function Miku_Cheer_Table()
+{
+    static $ready = null;
+    $db = Typecho_Db::get();
+    $table = $db->getPrefix() . 'miku_cheer';
+    if ($ready === null) {
+        try {
+            $db->query("CREATE TABLE IF NOT EXISTS {$table} (cid INT NOT NULL PRIMARY KEY, total INT NOT NULL DEFAULT 0, day CHAR(8) NOT NULL DEFAULT '', seen TEXT)");
+            $ready = true;
+        } catch (Exception $e) {
+            $ready = false;
+        }
+    }
+    return $ready ? $table : '';
+}
+
+function Miku_Cheer_Count($cid)
+{
+    $table = Miku_Cheer_Table();
+    if ($table === '') return 0;
+    try {
+        $row = Typecho_Db::get()->fetchRow(Typecho_Db::get()->select('total')->from($table)->where('cid = ?', (int) $cid));
+        return $row ? (int) $row['total'] : 0;
+    } catch (Exception $e) {
+        return 0;
+    }
+}
+
+/* 在 themeInit 里调用：文章页收到 POST miku_cheer=1 时记一次，回 JSON 后结束请求 */
+function Miku_Cheer_Handle($archive)
+{
+    if (!$archive->is('single') || !$archive->request->isPost() || $archive->request->get('miku_cheer') !== '1') return;
+    $out = function ($code, $data) use ($archive) {
+        // Typecho 结束请求时会再发一次自己的状态码，所以状态码要设在它的 response 上
+        try { $archive->response->setStatus($code); } catch (Exception $e) { }
+        if (!headers_sent()) {
+            http_response_code($code);
+            header('Content-Type: application/json; charset=utf-8');
+            header('Cache-Control: no-store');
+        }
+        echo json_encode($data, JSON_UNESCAPED_UNICODE);
+        exit;
+    };
+    if (Helper::options()->mikuCheer === 'off') $out(404, array('ok' => false));
+    // 只接受本站脚本发来的请求：必须带自定义请求头；带 Origin 时必须是本站
+    $origin = isset($_SERVER['HTTP_ORIGIN']) ? parse_url($_SERVER['HTTP_ORIGIN'], PHP_URL_HOST) : null;
+    $site = parse_url(Helper::options()->siteUrl, PHP_URL_HOST);
+    $self = isset($_SERVER['HTTP_HOST']) ? preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST']) : '';
+    if (empty($_SERVER['HTTP_X_MIKU_CHEER']) || ($origin !== null && $origin !== $site && $origin !== $self)) $out(403, array('ok' => false));
+    $cid = (int) $archive->cid;
+    $table = Miku_Cheer_Table();
+    if ($cid <= 0 || $table === '') $out(500, array('ok' => false));
+    $db = Typecho_Db::get();
+    $today = date('Ymd');
+    $hash = substr(md5($archive->request->getIp() . '|' . Helper::options()->secret . '|' . $cid), 0, 10);
+    try {
+        $row = $db->fetchRow($db->select()->from($table)->where('cid = ?', $cid));
+        if (!$row) {
+            $db->query($db->insert($table)->rows(array('cid' => $cid, 'total' => 0, 'day' => $today, 'seen' => '')));
+            $row = array('total' => 0, 'day' => $today, 'seen' => '');
+        }
+        $seen = $row['day'] === $today && $row['seen'] !== '' ? explode(',', $row['seen']) : array();
+        if (in_array($hash, $seen, true)) $out(200, array('ok' => true, 'total' => (int) $row['total'], 'already' => true));
+        $seen[] = $hash;
+        if (count($seen) > 2000) $seen = array_slice($seen, -2000);
+        $db->query($db->update($table)->expression('total', 'total + 1')->rows(array('day' => $today, 'seen' => implode(',', $seen)))->where('cid = ?', $cid));
+        $out(200, array('ok' => true, 'total' => Miku_Cheer_Count($cid), 'already' => false));
+    } catch (Exception $e) {
+        $out(500, array('ok' => false));
+    }
+}
+
 function ArtPlayer($text)
 {
     $text = preg_replace_callback('/\[video title=\"(.*?)"\ url=\"(.*?)"\ container=\"(.*?)"\ subtitle=\"(.*?)"\ poster=\"(.*?)"\](.*?)\[\/video\]/ism', function ($text) {

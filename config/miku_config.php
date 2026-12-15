@@ -175,6 +175,12 @@ $mikuStageLog = new Typecho_Widget_Helper_Form_Element_Select(
 );
 $form->addInput($mikuStageLog->multiMode());
 
+$mikuCheer = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuCheer', $mikuSwitch, 'on', '挥应援棒',
+    '文末的应援棒按钮：访客点一下计数加一，同一访客每篇文章每天只算一次（只记 IP 的加密摘要，不存 IP）。计数存在数据库的 miku_cheer 表里。'
+);
+$form->addInput($mikuCheer->multiMode());
+
 /* NEXT LIVE：侧边栏倒计时卡片（js/miku.js「NEXT LIVE」） */
 $mikuLive = new Typecho_Widget_Helper_Form_Element_Select(
     'mikuLive',

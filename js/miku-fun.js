@@ -145,4 +145,44 @@
     if (done) e.preventDefault();
   });
   document.addEventListener('pjax:send', closeHelp);
+
+  /* ---------- 挥应援棒（includes/miku_cheer.php；后端 functions.php Miku_Cheer_Handle）----------
+   * 点一下：应援棒挥两下、迸出几颗 ✦，计数加一。同一篇今天点过就显示「今天已应援」（本地记一份，服务器也会去重）。 */
+  const today = () => new Date().toISOString().slice(0, 10);
+  const cheerKey = (cid) => 'miku_cheer_' + cid;
+  const markCheer = () => document.querySelectorAll('.miku-cheer').forEach((box) => {
+    let done = false;
+    try { done = localStorage.getItem(cheerKey(box.dataset.cid)) === today(); } catch (e) { /* private mode */ }
+    if (done) setCheered(box);
+  });
+  const setCheered = (box) => {
+    const btn = box.querySelector('.miku-cheer-btn');
+    btn.setAttribute('aria-pressed', 'true');
+    box.querySelector('.miku-cheer-label').textContent = '今天已应援 ✦';
+  };
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest && e.target.closest('.miku-cheer-btn');
+    if (!btn || btn.getAttribute('aria-pressed') === 'true' || btn.classList.contains('is-busy')) return;
+    const box = btn.closest('.miku-cheer');
+    btn.classList.add('is-busy');
+    if (!reduceMotion.matches) {
+      btn.classList.remove('is-wave');
+      void btn.offsetWidth;
+      btn.classList.add('is-wave');
+    }
+    const body = new URLSearchParams({ miku_cheer: '1' });
+    fetch(box.dataset.url, { method: 'POST', body, credentials: 'same-origin', headers: { 'X-Miku-Cheer': '1' } })
+      .then((r) => r.json())
+      .then((d) => {
+        if (!d.ok) throw new Error('cheer');
+        box.querySelector('.miku-cheer-count b').textContent = d.total;
+        try { localStorage.setItem(cheerKey(box.dataset.cid), today()); } catch (err) { /* private mode */ }
+        setCheered(box);
+        if (!d.already) showToast('サンキュー！应援已送达 ✦');
+      })
+      .catch(() => showToast('应援没送出去，稍后再试'))
+      .finally(() => btn.classList.remove('is-busy'));
+  });
+  markCheer();
+  document.addEventListener('pjax:complete', markCheer);
 })();

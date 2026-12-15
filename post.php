@@ -65,6 +65,7 @@
       <?php echo getCachedPostContent($this); ?>
     </article>
     <?php $this->need('includes/miku_series.php'); /* miku */ ?>
+    <?php $this->need('includes/miku_cheer.php'); /* miku: 挥应援棒 */ ?>
     <div class="post-copyright">
       <div class="post-copyright__author">
         <span class="post-copyright-meta"> <?php _e('作者: '); ?> </span>
