@@ -30,7 +30,7 @@ if ($mikuCutMode !== 'off') {
     }
 }
 ?>
-<script src="<?php $this->options->themeUrl('js/miku.js?v4.2.0'); ?>"></script>
+<script src="<?php $this->options->themeUrl('js/miku.js?v4.3.0'); ?>"></script>
 <?php
 /* miku: 按需加载的脚本。用不到的功能不下载：图表配色只在开了 Mermaid / Chart.js 时加载，
  * 转场只加载后台选中的那一种（并且要开 PJAX），倒计时、应援色关掉就不加载。 */
@@ -39,7 +39,7 @@ if ($this->options->EnableMermaid === 'on' || $this->options->EnableChartJs === 
     echo '<script src="'; $this->options->themeUrl('js/miku-charts.js?v1.0.0'); echo '"></script>' . "\n";
 }
 if (isset($mikuLiveConf) && ($mikuLiveMode === 'birthday' || ($mikuLiveConf['name'] !== '' && $mikuLiveConf['date'] !== ''))) $mikuJs('miku-live.js?v1.0.0');
-if ($this->options->mikuOshi !== 'off') $mikuJs('miku-oshi.js?v1.0.0');
+if ($this->options->mikuOshi !== 'off') $mikuJs('miku-oshi.js?v1.1.0');
 if ($this->options->EnablePjax === 'on') {
     $mikuTr = in_array($this->options->mikuTransition, array('light', 'wipe', 'off'), true) ? $this->options->mikuTransition : 'stage';
     if ($mikuTr === 'stage') $mikuJs('miku-cut.js?v1.0.0');

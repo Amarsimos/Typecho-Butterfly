@@ -29,11 +29,17 @@
     const button = () => document.getElementById('miku-oshi-btn');
     const current = () => document.documentElement.getAttribute('data-oshi') || 'miku';
     const mark = () => panel.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.oshi === current())));
+    let closing = 0;
     const close = () => {
-      panel.hidden = true;
+      if (panel.hidden || closing) return;
       if (button()) button().setAttribute('aria-expanded', 'false');
+      if (reduceMotion.matches) { panel.hidden = true; return; }
+      panel.classList.add('is-closing');
+      closing = setTimeout(() => { panel.hidden = true; panel.classList.remove('is-closing'); closing = 0; }, 180);
     };
     const open = (btn) => {
+      clearTimeout(closing); closing = 0;
+      panel.classList.remove('is-closing');
       mark();
       panel.hidden = false;
       const r = btn.getBoundingClientRect();
@@ -52,7 +58,7 @@
       btn.setAttribute('aria-haspopup', 'true');
       btn.setAttribute('aria-expanded', 'false');
       btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect class="glow" x="5.5" y="0.5" width="5" height="10" rx="2.5"/><rect x="6" y="10" width="4" height="5.5" rx="1" fill="currentColor"/></svg>';
-      btn.addEventListener('click', (e) => { e.stopPropagation(); panel.hidden ? open(btn) : close(); });
+      btn.addEventListener('click', (e) => { e.stopPropagation(); panel.hidden || closing ? open(btn) : close(); });
       hide.insertBefore(btn, document.getElementById('darkmode'));
     };
     mount();
@@ -62,8 +68,13 @@
       const b = e.target.closest('button[data-oshi]');
       if (!b) return;
       const k = b.dataset.oshi;
-      if (k === 'miku') document.documentElement.removeAttribute('data-oshi');
-      else document.documentElement.setAttribute('data-oshi', k);
+      const root = document.documentElement;
+      const apply = () => { if (k === 'miku') root.removeAttribute('data-oshi'); else root.setAttribute('data-oshi', k); };
+      if (k === current() || reduceMotion.matches) apply();
+      else if (document.startViewTransition) {
+        root.classList.add('miku-oshifx');
+        document.startViewTransition(apply).finished.finally(() => root.classList.remove('miku-oshifx'));
+      } else window.miku.colorFade(apply);
       try { k === 'miku' ? localStorage.removeItem('miku_oshi') : localStorage.setItem('miku_oshi', k); } catch (err) { /* private mode */ }
       mark();
       showToast('应援色：' + b.textContent + ' ✦');

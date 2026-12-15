@@ -2009,11 +2009,17 @@ html[data-theme="dark"][data-oshi] {
   box-shadow: 0 18px 40px -20px rgba(0, 8, 33, 0.55);
   color: var(--miku-ink);
   font-family: var(--miku-font-display);
-  animation: mikuOshiIn 0.18s ease-out;
+  transform-origin: 100% 100%;
+  animation: mikuOshiIn 0.26s var(--miku-ease-out);
 }
 
 .miku-oshi-panel[hidden] {
   display: none;
+}
+
+.miku-oshi-panel.is-closing {
+  animation: mikuOshiOut 0.18s var(--miku-ease-in) forwards;
+  pointer-events: none;
 }
 
 .miku-oshi-panel h4 {
@@ -2091,7 +2097,11 @@ html[data-theme="dark"][data-oshi] {
 }
 
 @keyframes mikuOshiIn {
-  from { opacity: 0; transform: translateX(8px); }
+  from { opacity: 0; transform: translateX(10px) scale(0.96); }
+}
+
+@keyframes mikuOshiOut {
+  to { opacity: 0; transform: translateX(10px) scale(0.96); }
 }
 
 [data-miku-off~="oshi"] #miku-oshi-btn {
@@ -2170,7 +2180,7 @@ html.miku-leaving #page-header :is(#site-info, #post-info, #page-site-info) {
 
 html.miku-entering #content-inner > :not(#aside-content),
 html.miku-entering #page-header :is(#site-info, #post-info, #page-site-info) {
-  animation: mikuEnterUp 0.38s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  animation: mikuEnterUp 0.42s var(--miku-ease-out) backwards;
 }
 
 html.miku-entering #aside-content > *,
@@ -2200,7 +2210,7 @@ html.miku-entering #aside-content > :nth-child(n + 5) { animation-delay: 0.24s; 
 #body-wrap .miku-reveal.is-in {
   opacity: 1;
   transform: none;
-  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1);
+  transition: opacity 0.5s var(--miku-ease-out), transform 0.5s var(--miku-ease-out);
 }
 
 @media print {
@@ -2281,7 +2291,7 @@ html #nprogress .spinner-icon {
 
 #miku-cut.is-in {
   pointer-events: auto; /* 盖着的时候别点到下面的旧页面 */
-  animation: mikuCutShake 0.18s linear 0.3s;
+  animation: mikuCutSettle 0.42s cubic-bezier(0.3, 0.7, 0.4, 1) 0.28s;
 }
 
 #miku-cut > i {
@@ -2366,7 +2376,7 @@ html #nprogress .spinner-icon {
 #miku-cut.is-in .cut-pic img { animation: mikuCutPicIn 0.55s cubic-bezier(0.2, 0.8, 0.3, 1) 0.06s both; }
 #miku-cut.is-in[data-pic="figure"] .cut-pic { animation: none; }
 #miku-cut.is-in[data-pic="figure"] .cut-pic img { animation: mikuCutFigureIn 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.15) 0.1s both; }
-#miku-cut.is-out .cut-pic { animation: mikuCutOutR 0.42s cubic-bezier(0.55, 0, 0.75, 0.2) 0.03s forwards; }
+#miku-cut.is-out .cut-pic { animation: mikuCutOutR 0.5s cubic-bezier(0.6, 0, 0.3, 1) 0.03s forwards; }
 
 @keyframes mikuCutPicIn { from { transform: translateX(14%) scale(1.08); } }
 @keyframes mikuCutFigureIn { from { opacity: 0; transform: translateX(45%) rotate(4deg); } }
@@ -2431,28 +2441,26 @@ html #nprogress .spinner-icon {
 #miku-cut.is-in .cut-spark { animation: mikuCutSpin 1.2s linear 0.2s infinite both; }
 
 /* 退场：沿对角线裂开，往左上、右下飞走 */
-#miku-cut.is-out .cut-teal { animation: mikuCutOutL 0.42s cubic-bezier(0.55, 0, 0.75, 0.2) forwards; }
-#miku-cut.is-out .cut-navy { animation: mikuCutOutR 0.42s cubic-bezier(0.55, 0, 0.75, 0.2) 0.03s forwards; }
-#miku-cut.is-out .cut-pink { animation: mikuCutStripeOut 0.2s ease-in forwards; }
-#miku-cut.is-out .cut-text { animation: mikuCutTextOut 0.24s ease-in forwards; }
-#miku-cut.is-out .cut-spark { animation: mikuCutFade 0.15s ease-in forwards; }
+#miku-cut.is-out .cut-teal { animation: mikuCutOutL 0.5s cubic-bezier(0.6, 0, 0.3, 1) forwards; }
+#miku-cut.is-out .cut-navy { animation: mikuCutOutR 0.5s cubic-bezier(0.6, 0, 0.3, 1) 0.03s forwards; }
+#miku-cut.is-out .cut-pink { animation: mikuCutStripeOut 0.26s cubic-bezier(0.5, 0, 0.5, 1) forwards; }
+#miku-cut.is-out .cut-text { animation: mikuCutTextOut 0.3s cubic-bezier(0.5, 0, 0.5, 1) forwards; }
+#miku-cut.is-out .cut-spark { animation: mikuCutFade 0.2s ease-out forwards; }
 
 @keyframes mikuCutInL { from { transform: translateX(-75%) rotate(-3deg); } }
 @keyframes mikuCutInR { from { transform: translateX(80%) rotate(4deg); } }
 @keyframes mikuCutStripe { from { transform: rotate(-8deg) scaleX(0); } }
 @keyframes mikuCutTextIn { from { opacity: 0; transform: translate(-62%, -56%) rotate(-8deg) scale(1.45); } }
 @keyframes mikuCutSpin { from { opacity: 0; } 20% { opacity: 1; } to { transform: rotate(360deg); } }
-@keyframes mikuCutOutL { to { transform: translate(-70%, -45%) rotate(-9deg); } }
-@keyframes mikuCutOutR { to { transform: translate(70%, 45%) rotate(8deg); } }
+@keyframes mikuCutOutL { 70% { opacity: 1; } to { opacity: 0; transform: translate(-70%, -45%) rotate(-9deg); } }
+@keyframes mikuCutOutR { 70% { opacity: 1; } to { opacity: 0; transform: translate(70%, 45%) rotate(8deg); } }
 @keyframes mikuCutStripeOut { to { transform: rotate(-8deg) translateX(60%) scaleX(0); opacity: 0; } }
 @keyframes mikuCutTextOut { to { opacity: 0; transform: translate(-50%, -56%) rotate(-8deg) scale(1.6); } }
 @keyframes mikuCutFade { to { opacity: 0; } }
 
-/* 砸到位那一下的震动 */
-@keyframes mikuCutShake {
-  25% { transform: translate(6px, -4px); }
-  50% { transform: translate(-5px, 3px); }
-  75% { transform: translate(3px, -1px); }
+/* 砸到位那一下：轻轻一沉再回弹，不再匀速抖动 */
+@keyframes mikuCutSettle {
+  30% { transform: translate(3px, -2px) scale(1.008); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3066,6 +3074,7 @@ html #nprogress .spinner-icon {
 
 /* 彩蛋 4：3 月 9 日（ミクの日）和 8 月 31 日（生日）首屏多一枚徽章 */
 .miku-day-badge {
+  animation: mikuBadgeIn 0.5s var(--miku-ease-out) 0.2s backwards;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -3353,6 +3362,7 @@ html[data-theme="dark"][data-season="autumn"] #miku-season > i {
 
 /* 首屏徽章：和 3/9、8/31 的纪念日徽章同一个样式 */
 .miku-season-badge {
+  animation: mikuBadgeIn 0.5s var(--miku-ease-out) 0.15s backwards;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -3682,5 +3692,99 @@ html:not([data-season]) .miku-season-badge {
   #page-header.full_page #site-info::after,
   [data-theme="dark"] #footer::after {
     animation: none;
+  }
+}
+
+/* ---------- 动效顺滑化（补充六）----------
+ * 两条曲线：进场减速 --miku-ease-out，离场加速 --miku-ease-in；时长三档 0.2 / 0.35 / 0.5 秒。
+ * 悬停的颜色、边框、阴影一律过渡，不再瞬间跳变。 */
+:root {
+  --miku-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --miku-ease-in: cubic-bezier(0.55, 0, 0.75, 0.25);
+  --miku-dur-1: 0.2s;
+  --miku-dur-2: 0.35s;
+  --miku-dur-3: 0.5s;
+}
+
+#rightside > div > a,
+#rightside > div > button,
+#sidebar #sidebar-menus .menus_items .site-page,
+.article-sort-item,
+.article-sort-item::before,
+#recent-posts > .recent-post-item > .recent-post-info > .content > a:last-child,
+#aside-content .card-tags .card-tag-cloud a,
+.tag-cloud-list a.tagslink,
+#post .tag_share .post-meta__tags,
+#pagination .page-number,
+#pagination .extend,
+.pagination-post a,
+.relatedPosts > .relatedPosts-list > div,
+.relatedPosts > .relatedPosts-list > div .cover,
+.comment-reply,
+#aside-content .card-widget,
+#recent-posts > .recent-post-item,
+.miku-oshi-panel button {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform, filter;
+  transition-duration: var(--miku-dur-2);
+  transition-timing-function: var(--miku-ease-out);
+}
+
+/* 回到顶部：箭头和百分比交叉淡入淡出（原版是 display 直接互换） */
+#rightside #go-up.show-percent .scroll-percent,
+#rightside #go-up.show-percent .scroll-percent + i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity var(--miku-dur-1) var(--miku-ease-out), transform var(--miku-dur-2) var(--miku-ease-out);
+}
+
+#rightside #go-up.show-percent .scroll-percent + i {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.6) rotate(-20deg);
+}
+
+#rightside #go-up.show-percent:hover .scroll-percent {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+#rightside #go-up.show-percent:hover .scroll-percent + i {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes mikuBadgeIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+}
+
+/* 换应援色：整站配色 0.4 秒交叉淡化（js/miku-oshi.js 用视图过渡） */
+html.miku-oshifx::view-transition-old(root),
+html.miku-oshifx::view-transition-new(root) {
+  animation-duration: 0.4s;
+  animation-timing-function: var(--miku-ease-out);
+}
+
+/* 不支持视图过渡的浏览器：日夜和应援色切换时，颜色在 0.4 秒内过渡 */
+html.miku-colorfade,
+html.miku-colorfade *,
+html.miku-colorfade *::before,
+html.miku-colorfade *::after {
+  transition: background-color 0.4s var(--miku-ease-out), color 0.4s var(--miku-ease-out), border-color 0.4s var(--miku-ease-out), fill 0.4s var(--miku-ease-out), box-shadow 0.4s var(--miku-ease-out) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .miku-oshi-panel,
+  .miku-oshi-panel.is-closing,
+  .miku-season-badge,
+  .miku-day-badge {
+    animation: none !important;
+  }
+
+  html.miku-colorfade *,
+  #rightside #go-up.show-percent .scroll-percent,
+  #rightside #go-up.show-percent .scroll-percent + i {
+    transition: none !important;
   }
 }

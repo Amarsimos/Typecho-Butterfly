@@ -113,7 +113,17 @@
   };
 
   /* Shared with the on-demand modules (miku-fun, miku-oshi, miku-cut, …). */
-  window.miku = { reduceMotion, readSetting, flagOff, vcFor, showToast };
+  /* 颜色平滑过渡：给不支持视图过渡的浏览器用，换色前后 0.45 秒内所有颜色走过渡 */
+  let fadeTimer = 0;
+  const colorFade = (fn) => {
+    const root = document.documentElement;
+    root.classList.add('miku-colorfade');
+    fn();
+    clearTimeout(fadeTimer);
+    fadeTimer = setTimeout(() => root.classList.remove('miku-colorfade'), 450);
+  };
+
+  window.miku = { reduceMotion, readSetting, flagOff, vcFor, showToast, colorFade };
 
   /* Seasonal skin: the head script sets <html data-season>; add the falling layer and a hero badge. */
   if (!document.getElementById('miku-season')) {
@@ -217,7 +227,12 @@
     let passing = false;
     document.addEventListener('click', (e) => {
       const btn = e.target.closest && e.target.closest('#darkmode');
-      if (!btn || passing || !document.startViewTransition || flagOff('themefx') || reduceMotion.matches) return;
+      if (!btn || passing || flagOff('themefx') || reduceMotion.matches) return;
+      if (!document.startViewTransition) {
+        /* 不支持视图过渡：让 js/main.js 照常切换，颜色在 0.4 秒内过渡 */
+        colorFade(() => {});
+        return;
+      }
       e.stopPropagation();
       const r = btn.getBoundingClientRect();
       const x = r.left + r.width / 2;
