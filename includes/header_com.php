@@ -65,6 +65,30 @@ $mikuCssUrl = function ($url) {
   <meta name="renderer" content="webkit">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <meta name="theme-color" content="<?php $this->options->themeColor() ?>">
+  <?php if (function_exists('Miku_Pwa_On')) : /* miku: 装到桌面 / 离线页 */ ?>
+  <?php if (Miku_Pwa_On()) : ?>
+  <link rel="manifest" href="<?php echo htmlspecialchars(Miku_Pwa_Url('miku_manifest=' . MIKU_PWA_VER)); ?>">
+  <link rel="apple-touch-icon" href="<?php echo htmlspecialchars(Miku_Pwa_Url('miku_icon=180')); ?>">
+  <?php endif; ?>
+  <script>
+    (() => {
+      if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+      const sw = <?php echo json_encode(Miku_Pwa_Url('miku_sw=1'), JSON_UNESCAPED_SLASHES); ?>;
+      <?php if (Miku_Pwa_On()) : ?>
+      /* 等页面加载完再注册，不和首屏抢网络；外部资源迟迟不完时最多等 4 秒 */
+      let done = false;
+      const go = () => { if (done) return; done = true; navigator.serviceWorker.register(sw).catch(() => {}); };
+      if (document.readyState === 'complete') go(); else { addEventListener('load', go, { once: true }); setTimeout(go, 4000); }
+      <?php else : ?>
+      /* 后台关掉了：让已装的离线脚本更新成「注销自己、清空缓存」的版本；更新失败就直接注销 */
+      navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => {
+        const w = r.active || r.waiting || r.installing;
+        if (w && w.scriptURL.indexOf('miku_sw=') > -1) r.update().catch(() => r.unregister());
+      }));
+      <?php endif; ?>
+    })();
+  </script>
+  <?php endif; ?>
   <title><?php $this->archiveTitle(array(
             'category'  =>  _t('分类 %s 下的文章'),
             'search'    =>  _t('包含关键字 %s 的文章'),

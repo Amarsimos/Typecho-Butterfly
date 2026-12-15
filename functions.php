@@ -1376,12 +1376,25 @@ function Miku_Cheer_Handle($archive)
     }
 }
 
+/* miku: 用 GD 画一颗平滑内凹的四角星 ✦（|x|^(1/k) + |y|^(1/k) = 1 那种曲线），分享卡片和应用图标共用 */
+function Miku_Gd_Star($im, $cx, $cy, $r, $col)
+{
+    $pts = array();
+    for ($i = 0; $i < 96; $i++) {
+        $t = 2 * M_PI * $i / 96;
+        $c = cos($t); $s = sin($t);
+        $pts[] = (int) round($cx + ($c < 0 ? -1 : 1) * pow(abs($c), 4.2) * $r);
+        $pts[] = (int) round($cy + ($s < 0 ? -1 : 1) * pow(abs($s), 4.2) * $r);
+    }
+    imagefilledpolygon($im, $pts, $col);
+}
+
 /**
  * miku: 分享卡片。给每篇文章画一张 1200x630 的「门票」PNG，作为 og:image / twitter:image。
  * 画面只用主题自己的图形：白色门票、✦、三色条、票根虚线；字体是随主题附带的寒蝉全圆体（fonts/，SIL OFL 1.1）。
  * 地址是 文章地址?miku_card=版本号，版本号随标题、日期变化；生成后存在 usr/cache/miku-card/，下次直接读。
  */
-define('MIKU_CARD_VER', '3');
+define('MIKU_CARD_VER', '5');
 
 function Miku_Card_Url($archive)
 {
@@ -1421,14 +1434,7 @@ function Miku_Card_Draw($archive)
         }
     };
     $star = function ($cx, $cy, $r, $col) use ($im) {
-        $pts = array();
-        for ($i = 0; $i < 16; $i++) {
-            $a = M_PI / 8 * $i - M_PI / 2;
-            $k = $i % 4 === 0 ? 1 : ($i % 2 === 0 ? 0.22 : 0.42);
-            $pts[] = (int) round($cx + cos($a) * $r * $k);
-            $pts[] = (int) round($cy + sin($a) * $r * $k);
-        }
-        imagefilledpolygon($im, $pts, $col);
+        Miku_Gd_Star($im, $cx, $cy, $r, $col);
     };
     // 门票：阴影 + 白底
     $x1 = 64 * $S; $y1 = 60 * $S; $x2 = $W - 64 * $S; $y2 = $H - 60 * $S; $rad = 28 * $S;
@@ -1523,6 +1529,115 @@ function Miku_Card_Handle($archive)
     }
     echo $png;
     exit;
+}
+
+/**
+ * miku: 装到桌面 / 离线页（PWA）。都挂在站点根地址上，这样离线脚本能管到全站：
+ *   ?miku_sw=1        离线脚本（js/miku-sw.js）；后台关掉时换成一段注销自己、清空缓存的脚本
+ *   ?miku_manifest=1  应用清单
+ *   ?miku_icon=180|192|512  图标：葱绿底 + 白色 ✦，用 GD 现画，存在 usr/cache/miku-card/
+ *   ?miku_offline=1   断网时显示的「圏外」页
+ */
+define('MIKU_PWA_VER', '3');
+
+function Miku_Pwa_On()
+{
+    return Helper::options()->mikuPwa !== 'off';
+}
+
+function Miku_Pwa_Url($q)
+{
+    $base = rtrim((string) Helper::options()->siteUrl, '/') . '/';
+    return $base . '?' . $q;
+}
+
+function Miku_Pwa_Icon($size)
+{
+    $S = 2; $W = $size * $S;
+    $im = imagecreatetruecolor($W, $W);
+    imagealphablending($im, true);
+    for ($y = 0; $y < $W; $y++) {
+        $t = $y / $W;
+        imageline($im, 0, $y, $W, $y, imagecolorallocate($im, (int) (0x4f + (0x2a - 0x4f) * $t), (int) (0xd2 + (0xb1 - 0xd2) * $t), (int) (0xc9 + (0xa8 - 0xc9) * $t)));
+    }
+    $star = function ($cx, $cy, $r, $col) use ($im) {
+        Miku_Gd_Star($im, $cx, $cy, $r, $col);
+    };
+    // 主体放在中间 60% 以内，做「可裁切图标」时也不会被切掉
+    $star((int) ($W * 0.48), (int) ($W * 0.53), (int) ($W * 0.29), imagecolorallocate($im, 255, 255, 255));
+    $star((int) ($W * 0.68), (int) ($W * 0.33), (int) ($W * 0.085), imagecolorallocate($im, 0xff, 0xd3, 0x4f));
+    $out = imagecreatetruecolor($size, $size);
+    imagecopyresampled($out, $im, 0, 0, 0, 0, $size, $size, $W, $W);
+    imagedestroy($im);
+    ob_start();
+    imagepng($out, null, 7);
+    imagedestroy($out);
+    return ob_get_clean();
+}
+
+function Miku_Pwa_Send($type, $body, $cache)
+{
+    while (ob_get_level() > 0) @ob_end_clean();
+    if (!headers_sent()) {
+        header('Content-Type: ' . $type);
+        header('Cache-Control: ' . $cache);
+        header('X-Content-Type-Options: nosniff');
+    }
+    echo $body;
+    exit;
+}
+
+/* 在 themeInit 里调用 */
+function Miku_Pwa_Handle($archive)
+{
+    $req = $archive->request;
+    $o = Helper::options();
+    if ($req->get('miku_sw') !== null) {
+        try { $archive->response->setStatus(200); } catch (Exception $e) { }
+        if (!Miku_Pwa_On()) {
+            Miku_Pwa_Send('application/javascript; charset=utf-8',
+                "self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.indexOf('miku-')===0).map(x=>caches.delete(x)))).then(()=>self.registration.unregister())));",
+                'no-cache');
+        }
+        $js = (string) @file_get_contents(__DIR__ . '/js/miku-sw.js');
+        $js = str_replace(array('__VER__', '__OFFLINE__'), array(MIKU_PWA_VER . '-' . substr(md5($js), 0, 6), Miku_Pwa_Url('miku_offline=' . MIKU_PWA_VER)), $js);
+        Miku_Pwa_Send('application/javascript; charset=utf-8', $js, 'no-cache');
+    }
+    if (!Miku_Pwa_On()) return;
+    if ($req->get('miku_manifest') !== null) {
+        try { $archive->response->setStatus(200); } catch (Exception $e) { }
+        $title = trim((string) $o->title) !== '' ? (string) $o->title : 'Blog';
+        $short = mb_strlen($title) > 12 ? mb_substr($title, 0, 12) : $title;
+        $base = rtrim((string) $o->siteUrl, '/') . '/';
+        $icons = array();
+        foreach (array(192, 512) as $sz) $icons[] = array('src' => Miku_Pwa_Url('miku_icon=' . $sz), 'sizes' => $sz . 'x' . $sz, 'type' => 'image/png', 'purpose' => 'any');
+        $icons[] = array('src' => Miku_Pwa_Url('miku_icon=512'), 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'maskable');
+        $m = array(
+            'name' => $title, 'short_name' => $short, 'description' => (string) $o->description,
+            'id' => $base, 'start_url' => $base, 'scope' => $base, 'display' => 'standalone', 'lang' => 'zh-CN',
+            'background_color' => '#f4fbfd', 'theme_color' => '#39c5bb', 'icons' => $icons,
+        );
+        Miku_Pwa_Send('application/manifest+json; charset=utf-8', json_encode($m, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), 'public, max-age=86400');
+    }
+    if ($req->get('miku_icon') !== null) {
+        $size = (int) $req->get('miku_icon');
+        if (!in_array($size, array(180, 192, 512), true) || !function_exists('imagepng')) return;
+        try { $archive->response->setStatus(200); } catch (Exception $e) { }
+        $dir = rtrim(__TYPECHO_ROOT_DIR__, '/\\') . '/usr/cache/miku-card/';
+        $file = $dir . 'icon-' . MIKU_PWA_VER . '-' . $size . '.png';
+        $png = is_file($file) ? @file_get_contents($file) : false;
+        if (!$png) {
+            $png = Miku_Pwa_Icon($size);
+            if ((is_dir($dir) || @mkdir($dir, 0755, true)) && is_writable($dir)) @file_put_contents($file, $png);
+        }
+        Miku_Pwa_Send('image/png', $png, 'public, max-age=604800');
+    }
+    if ($req->get('miku_offline') !== null) {
+        try { $archive->response->setStatus(200); } catch (Exception $e) { }
+        ob_start();
+        include __DIR__ . '/includes/miku_offline.php';
+        Miku_Pwa_Send('text/html; charset=utf-8', ob_get_clean(), 'no-cache');
+    }
 }
 
 function ArtPlayer($text)

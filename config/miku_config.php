@@ -193,6 +193,12 @@ $mikuTodaySong = new Typecho_Widget_Helper_Form_Element_Select(
 );
 $form->addInput($mikuTodaySong->multiMode());
 
+$mikuPwa = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuPwa', $mikuSwitch, 'on', '装到桌面 / 离线页',
+    '访客可以把博客装到手机主屏幕或电脑桌面（图标是葱绿 ✦）；看过的页面断网也能打开，没看过的显示「圏外」提示页。联网时总是先取最新内容。关掉后，访客下次打开时会自动注销并清空缓存。网站需要是 HTTPS。'
+);
+$form->addInput($mikuPwa->multiMode());
+
 /* NEXT LIVE：侧边栏倒计时卡片（js/miku.js「NEXT LIVE」） */
 $mikuLive = new Typecho_Widget_Helper_Form_Element_Select(
     'mikuLive',
