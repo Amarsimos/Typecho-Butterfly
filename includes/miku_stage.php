@@ -30,7 +30,7 @@ if ($mikuCutMode !== 'off') {
     }
 }
 ?>
-<script src="<?php $this->options->themeUrl('js/miku.js?v4.6.0'); ?>"></script>
+<script src="<?php $this->options->themeUrl('js/miku.js?v4.7.0'); ?>"></script>
 <?php
 /* miku: 按需加载的脚本。用不到的功能不下载：图表配色只在开了 Mermaid / Chart.js 时加载，
  * 转场只加载后台选中的那一种（并且要开 PJAX），倒计时、应援色关掉就不加载。 */
@@ -45,7 +45,7 @@ if ($this->options->EnablePjax === 'on') {
     if ($mikuTr === 'stage') $mikuJs('miku-cut.js?v1.0.0');
     if ($mikuTr === 'wipe') $mikuJs('miku-wipe.js?v1.0.0');
 }
-$mikuJs('miku-fun.js?v1.2.0');
+$mikuJs('miku-fun.js?v1.2.1');
 ?>
 <?php
 /* miku: NOW PLAYING 音乐卡片（config/miku_config.php「NOW PLAYING」；js/miku-music.js 负责画卡片和播放器） */

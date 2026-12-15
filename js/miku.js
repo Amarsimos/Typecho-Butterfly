@@ -147,6 +147,7 @@
       autumn: ['☾', 'NIGHT SKY · 夜空']
     }[season] || ['✦', ''];
     b.textContent = mark;
+    b.setAttribute('aria-hidden', 'true');
     badge.append(b, text);
     info.prepend(badge);
   };
@@ -167,6 +168,20 @@
   const onPage = () => { paintTags(); seasonHero(); };
   onPage();
   document.addEventListener('pjax:complete', onPage);
+
+  /* 只有图标的链接补上名字，读屏软件不再只念「链接」 */
+  const SHARE = { weibo: '分享到微博', qq: '分享到 QQ', qzone: '分享到 QQ 空间', wechat: '分享到微信', douban: '分享到豆瓣', twitter: '分享到 Twitter', facebook: '分享到 Facebook', linkedin: '分享到 LinkedIn', google: '分享到 Google' };
+  const nameIcons = () => {
+    document.querySelectorAll('a.extend.next:not([aria-label])').forEach((a) => a.setAttribute('aria-label', '下一页'));
+    document.querySelectorAll('a.extend.prev:not([aria-label])').forEach((a) => a.setAttribute('aria-label', '上一页'));
+    document.querySelectorAll('.social-share-icon:not([aria-label])').forEach((a) => {
+      const k = Object.keys(SHARE).find((n) => a.classList.contains('icon-' + n));
+      if (k) { a.setAttribute('aria-label', SHARE[k]); if (!a.title) a.title = SHARE[k]; }
+    });
+  };
+  nameIcons();
+  window.addEventListener('load', nameIcons, { once: true }); /* 分享按钮是 social-share.js 在 load 时生成的 */
+  document.addEventListener('pjax:complete', () => setTimeout(nameIcons, 300));
 
   /* 出勤表在窄屏上横向滚动：一开始就停在最近的一周 */
   const stageLogEnd = () => document.querySelectorAll('.miku-stagelog-scroll').forEach((el) => { el.scrollLeft = el.scrollWidth; });

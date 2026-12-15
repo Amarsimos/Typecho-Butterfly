@@ -14,20 +14,20 @@
               <div class="meta-firstline">
               <span class="miku-meta-item"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i>
               <span class="post-meta-label">发表于</span><?php echo $this->date('Y-m-d');?></span>
-              <span class="post-meta-separator">|</span>
+              <span class="post-meta-separator" aria-hidden="true">|</span>
               <span class="miku-meta-item"><i class="fas fa-history fa-fw post-meta-icon"></i>
               <span class="post-meta-label">更新于</span>
               <?php echo date('Y-m-d' , $this->modified);?></span>
-              <span class="post-meta-separator">|</span>
+              <span class="post-meta-separator" aria-hidden="true">|</span>
               <span class="miku-meta-item"><i class="fas fa-inbox fa-fw post-meta-icon"></i>
               <?php $this->category(' '); ?></span>
               </div>
               <div class="meta-secondline">
-                <span class="post-meta-separator">|</span>
+                <span class="post-meta-separator" aria-hidden="true">|</span>
               <span class="miku-meta-item"><i class="far fa-file-word fa-fw post-meta-icon"></i>
               <span class="post-meta-label">字数总计:</span>
               <span class="word-count"><?php echo $post_info['total_length']; ?></span></span>
-              <span class="post-meta-separator">|</span>
+              <span class="post-meta-separator" aria-hidden="true">|</span>
               <span class="miku-meta-item"><i class="far fa-clock fa-fw post-meta-icon"></i>
               <?php if ($this->options->mikuTrackLen !== 'off') : /* miku: 阅读时长写成曲长 */ ?>
               <span class="post-meta-label">TRACK LENGTH</span>
@@ -36,7 +36,7 @@
               <span class="post-meta-label">阅读时长:</span>
               <span><?php echo $post_info['reading_time']; ?>分钟</span>
               <?php endif; ?></span>
-              <span class="post-meta-separator">|</span>
+              <span class="post-meta-separator" aria-hidden="true">|</span>
               <span class="miku-meta-item post-meta-pv-cv"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><?php echo $post_info['views'] ?></span></span>
                </div>
           </div>

@@ -19,7 +19,7 @@ $mikuCssUrl = function ($url) {
     return "url('" . str_replace(array('\\', "'", '<', "\n", "\r"), array('%5C', '%27', '%3C', '', ''), (string) $url) . "')";
 };
 ?>
-<html data-theme="light" class="" data-miku-title="<?php echo $mikuTitlePos; ?>" data-miku-off="<?php echo implode(' ', $mikuOff); ?>" data-miku-season="<?php echo $mikuSeason; ?>" data-miku-transition="<?php echo in_array($this->options->mikuTransition, array('light', 'wipe', 'off'), true) ? $this->options->mikuTransition : 'stage'; ?>">
+<html lang="zh-CN" data-theme="light" class="" data-miku-title="<?php echo $mikuTitlePos; ?>" data-miku-off="<?php echo implode(' ', $mikuOff); ?>" data-miku-season="<?php echo $mikuSeason; ?>" data-miku-transition="<?php echo in_array($this->options->mikuTransition, array('light', 'wipe', 'off'), true) ? $this->options->mikuTransition : 'stage'; ?>">
 
 <head>
   <?php if ($mikuSeason !== 'off') : ?>
@@ -76,7 +76,7 @@ $mikuCssUrl = function ($url) {
   <!--<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/justifiedGallery/dist/css/justifiedGallery.min.css">-->
   <link rel="stylesheet" href="<?php $this->options->themeUrl('index.css?v1.7.3'); ?>">
   <link rel="stylesheet" href="<?php $this->options->themeUrl('css/style.css?v1.8.2'); ?>">
-  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v3.31.0'); ?>">
+  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v3.32.1'); ?>">
   <?php /* miku: 文章页样式。文章和独立页面同步加载；其他页面异步加载，PJAX 切到文章时已经在缓存里 */ ?>
   <?php if ($this->is('single')) : ?>
   <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-post.css?v1.8.0'); ?>">

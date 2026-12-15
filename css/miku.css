@@ -2773,3 +2773,45 @@ img[data-lazy-src].loaded:not(.post-qr-code-img) {
     animation: none;
   }
 }
+
+/* ---------- 无障碍（补充九）----------
+ * 键盘选中时一律有焦点框（原版把 button 和不少输入框的 outline 去掉了，用 Tab 走时看不出在哪）；
+ * 评论区几处文字对比度不够 4.5:1，换成主题的颜色。 */
+html :is(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--miku-teal-ink) !important;
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] :is(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline-color: var(--miku-teal) !important;
+}
+
+html #rightside :is(a, button):focus-visible {
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+
+[data-theme="light"] #comments .vnick,
+[data-theme="light"] #comments .vnick a {
+  color: var(--miku-ink-strong);
+}
+
+#comments .vtag.vmaster {
+  background: var(--miku-pink);
+  color: #fff;
+}
+
+[data-theme="dark"] #comments .vtag.vmaster {
+  color: #000821;
+}
+
+/* 原版这两个底色带 !important */
+#comments .vtag.vvisitor,
+#comments .vtag.vauth {
+  background: #5f747c !important;
+  color: #fff;
+}
+
+#comments .comment-ua {
+  color: var(--miku-muted);
+}

@@ -25,6 +25,7 @@
     const badge = document.createElement('div');
     badge.className = 'miku-day-badge';
     const b = document.createElement('b');
+    b.setAttribute('aria-hidden', 'true');
     b.textContent = day[0];
     badge.append(b, day[1]);
     info.prepend(badge);
