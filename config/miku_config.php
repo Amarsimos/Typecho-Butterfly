@@ -199,6 +199,18 @@ $mikuPwa = new Typecho_Widget_Helper_Form_Element_Select(
 );
 $form->addInput($mikuPwa->multiMode());
 
+$mikuDupTitle = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuDupTitle', $mikuSwitch, 'on', '去掉正文里重复的标题',
+    '正文最开头的一级或二级标题和文章标题一模一样时（Obsidian 里常这样写），不再显示，目录也从下面的章节开始。'
+);
+$form->addInput($mikuDupTitle->multiMode());
+
+$mikuProse = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuProse', $mikuSwitch, 'on', '正文列表和表格增强',
+    '多层列表分层显示（第一层 ✦、第二层粉色圆点、第三层短横线，嵌套的列表左边一条竖线）；表格表头葱绿、隔行浅色、整行悬停高亮，手机上左右滑动时第一列固定。'
+);
+$form->addInput($mikuProse->multiMode());
+
 /* NEXT LIVE：侧边栏倒计时卡片（js/miku.js「NEXT LIVE」） */
 $mikuLive = new Typecho_Widget_Helper_Form_Element_Select(
     'mikuLive',

@@ -1640,6 +1640,33 @@ function Miku_Pwa_Handle($archive)
     }
 }
 
+/**
+ * miku: 正文开头和文章标题一样的大标题（Obsidian 等编辑器里常把标题写成一级标题）去掉，
+ * 免得页头下面再出现一次，目录也只剩这一条。只看正文最开头的 h1 / h2。开关「去掉正文里重复的标题」（mikuDupTitle）。
+ */
+function Miku_Strip_Dup_Title($html, $title)
+{
+    if (Helper::options()->mikuDupTitle === 'off') return $html;
+    $norm = function ($s) {
+        $s = html_entity_decode(strip_tags((string) $s), ENT_QUOTES, 'UTF-8');
+        return mb_strtolower(preg_replace('/[\s\x{3000}]+/u', '', $s));
+    };
+    if (!preg_match('#^(\s*(?:<p>\s*</p>\s*)*)<h([12])\b[^>]*>(.*?)</h\2>\s*#isu', (string) $html, $m)) return $html;
+    if ($norm($m[3]) === '' || $norm($m[3]) !== $norm($title)) return $html;
+    return (string) substr($html, strlen($m[0]));
+}
+
+/* miku: 二级标题自己写了序号（「一、」「1.」「第二章」「(3)」…）时加 class，样式里不再叠加 01、02 自动编号，换成一颗 ✦ */
+function Miku_Mark_Own_Numbers($html)
+{
+    return preg_replace_callback('#<h2\b([^>]*)>(.*?)</h2>#isu', function ($m) {
+        $t = trim(html_entity_decode(strip_tags($m[2]), ENT_QUOTES, 'UTF-8'));
+        if (!preg_match('/^(?:第?[一二三四五六七八九十百零〇]+[、.．:：章节部篇]|\d{1,3}\s*[.、．:：)）]|[(（][一二三四五六七八九十\d]{1,3}[)）]|[IVX]{1,5}\.\s)/u', $t)) return $m[0];
+        $attrs = preg_match('/\bclass="/', $m[1]) ? preg_replace('/\bclass="/', 'class="miku-own-no ', $m[1], 1) : $m[1] . ' class="miku-own-no"';
+        return '<h2' . $attrs . '>' . $m[2] . '</h2>';
+    }, (string) $html);
+}
+
 function ArtPlayer($text)
 {
     $text = preg_replace_callback('/\[video title=\"(.*?)"\ url=\"(.*?)"\ container=\"(.*?)"\ subtitle=\"(.*?)"\ poster=\"(.*?)"\](.*?)\[\/video\]/ism', function ($text) {

@@ -1359,7 +1359,9 @@ function themeInit($archive)
         Helper::options()->commentsAntiSpam = false;
     }
     if ($archive->is('single')) {
+        if (function_exists('Miku_Strip_Dup_Title')) $archive->content = Miku_Strip_Dup_Title($archive->content, $archive->title); // miku
         $archive->content = createCatalog($archive->content);
+        if (function_exists('Miku_Mark_Own_Numbers')) $archive->content = Miku_Mark_Own_Numbers($archive->content); // miku
         $archive->content = ParseCode($archive->content);
     }
     $loginStatus = $archive->widget('Widget_User')->hasLogin();

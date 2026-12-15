@@ -8,7 +8,7 @@
 require_once __DIR__ . '/miku_functions.php';
 /* miku: 后台「初音未来主题」的选项。关掉的功能写到 <html> 上，供 css/miku.css 和 js/miku.js 判断 */
 $mikuOff = array();
-foreach (array('mikuHeroDeco' => 'herodeco', 'mikuLabels' => 'labels', 'mikuH2Number' => 'h2num', 'mikuTwintail' => 'twintail', 'mikuPenlight' => 'penlight', 'mikuOshi' => 'oshi', 'mikuTrackLen' => 'tracklen', 'mikuLoading' => 'loading', 'mikuReveal' => 'reveal', 'mikuThemeFx' => 'themefx', 'mikuProgress' => 'progress', 'mikuSpark' => 'spark', 'mikuEgg' => 'egg', 'mikuConfetti' => 'confetti', 'mikuKeys' => 'keys') as $mikuKey => $mikuFlag) {
+foreach (array('mikuProse' => 'prose', 'mikuAutoCover' => 'autocover', 'mikuPostHead' => 'posthead', 'mikuTicker' => 'ticker', 'mikuBeam' => 'beam', 'mikuHeroDeco' => 'herodeco', 'mikuLabels' => 'labels', 'mikuH2Number' => 'h2num', 'mikuTwintail' => 'twintail', 'mikuPenlight' => 'penlight', 'mikuOshi' => 'oshi', 'mikuTrackLen' => 'tracklen', 'mikuLoading' => 'loading', 'mikuReveal' => 'reveal', 'mikuThemeFx' => 'themefx', 'mikuProgress' => 'progress', 'mikuSpark' => 'spark', 'mikuEgg' => 'egg', 'mikuConfetti' => 'confetti', 'mikuKeys' => 'keys') as $mikuKey => $mikuFlag) {
     if ($this->options->$mikuKey === 'off') $mikuOff[] = $mikuFlag;
 }
 $mikuTitlePos = $this->options->mikuTitlePos === 'center' ? 'center' : 'corner';
@@ -103,9 +103,9 @@ $mikuCssUrl = function ($url) {
   <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v3.32.1'); ?>">
   <?php /* miku: 文章页样式。文章和独立页面同步加载；其他页面异步加载，PJAX 切到文章时已经在缓存里 */ ?>
   <?php if ($this->is('single')) : ?>
-  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-post.css?v1.9.0'); ?>">
+  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-post.css?v1.11.1'); ?>">
   <?php else : ?>
-  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-post.css?v1.9.0'); ?>" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-post.css?v1.11.1'); ?>" media="print" onload="this.media='all'">
   <?php endif; ?>
   <?php
   /* miku: 按需加载的样式。独立页面、分类 / 标签列表、404 同步加载 miku-pages.css，首页和文章页异步加载（PJAX 切过去时已在缓存里）；
