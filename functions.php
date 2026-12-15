@@ -2536,6 +2536,7 @@ class editor
     {
         echo "<script src='" . Helper::options()->themeUrl . '/edit/extend.js?v1.7.6' . "'></script>";
         echo "<link rel='stylesheet' href='" . Helper::options()->themeUrl . '/edit/edit.css?v1.6.3' . "'>";
+        echo "<script src='" . Helper::options()->themeUrl . '/edit/miku-edit.js?v1.0.0' . "'></script>"; // miku: 歌曲卡片、歌词块按钮
         
         // 使用HEREDOC语法来输出JavaScript代码，便于IDE高亮和编辑
         echo <<<JS
