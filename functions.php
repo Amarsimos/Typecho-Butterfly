@@ -1376,6 +1376,155 @@ function Miku_Cheer_Handle($archive)
     }
 }
 
+/**
+ * miku: 分享卡片。给每篇文章画一张 1200x630 的「门票」PNG，作为 og:image / twitter:image。
+ * 画面只用主题自己的图形：白色门票、✦、三色条、票根虚线；字体是随主题附带的寒蝉全圆体（fonts/，SIL OFL 1.1）。
+ * 地址是 文章地址?miku_card=版本号，版本号随标题、日期变化；生成后存在 usr/cache/miku-card/，下次直接读。
+ */
+define('MIKU_CARD_VER', '3');
+
+function Miku_Card_Url($archive)
+{
+    $v = substr(md5($archive->title . '|' . $archive->created . '|' . MIKU_CARD_VER), 0, 8);
+    $url = $archive->permalink;
+    return $url . (strpos($url, '?') === false ? '?' : '&') . 'miku_card=' . $v;
+}
+
+function Miku_Card_Draw($archive)
+{
+    $font = __DIR__ . '/fonts/ChillRoundM.ttf';
+    if (!function_exists('imagettftext') || !is_file($font)) return null;
+    $S = 2; $W = 1200 * $S; $H = 630 * $S;
+    $im = imagecreatetruecolor($W, $H);
+    imagealphablending($im, true);
+    $hex = function ($h, $a = 0) use ($im) {
+        return imagecolorallocatealpha($im, hexdec(substr($h, 1, 2)), hexdec(substr($h, 3, 2)), hexdec(substr($h, 5, 2)), $a);
+    };
+    $mix = function ($a, $b, $t) {
+        $r = function ($h, $i) { return hexdec(substr($h, $i, 2)); };
+        return sprintf('#%02x%02x%02x', $r($a, 1) + ($r($b, 1) - $r($a, 1)) * $t, $r($a, 3) + ($r($b, 3) - $r($a, 3)) * $t, $r($a, 5) + ($r($b, 5) - $r($a, 5)) * $t);
+    };
+    // 背景：上浅蓝下浅粉
+    for ($y = 0; $y < $H; $y++) imageline($im, 0, $y, $W, $y, $hex($mix('#e6f6ff', '#fdeef6', $y / $H)));
+    // 背景里稀疏的小点（按文章 cid 固定位置）
+    mt_srand((int) $archive->cid * 39);
+    for ($i = 0; $i < 46; $i++) {
+        $r = mt_rand(3, 7) * $S;
+        imagefilledellipse($im, mt_rand(0, $W), mt_rand(0, $H), $r, $r, $hex(mt_rand(0, 1) ? '#9fded8' : '#f7b6d2', 40));
+    }
+    mt_srand();
+    $rrect = function ($x1, $y1, $x2, $y2, $rad, $col) use ($im) {
+        imagefilledrectangle($im, $x1 + $rad, $y1, $x2 - $rad, $y2, $col);
+        imagefilledrectangle($im, $x1, $y1 + $rad, $x2, $y2 - $rad, $col);
+        foreach (array(array($x1 + $rad, $y1 + $rad), array($x2 - $rad, $y1 + $rad), array($x1 + $rad, $y2 - $rad), array($x2 - $rad, $y2 - $rad)) as $c) {
+            imagefilledellipse($im, $c[0], $c[1], $rad * 2, $rad * 2, $col);
+        }
+    };
+    $star = function ($cx, $cy, $r, $col) use ($im) {
+        $pts = array();
+        for ($i = 0; $i < 16; $i++) {
+            $a = M_PI / 8 * $i - M_PI / 2;
+            $k = $i % 4 === 0 ? 1 : ($i % 2 === 0 ? 0.22 : 0.42);
+            $pts[] = (int) round($cx + cos($a) * $r * $k);
+            $pts[] = (int) round($cy + sin($a) * $r * $k);
+        }
+        imagefilledpolygon($im, $pts, $col);
+    };
+    // 门票：阴影 + 白底
+    $x1 = 64 * $S; $y1 = 60 * $S; $x2 = $W - 64 * $S; $y2 = $H - 60 * $S; $rad = 28 * $S;
+    $rrect($x1 + 4 * $S, $y1 + 12 * $S, $x2 - 4 * $S, $y2 + 12 * $S, $rad, $hex('#dcd6e6')); // 阴影用不透明色，避免半透明叠加出深色角
+    $rrect($x1, $y1, $x2, $y2, $rad, $hex('#ffffff'));
+    // 票根：虚线 + 上下两个半圆缺口
+    $sx = $x2 - 250 * $S;
+    for ($y = $y1 + 30 * $S; $y < $y2 - 30 * $S; $y += 22 * $S) imagefilledrectangle($im, $sx - $S, $y, $sx + $S, $y + 11 * $S, $hex('#bdebe7'));
+    imagefilledellipse($im, $sx, $y1, 40 * $S, 40 * $S, $hex($mix('#e6f6ff', '#fdeef6', $y1 / $H)));
+    imagefilledellipse($im, $sx, $y2, 40 * $S, 40 * $S, $hex($mix('#e6f6ff', '#fdeef6', $y2 / $H)));
+    $ink = $hex('#1d282d'); $teal = $hex('#0e7c75'); $muted = $hex('#5f747c');
+    $text = function ($size, $x, $y, $col, $str) use ($im, $font, $S) { imagettftext($im, $size * $S, 0, $x, $y, $col, $font, $str); };
+    $width = function ($size, $str) use ($font, $S) { $b = imagettfbbox($size * $S, 0, $font, $str); return $b[2] - $b[0]; };
+    // 左边：小标题、标题、日期
+    $lx = $x1 + 64 * $S; $maxW = $sx - 56 * $S - $lx;
+    $star($lx + 11 * $S, $y1 + 70 * $S, 13 * $S, $hex('#39c5bb'));
+    $text(17, $lx + 32 * $S, $y1 + 78 * $S, $teal, 'N O W   O N   S T A G E');
+    $title = trim(preg_replace('/\s+/u', ' ', $archive->title));
+    preg_match_all('/[A-Za-z0-9][A-Za-z0-9\-\.\'_]*|\s+|./u', $title, $m);
+    $tokens = $m[0];
+    foreach (array(58, 52, 46, 40, 36) as $size) {
+        $lines = array(''); 
+        foreach ($tokens as $t) {
+            $cur = end($lines);
+            if ($width($size, $cur . $t) <= $maxW || $cur === '') { $lines[count($lines) - 1] = $cur . $t; }
+            else { $lines[] = ltrim($t); }
+        }
+        if (count($lines) <= 3) break;
+    }
+    if (count($lines) > 3) {
+        $lines = array_slice($lines, 0, 3);
+        while ($lines[2] !== '' && $width($size, $lines[2] . '…') > $maxW) $lines[2] = mb_substr($lines[2], 0, -1);
+        $lines[2] = rtrim($lines[2], " ,，、。.") . '…';
+    }
+    $ty = $y1 + 112 * $S + (int) ($size * 1.1 * $S);
+    foreach ($lines as $i => $line) $text($size, $lx, $ty + (int) ($i * $size * 1.42 * $S), $ink, $line);
+    $after = $ty + (int) ((count($lines) - 1) * $size * 1.42 * $S) + 56 * $S;
+    $weeks = array('SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT');
+    $cat = '';
+    if (!empty($archive->categories[0]['name'])) $cat = '  ·  ' . $archive->categories[0]['name'];
+    $text(19, $lx, $after, $teal, date('Y.m.d', $archive->created) . ' ' . $weeks[(int) date('w', $archive->created)] . $cat);
+    // 底部：站点名 + 三色条
+    $site = (string) Helper::options()->title;
+    $host = (string) parse_url(Helper::options()->siteUrl, PHP_URL_HOST);
+    $text(20, $lx, $y2 - 74 * $S, $ink, $site);
+    $text(14, $lx + $width(20, $site) / $S * $S + 16 * $S, $y2 - 74 * $S, $muted, $host);
+    $bw = (int) (($maxW - 16 * $S) / 3);
+    foreach (array('#39c5bb', '#e12885', '#ffd34f') as $i => $c) {
+        $bx = $lx + $i * ($bw + 8 * $S);
+        $rrect($bx, $y2 - 48 * $S, $bx + $bw, $y2 - 40 * $S, 4 * $S, $hex($c));
+    }
+    // 票根：No. + 编号 + 粉色 ✦
+    $cx = (int) (($sx + $x2) / 2);
+    $no = sprintf('%03d', (int) $archive->cid % 1000);
+    $text(15, $cx - (int) ($width(15, 'N o .') / 2), $y1 + 120 * $S, $muted, 'N o .');
+    $text(64, $cx - (int) ($width(64, $no) / 2), $y1 + 220 * $S, $hex('#39c5bb'), $no);
+    $star($cx, $y2 - 150 * $S, 46 * $S, $hex('#e12885'));
+    $star($cx + 56 * $S, $y2 - 206 * $S, 16 * $S, $hex('#ffd34f'));
+    $text(13, $cx - (int) ($width(13, 'A D M I T   O N E') / 2), $y2 - 60 * $S, $muted, 'A D M I T   O N E');
+    // 缩回 1200x630，边缘更平滑
+    $out = imagecreatetruecolor(1200, 630);
+    imagecopyresampled($out, $im, 0, 0, 0, 0, 1200, 630, $W, $H);
+    imagedestroy($im);
+    ob_start();
+    imagepng($out, null, 7);
+    imagedestroy($out);
+    return ob_get_clean();
+}
+
+/* 在 themeInit 里调用：文章页带 ?miku_card= 时输出卡片图片 */
+function Miku_Card_Handle($archive)
+{
+    if (!$archive->is('single') || $archive->request->get('miku_card') === null) return;
+    if (Helper::options()->mikuCard === 'off') return;
+    $v = preg_replace('/[^a-f0-9]/', '', (string) $archive->request->get('miku_card'));
+    $dir = rtrim(__TYPECHO_ROOT_DIR__, '/\\') . '/usr/cache/miku-card/';
+    $file = $dir . (int) $archive->cid . '-' . substr(md5($archive->title . '|' . $archive->created . '|' . MIKU_CARD_VER), 0, 8) . '.png';
+    $png = is_file($file) ? @file_get_contents($file) : false;
+    if (!$png) {
+        $png = Miku_Card_Draw($archive);
+        if ($png === null) return;
+        if ((is_dir($dir) || @mkdir($dir, 0755, true)) && is_writable($dir)) {
+            foreach ((array) glob($dir . (int) $archive->cid . '-*.png') as $old) @unlink($old); // 标题改过：删掉旧卡片
+            @file_put_contents($file, $png);
+        }
+    }
+    try { $archive->response->setStatus(200); } catch (Exception $e) { }
+    if (!headers_sent()) {
+        header('Content-Type: image/png');
+        header('Content-Length: ' . strlen($png));
+        header('Cache-Control: public, max-age=604800');
+    }
+    echo $png;
+    exit;
+}
+
 function ArtPlayer($text)
 {
     $text = preg_replace_callback('/\[video title=\"(.*?)"\ url=\"(.*?)"\ container=\"(.*?)"\ subtitle=\"(.*?)"\ poster=\"(.*?)"\](.*?)\[\/video\]/ism', function ($text) {

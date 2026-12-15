@@ -181,6 +181,12 @@ $mikuCheer = new Typecho_Widget_Helper_Form_Element_Select(
 );
 $form->addInput($mikuCheer->multiMode());
 
+$mikuCard = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuCard', $mikuSwitch, 'on', '分享卡片',
+    '把文章链接发到微信、QQ、Twitter 等处时的预览图：服务器自动画一张门票样式的图（标题、日期、站点名）。第一次被请求时生成，之后存在 usr/cache/miku-card/。'
+);
+$form->addInput($mikuCard->multiMode());
+
 /* NEXT LIVE：侧边栏倒计时卡片（js/miku.js「NEXT LIVE」） */
 $mikuLive = new Typecho_Widget_Helper_Form_Element_Select(
     'mikuLive',

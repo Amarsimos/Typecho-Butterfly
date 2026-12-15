@@ -529,7 +529,23 @@ $mikuCssUrl = function ($url) {
       }
     </style>
   <?php endif ?>
-  <?php $this->header('generator=&'); ?>
+  <?php $mikuCardOn = $this->is('single') && $this->options->mikuCard !== 'off' && function_exists('Miku_Card_Url'); ?>
+  <?php $this->header('generator=&' . ($mikuCardOn ? '&social=0' : '')); ?>
+  <?php if ($mikuCardOn) : /* miku: 分享卡片。自己输出一套社交标签，卡片类型改成大图 */
+    $mikuCardImg = htmlspecialchars(Miku_Card_Url($this), ENT_QUOTES, 'UTF-8');
+    $mikuDesc = trim(preg_replace('/\[\/?(?:lyrics|song)[^\]]*\]/u', ' ', (string) $this->getArchiveDescription())); ?>
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="<?php echo $this->getArchiveUrl(); ?>" />
+  <meta name="twitter:title" property="og:title" itemprop="name" content="<?php echo htmlspecialchars((string) ($this->getArchiveTitle() ?? $this->options->title)); ?>" />
+  <meta name="twitter:description" property="og:description" itemprop="description" content="<?php echo htmlspecialchars(preg_replace('/\s+/u', ' ', $mikuDesc)); ?>" />
+  <meta property="og:site_name" content="<?php echo htmlspecialchars((string) $this->options->title); ?>" />
+  <meta property="og:image" content="<?php echo $mikuCardImg; ?>" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="<?php echo $mikuCardImg; ?>" />
+  <meta name="twitter:domain" content="<?php echo $this->options->siteDomain; ?>" />
+  <?php endif; ?>
   <?php $this->options->CustomHead() ?>
   <?php if (is_array($this->options->beautifyBlock) && in_array('showNoAlertSearch', $this->options->beautifyBlock)) : ?>
     <style>
