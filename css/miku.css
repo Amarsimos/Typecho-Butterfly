@@ -1333,6 +1333,74 @@ h6,
   }
 }
 
+/* 无弹窗搜索（后台「美化」勾选「无弹窗搜索」时，导航栏里直接是输入框）：
+   收起时和其他菜单文字一样，点开后展开成一枚胶囊 */
+#nav #dSearch {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+#nav #dSearch > #dSearchIn {
+  box-sizing: border-box;
+  width: 38px;
+  height: 32px;
+  padding: 0 2px;
+  margin-left: 2px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-indent: 0;
+  text-shadow: inherit;
+  cursor: pointer;
+  transition:
+    width 0.35s var(--miku-ease-out),
+    padding 0.35s var(--miku-ease-out),
+    background-color 0.35s var(--miku-ease-out),
+    border-color 0.35s var(--miku-ease-out),
+    box-shadow 0.35s var(--miku-ease-out);
+}
+
+#nav #dSearchIn::placeholder {
+  color: inherit;
+  opacity: 1;
+}
+
+#nav #dSearch > #dSearchIn:focus {
+  width: 190px !important; /* 原主题的脚本会写行内宽度，这里以胶囊宽度为准 */
+  padding: 0 14px;
+  border-color: var(--miku-teal);
+  background: var(--miku-surface);
+  color: var(--miku-ink);
+  text-shadow: none;
+  cursor: text;
+  outline: none;
+  box-shadow: 0 0 0 4px var(--miku-teal-soft), 0 8px 20px -12px rgba(11, 127, 121, 0.55);
+}
+
+#nav #dSearch > #dSearchIn:focus::placeholder {
+  color: var(--miku-ink);
+  opacity: 0.45;
+}
+
+[data-theme="dark"] #nav #dSearch > #dSearchIn:focus {
+  background: rgba(12, 23, 48, 0.92);
+  box-shadow: 0 0 0 4px var(--miku-teal-soft), 0 0 22px -6px rgba(47, 227, 216, 0.55);
+}
+
+@media (max-width: 768px) {
+  #nav #dSearch > #dSearchIn:focus {
+    width: 150px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nav #dSearch > #dSearchIn {
+    transition: none;
+  }
+}
+
 /* ---------- 4b. 其他页面：在 css/miku-pages.css（手机侧滑菜单每页都用，留在这里）---------- */
 
 /* 手机侧滑菜单：头像和侧边栏作者卡一样，菜单项悬停是一枚胶囊 */
