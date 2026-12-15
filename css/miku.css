@@ -2305,6 +2305,72 @@ html #nprogress .spinner-icon {
   clip-path: polygon(46% 0, 100% 0, 100% 100%, 30% 100%, 35% 80%, 28% 76%, 39% 55%, 33% 50%, 43% 28%, 37% 24%);
 }
 
+/* 转场图片（window.mikuCut，后台「舞台切换的图片」）
+ * 铺满斜片：裁进夜空蓝斜片同样的锯齿形状，跟着斜片走；里面的图再慢一拍滑进来，叠一层夜空蓝让白字看得清。
+ * 立绘切入：不裁，人物从右下角切进来，描白边、错位一层主色。 */
+#miku-cut .cut-pic {
+  overflow: hidden;
+  clip-path: polygon(46% 0, 100% 0, 100% 100%, 30% 100%, 35% 80%, 28% 76%, 39% 55%, 33% 50%, 43% 28%, 37% 24%);
+}
+
+#miku-cut .cut-pic img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 72%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+#miku-cut .cut-pic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, #0b1b3f 30%, rgba(11, 27, 63, 0.72) 48%, rgba(11, 27, 63, 0.18) 78%);
+}
+
+#miku-cut[data-pic="figure"] .cut-pic {
+  inset: 0;
+  overflow: visible;
+  clip-path: none;
+}
+
+#miku-cut[data-pic="figure"] .cut-pic::after {
+  content: none;
+}
+
+#miku-cut[data-pic="figure"] .cut-pic img {
+  top: auto;
+  right: 3vw;
+  bottom: 0;
+  width: auto;
+  max-width: 52vw;
+  height: 94vh;
+  object-fit: contain;
+  object-position: 100% 100%;
+  filter:
+    drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)
+    drop-shadow(10px 8px 0 var(--miku-teal));
+}
+
+/* 立绘压在粉条上面，大字再压在立绘上面 */
+#miku-cut[data-pic="figure"] .cut-pic { z-index: 1; }
+#miku-cut .cut-text { z-index: 2; }
+
+/* 立绘在右边时，大字往左让一让，转动的 ✦ 挪到左下角 */
+#miku-cut[data-pic="figure"] .cut-text { left: 40%; }
+#miku-cut[data-pic="figure"] .cut-spark { right: auto; left: 5vw; color: #fff; }
+
+#miku-cut.is-in .cut-pic { animation: mikuCutInR 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.12) 0.04s both; }
+#miku-cut.is-in .cut-pic img { animation: mikuCutPicIn 0.55s cubic-bezier(0.2, 0.8, 0.3, 1) 0.06s both; }
+#miku-cut.is-in[data-pic="figure"] .cut-pic { animation: none; }
+#miku-cut.is-in[data-pic="figure"] .cut-pic img { animation: mikuCutFigureIn 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.15) 0.1s both; }
+#miku-cut.is-out .cut-pic { animation: mikuCutOutR 0.42s cubic-bezier(0.55, 0, 0.75, 0.2) 0.03s forwards; }
+
+@keyframes mikuCutPicIn { from { transform: translateX(14%) scale(1.08); } }
+@keyframes mikuCutFigureIn { from { opacity: 0; transform: translateX(45%) rotate(4deg); } }
+
 /* 斜划的粉条，下面压一道白线；和大字同样倾斜 8°，从字的下方划过 */
 #miku-cut .cut-pink {
   inset: auto -20% auto -20%;

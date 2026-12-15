@@ -98,6 +98,23 @@ $mikuTransition = new Typecho_Widget_Helper_Form_Element_Select(
 );
 $form->addInput($mikuTransition->multiMode());
 
+$mikuCutPic = new Typecho_Widget_Helper_Form_Element_Text(
+    'mikuCutPic',
+    NULL,
+    '',
+    '舞台切换的图片',
+    '切页转场选「舞台切换」时，夜空蓝那块斜片里放的图。留空则用首页大图（日夜各自跟随）。请用你有权使用的图片，放在上传目录里，不要提交到公开仓库。'
+);
+$form->addInput($mikuCutPic);
+
+$mikuCutPicMode = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuCutPicMode',
+    array('cover' => '铺满斜片（默认，适合普通插画）', 'figure' => '立绘切入（适合透明背景的 PNG）', 'off' => '不放图片'),
+    'cover', '舞台切换图片的显示方式',
+    '铺满斜片：图片裁进斜片的锯齿形状里，叠一层夜空蓝，保证白字看得清。立绘切入：人物完整地从右下角切进来，描一圈白边。'
+);
+$form->addInput($mikuCutPicMode->multiMode());
+
 $mikuReveal = new Typecho_Widget_Helper_Form_Element_Select(
     'mikuReveal', $mikuSwitch, 'on', '滚动浮现',
     '文章卡片、侧边栏卡片、归档条目第一次滚进视野时轻轻淡入上浮，每张只播一次；打开页面时已经在屏幕里的不播。'

@@ -15,7 +15,22 @@ if ($mikuLiveMode !== 'off') {
     }
 }
 ?>
-<script src="<?php $this->options->themeUrl('js/miku.js?v3.10.3'); ?>"></script>
+<?php
+/* miku: 舞台切换转场的图片（config/miku_config.php「舞台切换的图片」）。留空用首页大图，和 includes/header_com.php 同样的取法 */
+$mikuCutMode = in_array($this->options->mikuCutPicMode, array('figure', 'off'), true) ? $this->options->mikuCutPicMode : 'cover';
+if ($mikuCutMode !== 'off') {
+    $mikuCutDay = trim((string) $this->options->mikuCutPic);
+    $mikuCutNight = $mikuCutDay;
+    if ($mikuCutDay === '') {
+        $mikuCutDay = trim((string) $this->options->mikuHeroDay) !== '' ? trim((string) $this->options->mikuHeroDay) : trim((string) $this->options->headerimg);
+        $mikuCutNight = trim((string) $this->options->mikuHeroNight) !== '' ? trim((string) $this->options->mikuHeroNight) : $mikuCutDay;
+    }
+    if ($mikuCutDay !== '') {
+        echo '<script>window.mikuCut = ' . json_encode(array('day' => $mikuCutDay, 'night' => $mikuCutNight, 'mode' => $mikuCutMode), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . ';</script>' . "\n";
+    }
+}
+?>
+<script src="<?php $this->options->themeUrl('js/miku.js?v3.11.0'); ?>"></script>
 <?php
 /* miku: NOW PLAYING 音乐卡片（config/miku_config.php「NOW PLAYING」；js/miku-music.js 负责画卡片和播放器） */
 $mikuMusicMode = (string) $this->options->mikuMusic;

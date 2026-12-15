@@ -534,9 +534,18 @@
         cut = document.createElement('div');
         cut.id = 'miku-cut';
         cut.setAttribute('aria-hidden', 'true');
-        cut.innerHTML = '<i class="cut-teal"></i><i class="cut-navy"></i><i class="cut-pink"></i>' +
+        const pic = window.mikuCut;
+        cut.innerHTML = '<i class="cut-teal"></i><i class="cut-navy"></i>' +
+          (pic ? '<i class="cut-pic"><img alt="" decoding="async"></i>' : '') +
+          '<i class="cut-pink"></i>' +
           '<div class="cut-text"><small>NEXT STAGE ✦</small><b></b></div><span class="cut-spark">✦</span>';
+        if (pic) cut.setAttribute('data-pic', pic.mode);
         document.body.appendChild(cut);
+      }
+      const img = cut.querySelector('.cut-pic img');
+      if (img) {
+        const src = root.getAttribute('data-theme') === 'dark' ? window.mikuCut.night : window.mikuCut.day;
+        if (img.getAttribute('src') !== src) img.setAttribute('src', src);
       }
       const text = label.length > 22 ? label.slice(0, 21) + '…' : label;
       const big = cut.querySelector('b');
@@ -554,6 +563,16 @@
       cut.className = 'is-in';
       t0 = performance.now();
     });
+    /* 页面空闲时先把转场图片下载好，第一次切页就能立刻显示 */
+    if (window.mikuCut) {
+      const warm = () => {
+        if (!stage()) return;
+        new Image().src = window.mikuCut.day;
+        if (window.mikuCut.night !== window.mikuCut.day) new Image().src = window.mikuCut.night;
+      };
+      const idle = () => (window.requestIdleCallback ? requestIdleCallback(warm, { timeout: 4000 }) : setTimeout(warm, 1500));
+      if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });
+    }
     const out = () => {
       if (!cut || !cut.classList.contains('is-in')) return;
       clearTimeout(timer);
