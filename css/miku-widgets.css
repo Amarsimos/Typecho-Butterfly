@@ -299,3 +299,82 @@
   color: var(--miku-muted);
   font-size: 13px;
 }
+
+/* ---------- 今日の一曲（includes/miku_today_song.php） ----------
+ * 一张小唱片 + 曲名；颜色跟演唱者（data-vc → --vc） */
+#aside-content .miku-today-song .miku-today-body {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+#aside-content .miku-today-song .miku-today-disc {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--card-bg, #fff) 0 4px, var(--vc, var(--miku-teal)) 4.5px 13px, transparent 13.5px),
+    repeating-radial-gradient(circle, #1d282d 0 2px, #2c3a40 2px 3px);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vc, var(--miku-teal)) 35%, transparent);
+  transition: transform var(--miku-dur-3, 0.5s) var(--miku-ease-out, ease);
+}
+
+#aside-content .miku-today-song:hover .miku-today-disc {
+  transform: rotate(120deg);
+}
+
+#aside-content .miku-today-song .miku-today-info {
+  min-width: 0;
+}
+
+#aside-content .miku-today-song .miku-today-title {
+  display: block;
+  color: var(--miku-ink-strong);
+  font-family: var(--miku-font-display);
+  font-size: 16px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+#aside-content .miku-today-song .miku-today-by {
+  display: block;
+  margin-top: 3px;
+  color: var(--miku-muted);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+#aside-content .miku-today-song .miku-today-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 2px dashed var(--miku-line-soft);
+  font-size: 13px;
+}
+
+#aside-content .miku-today-song .miku-today-post {
+  min-width: 0;
+  color: var(--miku-ink);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#aside-content .miku-today-song .miku-today-listen {
+  flex: none;
+  color: var(--miku-pink);
+  font-weight: 700;
+}
+
+#aside-content .miku-today-song a:hover {
+  color: var(--miku-teal-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #aside-content .miku-today-song .miku-today-disc { transition: none; }
+}

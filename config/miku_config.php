@@ -187,6 +187,12 @@ $mikuCard = new Typecho_Widget_Helper_Form_Element_Select(
 );
 $form->addInput($mikuCard->multiMode());
 
+$mikuTodaySong = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuTodaySong', $mikuSwitch, 'on', '今日の一曲',
+    '侧边栏卡片：从你文章里写过的 [song] 歌曲卡片中每天挑一首，点了去那篇文章。一首都没写过时不显示。'
+);
+$form->addInput($mikuTodaySong->multiMode());
+
 /* NEXT LIVE：侧边栏倒计时卡片（js/miku.js「NEXT LIVE」） */
 $mikuLive = new Typecho_Widget_Helper_Form_Element_Select(
     'mikuLive',

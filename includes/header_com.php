@@ -96,8 +96,8 @@ $mikuCssUrl = function ($url) {
   <?php else : ?>
   <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-pages.css?v1.2.0'); ?>" media="print" onload="this.media='all'">
   <?php endif; ?>
-  <?php if ($mikuCssLive || $mikuCssMusic) : ?>
-  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-widgets.css?v1.0.0'); ?>">
+  <?php if ($mikuCssLive || $mikuCssMusic || $this->options->mikuTodaySong !== 'off') : ?>
+  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-widgets.css?v1.1.0'); ?>">
   <?php endif; ?>
   <?php if ($mikuCssCut) : ?>
   <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-cut.css?v1.0.0'); ?>">

@@ -66,6 +66,7 @@ $showToc = ($isSingleSidebar && !$disableToc) ? getThemeFieldValue($this->cid, '
     <div><?php $this->options->AD() ?></div>
     </div>
      <?php endif; ?>
+    <?php $this->need('includes/miku_today_song.php'); /* miku: 今日の一曲 */ ?>
     <div class="sticky_layout">
 <!--微博热搜-->
     <?php if ($isSingleSidebar && $showToc !== 'off'): ?>
