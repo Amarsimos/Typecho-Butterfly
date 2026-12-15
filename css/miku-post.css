@@ -84,6 +84,45 @@
   display: none;
 }
 
+/* 每一项（日期、分类、字数…）是一个整体，不会从中间断开 */
+#post-info #post-meta .miku-meta-item {
+  white-space: nowrap;
+}
+
+/* 手机：一项一枚小胶囊，自动换行，不再用分隔符（原来整行一个胶囊，换行后会断成好几截） */
+@media (max-width: 768px) {
+  #post-info #post-meta > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 6px 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  #post-info #post-meta .post-meta-separator {
+    display: none;
+  }
+
+  #post-info #post-meta .miku-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px 11px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    background: rgba(0, 8, 33, 0.3);
+    line-height: 1.6;
+  }
+
+  /* 标题换行时两行别隔太开 */
+  #article-container.post-content :is(h2, h3) {
+    line-height: 1.45;
+  }
+}
+
 #post-info #post-meta a:hover {
   color: var(--miku-teal);
 }

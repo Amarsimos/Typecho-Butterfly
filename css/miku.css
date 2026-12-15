@@ -1321,6 +1321,18 @@ h6,
   background: var(--miku-btn);
 }
 
+/* 手机导航栏的搜索、菜单按钮：图标只有 21px，能点的范围放大到 40px */
+@media (max-width: 768px) {
+  #nav #search-button .site-page,
+  #nav #toggle-menu .site-page {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+
 /* ---------- 4b. 其他页面：在 css/miku-pages.css（手机侧滑菜单每页都用，留在这里）---------- */
 
 /* 手机侧滑菜单：头像和侧边栏作者卡一样，菜单项悬停是一枚胶囊 */

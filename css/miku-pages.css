@@ -458,6 +458,13 @@
   transition: background-color 0.2s, color 0.2s;
 }
 
+/* 看起来还是 22px 的小方块，能点的范围放大到 38px */
+.error404 #error-wrap .error-content .miku-error-close::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
 .error404 #error-wrap .error-content .miku-error-close:hover {
   background: var(--miku-pink);
   color: #fff;

@@ -76,12 +76,12 @@ $mikuCssUrl = function ($url) {
   <!--<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/justifiedGallery/dist/css/justifiedGallery.min.css">-->
   <link rel="stylesheet" href="<?php $this->options->themeUrl('index.css?v1.7.3'); ?>">
   <link rel="stylesheet" href="<?php $this->options->themeUrl('css/style.css?v1.8.2'); ?>">
-  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v3.30.0'); ?>">
+  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v3.31.0'); ?>">
   <?php /* miku: 文章页样式。文章和独立页面同步加载；其他页面异步加载，PJAX 切到文章时已经在缓存里 */ ?>
   <?php if ($this->is('single')) : ?>
-  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-post.css?v1.7.0'); ?>">
+  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-post.css?v1.8.0'); ?>">
   <?php else : ?>
-  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-post.css?v1.7.0'); ?>" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-post.css?v1.8.0'); ?>" media="print" onload="this.media='all'">
   <?php endif; ?>
   <?php
   /* miku: 按需加载的样式。独立页面、分类 / 标签列表、404 同步加载 miku-pages.css，首页和文章页异步加载（PJAX 切过去时已在缓存里）；
@@ -92,9 +92,9 @@ $mikuCssUrl = function ($url) {
   $mikuCssCut = $this->options->EnablePjax === 'on' && !in_array($this->options->mikuTransition, array('light', 'off'), true);
   ?>
   <?php if (!$this->is('index') && !$this->is('post')) : ?>
-  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-pages.css?v1.1.2'); ?>">
+  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-pages.css?v1.2.0'); ?>">
   <?php else : ?>
-  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-pages.css?v1.1.2'); ?>" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-pages.css?v1.2.0'); ?>" media="print" onload="this.media='all'">
   <?php endif; ?>
   <?php if ($mikuCssLive || $mikuCssMusic) : ?>
   <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-widgets.css?v1.0.0'); ?>">
