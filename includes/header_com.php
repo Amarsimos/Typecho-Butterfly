@@ -73,7 +73,7 @@ $mikuCssUrl = function ($url) {
   <script>
     (() => {
       if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
-      const sw = <?php echo json_encode(Miku_Pwa_Url('miku_sw=1'), JSON_UNESCAPED_SLASHES); ?>;
+      const sw = <?php echo json_encode(Miku_Pwa_Url('miku_sw=1'), JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP); ?>;
       <?php if (Miku_Pwa_On()) : ?>
       /* 等页面加载完再注册，不和首屏抢网络；外部资源迟迟不完时最多等 4 秒 */
       let done = false;
@@ -559,7 +559,7 @@ $mikuCssUrl = function ($url) {
     $mikuCardImg = htmlspecialchars(Miku_Card_Url($this), ENT_QUOTES, 'UTF-8');
     $mikuDesc = trim(preg_replace('/\[\/?(?:lyrics|song)[^\]]*\]/u', ' ', (string) $this->getArchiveDescription())); ?>
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="<?php echo $this->getArchiveUrl(); ?>" />
+  <meta property="og:url" content="<?php echo htmlspecialchars((string) $this->getArchiveUrl(), ENT_QUOTES, 'UTF-8'); ?>" />
   <meta name="twitter:title" property="og:title" itemprop="name" content="<?php echo htmlspecialchars((string) ($this->getArchiveTitle() ?? $this->options->title)); ?>" />
   <meta name="twitter:description" property="og:description" itemprop="description" content="<?php echo htmlspecialchars(preg_replace('/\s+/u', ' ', $mikuDesc)); ?>" />
   <meta property="og:site_name" content="<?php echo htmlspecialchars((string) $this->options->title); ?>" />
@@ -568,7 +568,7 @@ $mikuCssUrl = function ($url) {
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="<?php echo $mikuCardImg; ?>" />
-  <meta name="twitter:domain" content="<?php echo $this->options->siteDomain; ?>" />
+  <meta name="twitter:domain" content="<?php echo htmlspecialchars((string) $this->options->siteDomain, ENT_QUOTES, 'UTF-8'); ?>" />
   <?php endif; ?>
   <?php $this->options->CustomHead() ?>
   <?php if (is_array($this->options->beautifyBlock) && in_array('showNoAlertSearch', $this->options->beautifyBlock)) : ?>

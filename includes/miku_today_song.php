@@ -3,21 +3,36 @@
  * 一首都没有时不显示。后台开关「今日の一曲」（mikuTodaySong）。样式在 css/miku-widgets.css。 */
 if ($this->options->mikuTodaySong !== 'off' && function_exists('Miku_Song_Attrs')) :
     $mikuDb = Typecho_Db::get();
-    $mikuRows = $mikuDb->fetchAll($mikuDb->select('cid', 'title', 'slug', 'created', 'type', 'text')
-        ->from('table.contents')
-        ->where('type = ?', 'post')
-        ->where('status = ?', 'publish')
-        ->where('created <= ?', time())
-        ->where('password IS NULL OR password = ?', '')
-        ->where('text LIKE ?', '%[song %')
-        ->order('created', Typecho_Db::SORT_DESC)
-        ->limit(200));
-    $mikuSongs = array();
-    foreach ($mikuRows as $mikuRow) {
-        if (!preg_match_all('/\[song\s+([^\]]*)\]/iu', $mikuRow['text'], $mikuM)) continue;
-        foreach ($mikuM[1] as $mikuRaw) {
-            $mikuA = Miku_Song_Attrs($mikuRaw);
-            if (!empty($mikuA['title'])) $mikuSongs[] = array($mikuA, $mikuRow);
+    /* 候选歌曲列表缓存在 usr/cache/miku-card/：只有文章增删改、定时文章上线时（最新修改时间或篇数变了）才重新扫正文，
+     * 免得每个页面都把所有文章全文读一遍 */
+    $mikuStamp = $mikuDb->fetchRow($mikuDb->select(array('MAX(modified)' => 'm', 'COUNT(cid)' => 'n'))->from('table.contents')
+        ->where('type = ?', 'post')->where('status = ?', 'publish')->where('created <= ?', time()));
+    $mikuKey = md5(($mikuStamp ? $mikuStamp['m'] . '|' . $mikuStamp['n'] : '') . '|1');
+    $mikuCacheFile = rtrim(__TYPECHO_ROOT_DIR__, '/\\') . '/usr/cache/miku-card/today-song.json';
+    $mikuCached = is_file($mikuCacheFile) ? json_decode((string) @file_get_contents($mikuCacheFile), true) : null;
+    if (is_array($mikuCached) && isset($mikuCached['key'], $mikuCached['songs']) && $mikuCached['key'] === $mikuKey) {
+        $mikuSongs = $mikuCached['songs'];
+    } else {
+        $mikuRows = $mikuDb->fetchAll($mikuDb->select('cid', 'title', 'slug', 'created', 'type', 'text')
+            ->from('table.contents')
+            ->where('type = ?', 'post')
+            ->where('status = ?', 'publish')
+            ->where('created <= ?', time())
+            ->where('password IS NULL OR password = ?', '')
+            ->where('text LIKE ?', '%[song %')
+            ->order('created', Typecho_Db::SORT_DESC)
+            ->limit(200));
+        $mikuSongs = array();
+        foreach ($mikuRows as $mikuRow) {
+            if (!preg_match_all('/\[song\s+([^\]]*)\]/iu', $mikuRow['text'], $mikuM)) continue;
+            foreach ($mikuM[1] as $mikuRaw) {
+                $mikuA = Miku_Song_Attrs($mikuRaw);
+                if (!empty($mikuA['title'])) { $mikuR = $mikuRow; unset($mikuR['text']); $mikuSongs[] = array($mikuA, $mikuR); }
+            }
+        }
+        $mikuDir = dirname($mikuCacheFile);
+        if ((is_dir($mikuDir) || @mkdir($mikuDir, 0755, true)) && is_writable($mikuDir)) {
+            @file_put_contents($mikuCacheFile, json_encode(array('key' => $mikuKey, 'songs' => $mikuSongs), JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE), LOCK_EX);
         }
     }
     if ($mikuSongs) :

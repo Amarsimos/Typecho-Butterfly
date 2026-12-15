@@ -5,16 +5,19 @@
 $mikuSeries = trim((string) $this->fields->series);
 if ($mikuSeries !== '') :
     $mikuDb = Typecho_Db::get();
-    $mikuTracks = $mikuDb->fetchAll($mikuDb->select('table.contents.cid', 'table.contents.title', 'table.contents.slug', 'table.contents.created', 'table.contents.type')
+    // 名字在 PHP 里去空格后精确比较：MySQL 默认比较忽略大小写，SQLite 不忽略，两边结果要一致
+    $mikuTracks = array_values(array_filter($mikuDb->fetchAll($mikuDb->select('table.contents.cid', 'table.contents.title', 'table.contents.slug', 'table.contents.created', 'table.contents.type', 'table.fields.str_value')
         ->from('table.fields')
         ->join('table.contents', 'table.contents.cid = table.fields.cid')
         ->where('table.fields.name = ?', 'series')
-        ->where('table.fields.str_value = ?', $mikuSeries)
         ->where('table.contents.type = ?', 'post')
         ->where('table.contents.status = ?', 'publish')
+        ->where('table.contents.created <= ?', time()) // 定时发布、还没到时间的不算
         ->where('table.contents.password IS NULL OR table.contents.password = ?', '')
-        ->order('table.contents.created', Typecho_Db::SORT_ASC)
-        ->limit(99));
+        ->order('table.contents.created', Typecho_Db::SORT_ASC)), function ($t) use ($mikuSeries) {
+        return trim((string) $t['str_value']) === $mikuSeries;
+    }));
+    $mikuTracks = array_slice($mikuTracks, 0, 99);
     $mikuTotal = count($mikuTracks);
     $mikuIndex = 0;
     foreach ($mikuTracks as $mikuI => $mikuTrack) {

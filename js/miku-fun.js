@@ -45,7 +45,7 @@
   /* Typing 39 or "miku" anywhere outside a text field shows a small thank-you. */
   let typed = '';
   document.addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1 || eggsOff()) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || !e.key || e.key.length !== 1 || eggsOff()) return;
     const t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     typed = (typed + e.key.toLowerCase()).slice(-4);
@@ -148,7 +148,10 @@
 
   /* ---------- 挥应援棒（includes/miku_cheer.php；后端 functions.php Miku_Cheer_Handle）----------
    * 点一下：应援棒挥两下、迸出几颗 ✦，计数加一。同一篇今天点过就显示「今天已应援」（本地记一份，服务器也会去重）。 */
-  const today = () => new Date().toISOString().slice(0, 10);
+  const today = () => { // local date, like the server's date('Ymd'); toISOString() would be UTC
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  };
   const cheerKey = (cid) => 'miku_cheer_' + cid;
   const markCheer = () => document.querySelectorAll('.miku-cheer').forEach((box) => {
     let done = false;

@@ -11,7 +11,7 @@ if ($mikuLiveMode !== 'off') {
         $mikuLiveConf['url'] = trim((string) $this->options->mikuLiveUrl);
     }
     if ($mikuLiveMode === 'birthday' || ($mikuLiveConf['name'] !== '' && $mikuLiveConf['date'] !== '')) {
-        echo '<script>window.mikuLive = ' . json_encode($mikuLiveConf, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . ';</script>' . "\n";
+        echo '<script>window.mikuLive = ' . json_encode($mikuLiveConf, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE) . ';</script>' . "\n";
     }
 }
 ?>
@@ -26,7 +26,7 @@ if ($mikuCutMode !== 'off') {
         $mikuCutNight = trim((string) $this->options->mikuHeroNight) !== '' ? trim((string) $this->options->mikuHeroNight) : $mikuCutDay;
     }
     if ($mikuCutDay !== '') {
-        echo '<script>window.mikuCut = ' . json_encode(array('day' => $mikuCutDay, 'night' => $mikuCutNight, 'mode' => $mikuCutMode), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . ';</script>' . "\n";
+        echo '<script>window.mikuCut = ' . json_encode(array('day' => $mikuCutDay, 'night' => $mikuCutNight, 'mode' => $mikuCutMode), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE) . ';</script>' . "\n";
     }
 }
 ?>
@@ -45,7 +45,7 @@ if ($this->options->EnablePjax === 'on') {
     if ($mikuTr === 'stage') $mikuJs('miku-cut.js?v1.0.0');
     if ($mikuTr === 'wipe') $mikuJs('miku-wipe.js?v1.0.0');
 }
-$mikuJs('miku-fun.js?v1.3.0');
+$mikuJs('miku-fun.js?v1.3.1');
 ?>
 <?php
 /* miku: NOW PLAYING 音乐卡片（config/miku_config.php「NOW PLAYING」；js/miku-music.js 负责画卡片和播放器） */
@@ -69,9 +69,9 @@ if ($mikuMusicMode === 'meting' || $mikuMusicMode === 'custom') {
     // 没填歌单 ID、或手写列表一首也没有时不出卡片
     $mikuMusicReady = $mikuMusicMode === 'meting' ? $mikuMusicConf['id'] !== '' : count($mikuMusicConf['list']) > 0;
     if ($mikuMusicReady)
-    echo '<script>window.mikuMusic = ' . json_encode($mikuMusicConf, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . ';</script>' . "\n";
+    echo '<script>window.mikuMusic = ' . json_encode($mikuMusicConf, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE) . ';</script>' . "\n";
     if ($mikuMusicReady) {
-    echo '<script src="'; $this->options->themeUrl('js/miku-music.js?v1.0.1'); echo '" defer></script>' . "\n";
+    echo '<script src="'; $this->options->themeUrl('js/miku-music.js?v1.0.2'); echo '" defer></script>' . "\n";
     }
 }
 ?>

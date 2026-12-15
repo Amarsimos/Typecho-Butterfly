@@ -861,7 +861,7 @@ function themeConfig($form)
         ),
         'on',
         'Mermaid 图表缩放与拖拽',
-        '介绍：支持鼠标滚轮缩放、按住拖拽平移以及双击复位'
+        '介绍：按住 Ctrl（Mac 为 ⌘）滚轮或触控板双指缩放、按住拖拽平移以及双击复位；不按 Ctrl 时滚轮照常滚动页面'
     );
     $form->addInput($MermaidZoomPan->multiMode());
 
@@ -1335,6 +1335,7 @@ function themeInit($archive)
     if (function_exists('Miku_Cheer_Handle')) Miku_Cheer_Handle($archive); // miku: 挥应援棒
     if (function_exists('Miku_Card_Handle')) Miku_Card_Handle($archive); // miku: 分享卡片
     if (function_exists('Miku_Pwa_Handle')) Miku_Pwa_Handle($archive); // miku: 装到桌面 / 离线页
+    if (function_exists('Miku_Private_Nocache')) Miku_Private_Nocache($archive); // miku: 私人页面不进缓存
 
     // 初始化数据库中必要列
     $db = Typecho_Db::get();

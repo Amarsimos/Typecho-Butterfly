@@ -139,6 +139,8 @@ $mermaidScriptUrl = 'https://' . $mermaidCdnHost . '/npm/mermaid@11/dist/mermaid
       let startVb = [...vb];
 
       svg.addEventListener('wheel', (e) => {
+        // 只有按住 Ctrl / ⌘（触控板双指缩放也会带 ctrlKey）才缩放，否则让滚轮照常滚动页面
+        if (!e.ctrlKey && !e.metaKey) return;
         e.preventDefault();
         const rect = svg.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
@@ -260,7 +262,7 @@ $mermaidScriptUrl = 'https://' . $mermaidCdnHost . '/npm/mermaid@11/dist/mermaid
           : { theme };
         mermaid.initialize(Object.assign({
           startOnLoad: false,
-          securityLevel: 'loose'
+          securityLevel: 'strict'
         }, themeConfig));
         for (const node of nodes) {
           const code = node.dataset.mermaidCode;

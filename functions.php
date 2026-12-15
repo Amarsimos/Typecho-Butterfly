@@ -414,7 +414,8 @@ function GetRandomThumbnailPost($widget)
     if (isset($widget->cid)) {
         $img = getThemeFieldValue($widget->cid, 'thumb', '');
     }
-    echo $img;
+    // 输出在 style="background-image: url(...)" 里：去掉能跳出 url() 或属性的字符，再转义
+    echo htmlspecialchars(str_replace(array('"', "'", '(', ')', '\\', '<', '>', "\r", "\n"), '', (string) $img), ENT_QUOTES, 'UTF-8');
 }
 
 // 添加缓存辅助函数
@@ -1372,8 +1373,9 @@ function Miku_Cheer_Handle($archive)
         }
         $seen = $row['day'] === $today && $row['seen'] !== '' ? explode(',', $row['seen']) : array();
         if (in_array($hash, $seen, true)) $out(200, array('ok' => true, 'total' => (int) $row['total'], 'already' => true));
+        // 访客 IP 来自 X-Forwarded-For，可以伪造：每篇每天最多记 300 次，挡住脚本无限刷数和反复写库
+        if (count($seen) >= 300) $out(200, array('ok' => true, 'total' => (int) $row['total'], 'already' => true));
         $seen[] = $hash;
-        if (count($seen) > 2000) $seen = array_slice($seen, -2000);
         $db->query($db->update($table)->expression('total', 'total + 1')->rows(array('day' => $today, 'seen' => implode(',', $seen)))->where('cid = ?', $cid));
         $out(200, array('ok' => true, 'total' => Miku_Cheer_Count($cid), 'already' => false));
     } catch (Exception $e) {
@@ -1592,6 +1594,20 @@ function Miku_Pwa_Send($type, $body, $cache)
     exit;
 }
 
+/* 在 themeInit 里调用：登录后的页面、带评论者记忆信息（预填的姓名邮箱）或解锁过加密文章的页面，
+ * 不让浏览器和离线脚本存下来，免得在公用电脑上退出后还能离线看到 */
+function Miku_Private_Nocache($archive)
+{
+    $private = false;
+    try { $private = $archive->widget('Widget_User')->hasLogin(); } catch (Exception $e) { }
+    if (!$private) {
+        foreach (array_keys($_COOKIE) as $k) {
+            if (strpos($k, '__typecho_remember_') !== false || strpos($k, 'protectPassword_') !== false) { $private = true; break; }
+        }
+    }
+    if ($private && !headers_sent()) header('Cache-Control: private, no-store');
+}
+
 /* 在 themeInit 里调用 */
 function Miku_Pwa_Handle($archive)
 {
@@ -1605,7 +1621,13 @@ function Miku_Pwa_Handle($archive)
                 'no-cache');
         }
         $js = (string) @file_get_contents(__DIR__ . '/js/miku-sw.js');
-        $js = str_replace(array('__VER__', '__OFFLINE__'), array(MIKU_PWA_VER . '-' . substr(md5($js), 0, 6), Miku_Pwa_Url('miku_offline=' . MIKU_PWA_VER)), $js);
+        $jsStr = function ($v) { return json_encode((string) $v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); };
+        $adminPath = (string) parse_url((string) $o->adminUrl, PHP_URL_PATH);
+        $js = str_replace(array("'__VER__'", "'__OFFLINE__'", "'__ADMIN__'"), array(
+            $jsStr(MIKU_PWA_VER . '-' . substr(md5($js), 0, 6)),
+            $jsStr(Miku_Pwa_Url('miku_offline=' . MIKU_PWA_VER)),
+            $jsStr($adminPath !== '' ? $adminPath : '/admin/'),
+        ), $js);
         Miku_Pwa_Send('application/javascript; charset=utf-8', $js, 'no-cache');
     }
     if (!Miku_Pwa_On()) return;

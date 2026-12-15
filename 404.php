@@ -163,7 +163,7 @@ var pjax = new Pjax({
     scrollRestoration: !1});
 document.addEventListener("pjax:send", (function() {
 resetPjaxUiState();
-if (window.removeEventListener("scroll", window.tocScrollFn), window.removeEventListener("scroll", scrollCollect), "object" == typeof preloader && preloader.initLoading(), window.aplayers)
+if (window.removeEventListener("scroll", window.tocScrollFn), window.removeEventListener("scroll", window.scrollCollect), "object" == typeof preloader && preloader.initLoading(), window.aplayers)
 for (let e = 0; e < window.aplayers.length; e++) window.aplayers[e].options.fixed || window.aplayers[e].destroy();"object" == typeof typed && typed.destroy();
 const e = document.body.classList;
 e.contains("read-mode") && e.remove("read-mode")
@@ -210,5 +210,6 @@ document.addEventListener("pjax:error", e => {
 </script>
 <?php endif?>
  <!--pjax end-->
+<?php $this->need('includes/miku_stage.php'); ?>
 </body>
 </html>

@@ -25,7 +25,7 @@
   });
 
   const songs = () => {
-    if (conf.mode === 'custom') return Promise.resolve(conf.list || []);
+    if (conf.mode === 'custom') return Promise.resolve((conf.list || []).map((s) => Object.assign({}, s, { name: plain(s.name), artist: plain(s.artist) })));
     if (!conf.id) return Promise.resolve([]);
     const url = (conf.api || METING_API)
       .replace(':server', encodeURIComponent(conf.server))
@@ -33,13 +33,20 @@
       .replace(':id', encodeURIComponent(conf.id))
       .replace(':r', String(Math.random()));
     return fetch(url).then((r) => r.json()).then((list) => (Array.isArray(list) ? list : []).map((s) => ({
-      name: s.name || s.title || '',
-      artist: s.artist || s.author || '',
+      name: plain(s.name || s.title || ''),
+      artist: plain(s.artist || s.author || ''),
       url: s.url,
       cover: s.cover || s.pic || '',
       lrc: s.lrc || ''
     })));
   };
+
+  /* APlayer writes the song name and artist with innerHTML: they come from a third-party API (or the admin's list),
+   * so swap the characters that could form markup for their full-width look-alikes. Not HTML-escaped, because the
+   * playlist template escapes again and would show the entities. */
+  function plain(t) {
+    return String(t == null ? '' : t).replace(/[<>&]/g, (c) => ({ '<': '＜', '>': '＞', '&': '＆' })[c]);
+  }
 
   const card = document.createElement('div');
   card.className = 'card-widget miku-now-playing';
