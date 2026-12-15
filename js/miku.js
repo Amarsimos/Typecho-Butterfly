@@ -7,93 +7,6 @@
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* Theme colours for Mermaid and Chart.js, read from the CSS tokens so day and
-   * night follow css/miku.css. includes/mermaid.php and includes/chartjs.php call these. */
-  const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  const PALETTE = ['--vc-miku', '--vc-luka', '--vc-rin', '--vc-kaito', '--vc-meiko', '--vc-len'];
-  const alpha = (hex, a) => {
-    const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex);
-    return m ? 'rgba(' + parseInt(m[1], 16) + ', ' + parseInt(m[2], 16) + ', ' + parseInt(m[3], 16) + ', ' + a + ')' : hex;
-  };
-
-  window.mikuMermaidTheme = (isDark) => ({
-    theme: 'base',
-    themeVariables: Object.assign({
-      darkMode: isDark,
-      fontFamily: token('--miku-font-body'),
-      fontSize: '15px',
-      primaryTextColor: token('--miku-ink-strong'),
-      textColor: token('--miku-ink-strong'),
-      lineColor: token('--miku-teal-ink'),
-      primaryBorderColor: token('--miku-teal'),
-      secondaryBorderColor: token('--miku-pink'),
-      tertiaryBorderColor: '#e0b54a',
-      noteBorderColor: '#e0b54a'
-    }, isDark ? {
-      background: '#0c1730',
-      mainBkg: '#10294a',
-      primaryColor: '#10294a',
-      secondaryColor: '#3a1634',
-      tertiaryColor: '#2c2914',
-      noteBkgColor: '#2c2914',
-      noteTextColor: '#fdfdfd',
-      edgeLabelBackground: '#0c1730',
-      clusterBkg: '#0a1a33',
-      clusterBorder: token('--miku-teal')
-    } : {
-      background: '#ffffff',
-      mainBkg: '#e6f8f6',
-      primaryColor: '#e6f8f6',
-      secondaryColor: '#ffe4f1',
-      tertiaryColor: '#fff4d6',
-      noteBkgColor: '#fff4d6',
-      noteTextColor: '#1d282d',
-      edgeLabelBackground: '#ffffff',
-      clusterBkg: '#f6fcfc',
-      clusterBorder: token('--miku-teal')
-    })
-  });
-
-  /* Chart.js: datasets that set no colour get the VOCALOID palette. */
-  window.mikuChartTheme = (Chart, isDark) => {
-    window.__mikuChartPalette = PALETTE.map(token);
-    window.__mikuChartSurface = token('--miku-surface');
-    Chart.defaults.color = token('--miku-ink');
-    Chart.defaults.borderColor = isDark ? 'rgba(47, 227, 216, 0.16)' : 'rgba(11, 127, 121, 0.14)';
-    Chart.defaults.font.family = token('--miku-font-body');
-    if (Chart.defaults.plugins && Chart.defaults.plugins.tooltip) {
-      Object.assign(Chart.defaults.plugins.tooltip, {
-        backgroundColor: isDark ? 'rgba(0, 8, 33, 0.92)' : 'rgba(29, 40, 45, 0.92)',
-        borderColor: token('--miku-teal'),
-        borderWidth: 1,
-        cornerRadius: 10,
-        padding: 10
-      });
-    }
-    if (Chart.__mikuPalette) return;
-    Chart.__mikuPalette = true;
-    Chart.register({
-      id: 'mikuPalette',
-      beforeUpdate(chart) {
-        const palette = window.__mikuChartPalette || [];
-        if (!palette.length) return;
-        const type = chart.config.type;
-        chart.data.datasets.forEach((ds, i) => {
-          const perPoint = ['pie', 'doughnut', 'polarArea'].indexOf(ds.type || type) !== -1;
-          const c = palette[i % palette.length];
-          if (ds.backgroundColor == null) {
-            ds.backgroundColor = perPoint
-              ? (ds.data || []).map((_, j) => palette[j % palette.length])
-              : alpha(c, (ds.type || type) === 'line' ? 0.18 : 0.72);
-          }
-          if (ds.borderColor == null) ds.borderColor = perPoint ? window.__mikuChartSurface : c;
-          if (ds.pointBackgroundColor == null && (ds.type || type) === 'line') ds.pointBackgroundColor = c;
-          if (ds.borderRadius == null && (ds.type || type) === 'bar') ds.borderRadius = 6;
-        });
-      }
-    });
-  };
-
   const readSetting = (key, fallback) => {
     try {
       const value = localStorage.getItem(key);
@@ -102,6 +15,7 @@
       return fallback;
     }
   };
+  const flagOff = (flag) => (document.documentElement.getAttribute('data-miku-off') || '').split(' ').includes(flag);
 
   /* Reading progress bar and hero fade-out, one rAF-throttled scroll handler. */
   const progressBar = document.getElementById('miku-stage-progress');
@@ -154,7 +68,6 @@
       setTimeout(() => spark.remove(), 560);
     }
   });
-  const eggsOff = () => (document.documentElement.getAttribute('data-miku-off') || '').split(' ').indexOf('egg') !== -1;
 
   /* Tags take a VOCALOID character colour. Names that mention a character get
    * that character; any other tag gets a stable colour from a hash of its name,
@@ -187,26 +100,20 @@
     });
   };
 
-  /* Miku days: 3/9 and her birthday 8/31 put a badge on the home hero.
-   * localStorage miku_day=39|birthday previews it on other days. */
-  const mikuDay = () => {
-    const d = new Date();
-    const forced = readSetting('miku_day', '');
-    if (forced === '39' || (d.getMonth() === 2 && d.getDate() === 9)) return ['3.9', 'ミクの日 · Thank you!'];
-    if (forced === 'birthday' || (d.getMonth() === 7 && d.getDate() === 31)) return ['8.31', 'HAPPY BIRTHDAY MIKU'];
-    return null;
+  let toastTimer = 0;
+  const showToast = (text) => {
+    document.querySelectorAll('.miku-toast').forEach((n) => n.remove());
+    clearTimeout(toastTimer);
+    const toast = document.createElement('div');
+    toast.className = 'miku-toast';
+    toast.setAttribute('role', 'status');
+    toast.textContent = text;
+    document.body.appendChild(toast);
+    toastTimer = setTimeout(() => toast.remove(), 3300);
   };
-  const badgeHero = () => {
-    const info = document.querySelector('#page-header.full_page #site-info');
-    const day = mikuDay();
-    if (!info || !day || eggsOff() || info.querySelector('.miku-day-badge')) return;
-    const badge = document.createElement('div');
-    badge.className = 'miku-day-badge';
-    const b = document.createElement('b');
-    b.textContent = day[0];
-    badge.append(b, day[1]);
-    info.prepend(badge);
-  };
+
+  /* Shared with the on-demand modules (miku-fun, miku-oshi, miku-cut, …). */
+  window.miku = { reduceMotion, readSetting, flagOff, vcFor, showToast };
 
   /* Seasonal skin: the head script sets <html data-season>; add the falling layer and a hero badge. */
   if (!document.getElementById('miku-season')) {
@@ -227,203 +134,9 @@
     info.prepend(badge);
   };
 
-  const onPage = () => { paintTags(); badgeHero(); seasonHero(); };
+  const onPage = () => { paintTags(); seasonHero(); };
   onPage();
   document.addEventListener('pjax:complete', onPage);
-
-  /* NEXT LIVE: a ticket in the sidebar counting down to Miku's birthday (8/31) or a custom show.
-   * The card node is built once and moved into each new sidebar after a PJAX switch. */
-  const live = window.mikuLive;
-  if (live) {
-    const DAY = 864e5;
-    const parse = (str) => {
-      const m = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/.exec(str || '');
-      return m ? new Date(+m[1], m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)) : null;
-    };
-    const target = () => {
-      if (live.mode !== 'birthday') return parse(live.date);
-      const now = new Date();
-      const y = now.getFullYear();
-      const t = new Date(y, 7, 31);
-      return now - t >= DAY ? new Date(y + 1, 7, 31) : t;
-    };
-    const name = live.mode === 'birthday' ? '初音ミク HAPPY BIRTHDAY' : live.name;
-    const card = document.createElement('div');
-    card.className = 'card-widget miku-live';
-    card.innerHTML = '<div class="item-headline"><i class="fas fa-ticket-alt"></i><span>下一场</span></div>' +
-      '<div class="miku-live-name"></div><div class="miku-live-date"></div><div class="miku-live-count" aria-live="off"></div>';
-    const nameEl = card.querySelector('.miku-live-name');
-    if (live.url && /^(https?:\/\/|\/)/i.test(live.url)) {
-      const a = document.createElement('a');
-      a.href = live.url;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.textContent = name;
-      nameEl.appendChild(a);
-    } else {
-      nameEl.textContent = name;
-    }
-    const pad = (n) => String(n).padStart(2, '0');
-    const render = () => {
-      const t = target();
-      if (!t || isNaN(t)) { card.hidden = true; return; }
-      const diff = t - Date.now();
-      card.hidden = diff < -7 * DAY;
-      card.querySelector('.miku-live-date').textContent = t.getFullYear() + '.' + pad(t.getMonth() + 1) + '.' + pad(t.getDate()) + ' ' +
-        ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][t.getDay()] + (t.getHours() || t.getMinutes() ? ' ' + pad(t.getHours()) + ':' + pad(t.getMinutes()) : '');
-      const box = card.querySelector('.miku-live-count');
-      card.classList.toggle('is-on', diff <= 0 && diff > -DAY);
-      if (diff <= 0) {
-        box.innerHTML = '<p class="miku-live-on">' + (diff > -DAY ? 'NOW ON STAGE ✦' : 'THANK YOU ✦') + '</p>';
-        return;
-      }
-      const s = Math.floor(diff / 1000);
-      const cells = [[Math.floor(s / 86400), 'DAYS'], [Math.floor(s / 3600) % 24, 'HRS'], [Math.floor(s / 60) % 60, 'MIN'], [s % 60, 'SEC']];
-      box.innerHTML = cells.map(([v, l], i) => '<span><b>' + (i ? pad(v) : v) + '</b><small>' + l + '</small></span>').join('');
-    };
-    const place = () => {
-      const anchor = document.querySelector('#aside-content .card-info');
-      if (anchor) anchor.after(card);
-    };
-    render();
-    place();
-    document.addEventListener('pjax:complete', place);
-    setInterval(() => { if (!document.hidden && card.isConnected && !card.hidden) render(); }, 1000);
-  }
-
-  /* 39: when the back-to-top percentage reads exactly 39, the button says thanks. */
-  const goUp = document.getElementById('go-up');
-  const percent = goUp && goUp.querySelector('.scroll-percent');
-  if (percent) {
-    new MutationObserver(() => {
-      goUp.classList.toggle('is-39', !eggsOff() && goUp.classList.contains('show-percent') && percent.textContent.trim() === '39');
-    }).observe(percent, { childList: true, characterData: true, subtree: true });
-  }
-
-  /* Typing 39 or "miku" anywhere outside a text field shows a small thank-you. */
-  let typed = '';
-  let toastTimer = 0;
-  const showToast = (text) => {
-    document.querySelectorAll('.miku-toast').forEach((n) => n.remove());
-    clearTimeout(toastTimer);
-    const toast = document.createElement('div');
-    toast.className = 'miku-toast';
-    toast.setAttribute('role', 'status');
-    toast.textContent = text;
-    document.body.appendChild(toast);
-    toastTimer = setTimeout(() => toast.remove(), 3300);
-  };
-  document.addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1 || eggsOff()) return;
-    const t = e.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    typed = (typed + e.key.toLowerCase()).slice(-4);
-    if (!/39$|miku$/.test(typed)) return;
-    typed = '';
-    showToast('サンキュー！ 读到这里，谢谢你 ✦');
-  });
-
-  /* Penlight colour: the visitor picks a VOCALOID and the site's main colour follows.
-   * The head script in includes/header_com.php applies the saved choice before first paint. */
-  const OSHI = [
-    ['miku', '初音ミク', '#39c5bb'], ['rin', '鏡音リン', '#ffcc11'], ['len', '鏡音レン', '#ffee11'],
-    ['luka', '巡音ルカ', '#ffbbcc'], ['kaito', 'KAITO', '#3366cc'], ['meiko', 'MEIKO', '#dd4444']
-  ];
-  const oshiOff = () => (document.documentElement.getAttribute('data-miku-off') || '').split(' ').includes('oshi');
-  /* The menu (#rightside-config-hide) is swapped by PJAX, so the button is re-added after every
-   * page switch; the panel lives on <body>, which PJAX keeps. */
-  if (!oshiOff()) {
-    const panel = document.createElement('div');
-    panel.className = 'miku-oshi-panel';
-    panel.hidden = true;
-    panel.setAttribute('role', 'group');
-    panel.setAttribute('aria-label', '应援色');
-    panel.innerHTML = '<h4>PENLIGHT<small>应援色</small></h4><ul>' + OSHI.map(([k, name, c]) =>
-      '<li><button type="button" data-oshi="' + k + '" style="--c:' + c + '"><i></i>' + name + '</button></li>').join('') + '</ul>';
-    document.body.appendChild(panel);
-
-    const button = () => document.getElementById('miku-oshi-btn');
-    const current = () => document.documentElement.getAttribute('data-oshi') || 'miku';
-    const mark = () => panel.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.oshi === current())));
-    const close = () => {
-      panel.hidden = true;
-      if (button()) button().setAttribute('aria-expanded', 'false');
-    };
-    const open = (btn) => {
-      mark();
-      panel.hidden = false;
-      const r = btn.getBoundingClientRect();
-      panel.style.left = Math.max(8, r.left - panel.offsetWidth - 10) + 'px';
-      panel.style.top = Math.max(8, Math.min(window.innerHeight - panel.offsetHeight - 8, r.bottom - panel.offsetHeight)) + 'px';
-      btn.setAttribute('aria-expanded', 'true');
-      (panel.querySelector('[aria-pressed="true"]') || panel.querySelector('button')).focus();
-    };
-    const mount = () => {
-      const hide = document.getElementById('rightside-config-hide');
-      if (!hide || button()) return;
-      const btn = document.createElement('button');
-      btn.id = 'miku-oshi-btn';
-      btn.type = 'button';
-      btn.title = '应援色';
-      btn.setAttribute('aria-haspopup', 'true');
-      btn.setAttribute('aria-expanded', 'false');
-      btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect class="glow" x="5.5" y="0.5" width="5" height="10" rx="2.5"/><rect x="6" y="10" width="4" height="5.5" rx="1" fill="currentColor"/></svg>';
-      btn.addEventListener('click', (e) => { e.stopPropagation(); panel.hidden ? open(btn) : close(); });
-      hide.insertBefore(btn, document.getElementById('darkmode'));
-    };
-    mount();
-    document.addEventListener('pjax:complete', mount);
-
-    panel.addEventListener('click', (e) => {
-      const b = e.target.closest('button[data-oshi]');
-      if (!b) return;
-      const k = b.dataset.oshi;
-      if (k === 'miku') document.documentElement.removeAttribute('data-oshi');
-      else document.documentElement.setAttribute('data-oshi', k);
-      try { k === 'miku' ? localStorage.removeItem('miku_oshi') : localStorage.setItem('miku_oshi', k); } catch (err) { /* private mode */ }
-      mark();
-      showToast('应援色：' + b.textContent + ' ✦');
-    });
-    document.addEventListener('click', (e) => { if (!panel.hidden && !panel.contains(e.target)) close(); });
-    document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape' || panel.hidden) return;
-      close();
-      if (button()) button().focus();
-    });
-    window.addEventListener('resize', close, { passive: true });
-    document.addEventListener('pjax:send', close);
-  }
-
-  /* ---------- 切页转场：三色彩条（后台「切页转场」选「三色彩条」时）----------
-   * PJAX 切页时，三条斜色带（黄、粉、主色）从左扫进来盖住旧页面，新页面到了再从右边扫出去。
-   * 主色那条跟着应援色走。系统开了「减少动态效果」时不播放；后台可关。 */
-  {
-    const wipeOff = () => document.documentElement.getAttribute('data-miku-transition') !== 'wipe';
-    let wipe = null;
-    let timer = 0;
-    document.addEventListener('pjax:send', () => {
-      if (wipeOff() || reduceMotion.matches) return;
-      if (!wipe) {
-        wipe = document.createElement('div');
-        wipe.id = 'miku-wipe';
-        wipe.setAttribute('aria-hidden', 'true');
-        wipe.innerHTML = '<i></i><i></i><i></i>';
-        document.body.appendChild(wipe);
-        void wipe.offsetWidth; /* commit the start position so the first sweep animates */
-      }
-      clearTimeout(timer);
-      wipe.className = 'is-in';
-    });
-    const out = () => {
-      if (!wipe || !wipe.classList.contains('is-in')) return;
-      wipe.className = 'is-in is-out';
-      timer = setTimeout(() => { wipe.className = ''; }, 700);
-    };
-    document.addEventListener('pjax:complete', out);
-    document.addEventListener('pjax:error', out);
-  }
-
-  const flagOff = (flag) => (document.documentElement.getAttribute('data-miku-off') || '').split(' ').includes(flag);
 
   /* ---------- 切页转场：轻量（默认）----------
    * 切页时旧内容 0.15 秒淡出，新内容淡入上浮（css/miku.css「轻量动效」）。只加减 <html> 上的两个 class。 */
@@ -505,90 +218,4 @@
       vt.finished.finally(() => root.classList.remove('miku-themefx'));
     }, true);
   }
-
-  /* ---------- 切页转场：舞台切换（默认）----------
-   * 点链接切页时，葱绿网点斜片从左、夜空蓝锯齿斜片从右砸进来，粉条斜划，中间甩出要去的页面名；
-   * 新页面到了，两块斜片沿对角线往左上、右下飞走。css/miku.css「舞台切换」。
-   * 砸进来那 0.38 秒一定播完，所以页面很快时也会等到它结束再碎开。 */
-  {
-    const root = document.documentElement;
-    const stage = () => root.getAttribute('data-miku-transition') === 'stage' && !reduceMotion.matches;
-    let cut = null;
-    let label = '';
-    let labelAt = 0;
-    let t0 = 0;
-    let timer = 0;
-    const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
-    document.addEventListener('click', (e) => {
-      const a = e.target.closest && e.target.closest('a[href]');
-      if (!a) return;
-      const card = a.closest('.recent-post-item');
-      const title = card && card.querySelector('.article-title');
-      label = clean(title ? title.textContent : (a.getAttribute('title') || a.textContent));
-      labelAt = performance.now();
-    }, true);
-    document.addEventListener('pjax:send', () => {
-      if (performance.now() - labelAt > 1000) label = ''; /* back / forward buttons: no click to name the page */
-      if (!stage()) { label = ''; return; }
-      if (!cut) {
-        cut = document.createElement('div');
-        cut.id = 'miku-cut';
-        cut.setAttribute('aria-hidden', 'true');
-        const pic = window.mikuCut;
-        cut.innerHTML = '<i class="cut-teal"></i><i class="cut-navy"></i>' +
-          (pic ? '<i class="cut-pic"><img alt="" decoding="async"></i>' : '') +
-          '<i class="cut-pink"></i>' +
-          '<div class="cut-text"><small>NEXT STAGE ✦</small><b></b></div><span class="cut-spark">✦</span>';
-        if (pic) cut.setAttribute('data-pic', pic.mode);
-        document.body.appendChild(cut);
-      }
-      const img = cut.querySelector('.cut-pic img');
-      if (img) {
-        const src = root.getAttribute('data-theme') === 'dark' ? window.mikuCut.night : window.mikuCut.day;
-        if (img.getAttribute('src') !== src) img.setAttribute('src', src);
-      }
-      const text = label.length > 22 ? label.slice(0, 21) + '…' : label;
-      const big = cut.querySelector('b');
-      big.style.fontSize = '';
-      big.textContent = text || 'NOW LOADING';
-      /* shrink long names to fit: the box is laid out even while hidden */
-      const room = window.innerWidth * 0.86;
-      if (big.scrollWidth > room) {
-        big.style.fontSize = Math.max(20, parseFloat(getComputedStyle(big).fontSize) * room / big.scrollWidth) + 'px';
-      }
-      label = '';
-      clearTimeout(timer);
-      cut.className = '';
-      void cut.offsetWidth; /* restart the slam-in */
-      cut.className = 'is-in';
-      t0 = performance.now();
-    });
-    /* 页面空闲时先把转场图片下载好，第一次切页就能立刻显示 */
-    if (window.mikuCut) {
-      const warm = () => {
-        if (!stage()) return;
-        new Image().src = window.mikuCut.day;
-        if (window.mikuCut.night !== window.mikuCut.day) new Image().src = window.mikuCut.night;
-      };
-      const idle = () => (window.requestIdleCallback ? requestIdleCallback(warm, { timeout: 4000 }) : setTimeout(warm, 1500));
-      if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });
-    }
-    const out = () => {
-      if (!cut || !cut.classList.contains('is-in')) return;
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        cut.className = 'is-out';
-        root.classList.remove('miku-entering');
-        void root.offsetWidth;
-        root.classList.add('miku-entering');
-        timer = setTimeout(() => {
-          cut.className = '';
-          root.classList.remove('miku-entering');
-        }, 900);
-      }, Math.max(0, 380 - (performance.now() - t0)));
-    };
-    document.addEventListener('pjax:complete', out);
-    document.addEventListener('pjax:error', out);
-  }
-
 })();
