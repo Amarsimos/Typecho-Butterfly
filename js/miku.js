@@ -220,6 +220,23 @@
     document.addEventListener('pjax:complete', () => requestAnimationFrame(scan));
   }
 
+  /* ---------- 按时间切日夜（后台「跟随系统且按时间自动深色」）----------
+   * 页面开着时每分钟看一次：到了深色时段（或系统变成深色）就平滑切到夜间并提示开演；
+   * 访客手动切换过（js/main.js 记 2 天）就不动。 */
+  if (window.mikuAutoTheme) {
+    const check = (quiet) => {
+      if (document.hidden || window.saveToLocal.get('theme') !== undefined) return;
+      const dark = window.mikuAutoTheme();
+      if (dark === (document.documentElement.getAttribute('data-theme') === 'dark')) return;
+      const go = () => (dark ? window.activateDarkMode() : window.activateLightMode());
+      if (reduceMotion.matches) go(); else colorFade(go);
+      if (!quiet) showToast(dark ? '夜のライブ、開演 ✦' : '昼の企画展、開場 ✦');
+    };
+    setInterval(() => check(false), 60000);
+    document.addEventListener('visibilitychange', () => check(false));
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => check(true));
+  }
+
   /* ---------- 日夜切换动画 ----------
    * 截住日夜按钮的点击，在浏览器自带的视图过渡里再点一次，让 js/main.js 照常切换；
    * 新配色从按钮位置圆形扩散开。不支持视图过渡的浏览器什么都不改。 */

@@ -2640,13 +2640,17 @@ function cdnBaseUrl(){
     }
 }
 
+// 输出「现在是不是深色时段」的 JS 表达式，变量 h 是当前小时（0–23）。
+// 原来写的是 e，而 e 在页头脚本里是 window，条件永远不成立。
 function darkTimeFunc(){
-    $time = Helper::options()->darkTime;
-    if(empty($time)){
-        $time = "20-7";
+    $time = trim((string) Helper::options()->darkTime);
+    if (!preg_match('/^\s*(\d{1,2})\s*-\s*(\d{1,2})\s*$/', $time, $m)) {
+        $m = array('', 20, 7);
     }
-    $timeSlot = explode('-', $time);
-    echo "e >= $timeSlot[0] || e <= $timeSlot[1]";
+    $start = min(23, (int) $m[1]);
+    $end = min(23, (int) $m[2]);
+    // 开始大于结束（如 20-7）表示跨过午夜；两端都包含
+    echo $start > $end ? "(h >= $start || h <= $end)" : "(h >= $start && h <= $end)";
 }
 
 // 优化文章详情获取，添加缓存

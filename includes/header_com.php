@@ -385,6 +385,12 @@ $mikuCssUrl = function ($url) {
             isLightMode = darkModeSetting === 1,
             isSystemMode = darkModeSetting === 2,
             isTimeMode = !isDarkMode && !isLightMode && !isSystemMode;
+
+      // 按时间模式：系统是深色，或者现在在深色时段，就用深色。手动切换过时页面载入以手动为准，miku.js 到点再接管
+      if (isTimeMode) {
+        const media = window.matchMedia("(prefers-color-scheme: dark)");
+        e.mikuAutoTheme = () => { const h = new Date().getHours(); return media.matches || <?php darkTimeFunc() ?>; };
+      }
       
       if (void 0 === t) {
         if (isLightMode) {
@@ -406,12 +412,7 @@ $mikuCssUrl = function ($url) {
           });
         } 
         else if (isTimeMode) {
-          // 时间段控制：改用 if 判断更具容错性
-          if (<?php darkTimeFunc() ?>) {
-            activateDarkMode();
-          } else {
-            activateLightMode();
-          }
+          e.mikuAutoTheme() ? activateDarkMode() : activateLightMode();
         }
       } else {
         // 用户手动切换过，以本地缓存为准

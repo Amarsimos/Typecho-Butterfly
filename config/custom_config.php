@@ -1098,7 +1098,7 @@ function themeConfig($form)
     $form->addInput($darkModeSelect->multiMode());
 
     $darkTime = new Typecho_Widget_Helper_Form_Element_Text('darkTime', NULL, 
-    _t('7-20'), _t('自动暗色时间段'), _t('24小时格式,按照格式默认(20-7)填写,开始时间-结束时间(包含)'));
+    _t('20-7'), _t('自动暗色时间段'), _t('24小时格式,按照格式默认(20-7)填写,开始时间-结束时间(包含)。例：18-6 表示 18:00 到 6:59 是深色。页面开着时到点也会自动切换'));
     $form->addInput($darkTime);
 
     //自定义颜色    
