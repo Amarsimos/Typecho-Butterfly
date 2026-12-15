@@ -19,7 +19,7 @@ $mikuCssUrl = function ($url) {
     return "url('" . str_replace(array('\\', "'", '<', "\n", "\r"), array('%5C', '%27', '%3C', '', ''), (string) $url) . "')";
 };
 ?>
-<html data-theme="light" class="" data-miku-title="<?php echo $mikuTitlePos; ?>" data-miku-off="<?php echo implode(' ', $mikuOff); ?>" data-miku-season="<?php echo $mikuSeason; ?>" data-miku-transition="<?php echo in_array($this->options->mikuTransition, array('wipe', 'off'), true) ? $this->options->mikuTransition : 'light'; ?>">
+<html data-theme="light" class="" data-miku-title="<?php echo $mikuTitlePos; ?>" data-miku-off="<?php echo implode(' ', $mikuOff); ?>" data-miku-season="<?php echo $mikuSeason; ?>" data-miku-transition="<?php echo in_array($this->options->mikuTransition, array('light', 'wipe', 'off'), true) ? $this->options->mikuTransition : 'stage'; ?>">
 
 <head>
   <?php if ($mikuSeason !== 'off') : ?>
@@ -44,7 +44,7 @@ $mikuCssUrl = function ($url) {
       window.addEventListener('load', done);
       timer = setTimeout(done, 2500);
       window.preloader = {
-        initLoading: function () { clearTimeout(timer); timer = setTimeout(function () { root.classList.add('miku-loading'); timer = setTimeout(done, 8000); }, 300); },
+        initLoading: function () { clearTimeout(timer); if (root.getAttribute('data-miku-transition') === 'stage' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; timer = setTimeout(function () { root.classList.add('miku-loading'); timer = setTimeout(done, 8000); }, 300); },
         endLoading: done
       };
     })();
@@ -71,7 +71,7 @@ $mikuCssUrl = function ($url) {
   <!--<link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/justifiedGallery/dist/css/justifiedGallery.min.css">-->
   <link rel="stylesheet" href="<?php $this->options->themeUrl('index.css?v1.7.3'); ?>">
   <link rel="stylesheet" href="<?php $this->options->themeUrl('css/style.css?v1.8.2'); ?>">
-  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v3.22.0'); ?>">
+  <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku.css?v3.23.1'); ?>">
   <?php /* miku: 文章页样式。文章和独立页面同步加载；其他页面异步加载，PJAX 切到文章时已经在缓存里 */ ?>
   <?php if ($this->is('single')) : ?>
   <link rel="stylesheet" href="<?php $this->options->themeUrl('css/miku-post.css?v1.3.2'); ?>">

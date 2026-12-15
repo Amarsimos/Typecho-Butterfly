@@ -92,9 +92,9 @@ $form->addInput($mikuLoading->multiMode());
 
 $mikuTransition = new Typecho_Widget_Helper_Form_Element_Select(
     'mikuTransition',
-    array('light' => '轻量（默认）', 'wipe' => '三色彩条', 'off' => '关闭'),
-    'light', '切页转场',
-    '开启 PJAX 时切换页面的效果。轻量：旧内容淡出，新内容淡入上浮，不遮挡屏幕；三色彩条：黄、粉、主色三条斜色带横扫全屏。访客系统开了「减少动态效果」时都不播放；没开 PJAX 时没有效果。'
+    array('stage' => '舞台切换（默认）', 'light' => '轻量', 'wipe' => '三色彩条', 'off' => '关闭'),
+    'stage', '切页转场',
+    '开启 PJAX 时切换页面的效果。舞台切换：葱绿和夜空蓝两块锯齿斜片砸进来，中间甩出要去的页面名，新页面到了再碎开飞走（每次切页最多多等 0.35 秒）；轻量：旧内容淡出，新内容淡入上浮，不遮挡屏幕；三色彩条：黄、粉、主色三条斜色带横扫全屏。访客系统开了「减少动态效果」时都不播放；没开 PJAX 时没有效果。'
 );
 $form->addInput($mikuTransition->multiMode());
 

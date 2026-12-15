@@ -2262,6 +2262,137 @@ html #nprogress .spinner-icon {
   #body-wrap .miku-reveal { opacity: 1; transform: none; }
 }
 
+/* ---------- 舞台切换（js/miku.js，后台「切页转场」默认）----------
+ * 三块斜片 + 一行大字。基础样式就是「盖满屏幕」的位置，进场动画从屏幕外开始（from），
+ * 退场动画只写终点（to），起点自然就是盖满的位置。颜色固定，主色那块跟着应援色走。 */
+#miku-cut {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#miku-cut.is-in,
+#miku-cut.is-out {
+  visibility: visible;
+}
+
+#miku-cut.is-in {
+  pointer-events: auto; /* 盖着的时候别点到下面的旧页面 */
+  animation: mikuCutShake 0.18s linear 0.3s;
+}
+
+#miku-cut > i {
+  position: absolute;
+  inset: -12%;
+}
+
+/* 左：葱绿 + 漫画网点 */
+#miku-cut .cut-teal {
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.3) 26%, transparent 29%) 0 0 / 13px 13px,
+    var(--miku-teal);
+  clip-path: polygon(0 0, 58% 0, 44% 100%, 0 100%);
+}
+
+/* 右：夜空蓝，左边是锯齿 */
+#miku-cut .cut-navy {
+  background:
+    radial-gradient(circle at 70% 30%, rgba(57, 197, 187, 0.25), transparent 45%),
+    #0b1b3f;
+  clip-path: polygon(46% 0, 100% 0, 100% 100%, 30% 100%, 35% 80%, 28% 76%, 39% 55%, 33% 50%, 43% 28%, 37% 24%);
+}
+
+/* 斜划的粉条，下面压一道白线；和大字同样倾斜 8°，从字的下方划过 */
+#miku-cut .cut-pink {
+  inset: auto -20% auto -20%;
+  top: 82%;
+  height: 16px;
+  background: var(--miku-pink);
+  box-shadow: 0 12px 0 -5px #fff;
+  transform: rotate(-8deg);
+  transform-origin: 0 50%;
+}
+
+#miku-cut .cut-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  max-width: 92vw;
+  color: #fff;
+  font-family: var(--miku-font-display);
+  text-align: left;
+  transform: translate(-50%, -56%) rotate(-8deg);
+}
+
+#miku-cut .cut-text small {
+  display: block;
+  margin: 0 0 6px 6px;
+  color: #fff;
+  font-size: clamp(12px, 1.6vw, 16px);
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-shadow: 2px 2px 0 #0b1b3f;
+}
+
+#miku-cut .cut-text b {
+  display: block;
+  font-size: clamp(44px, 9vw, 118px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-shadow: 4px 4px 0 var(--miku-teal), 8px 8px 0 #0b1b3f;
+}
+
+#miku-cut .cut-spark {
+  position: absolute;
+  right: 5vw;
+  bottom: 6vh;
+  color: var(--miku-pink);
+  font-size: 34px;
+  line-height: 1;
+}
+
+/* 进场：砸进来，带一点回弹 */
+#miku-cut.is-in .cut-teal { animation: mikuCutInL 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.12) both; }
+#miku-cut.is-in .cut-navy { animation: mikuCutInR 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.12) 0.04s both; }
+#miku-cut.is-in .cut-pink { animation: mikuCutStripe 0.22s cubic-bezier(0.3, 0.8, 0.3, 1) 0.12s both; }
+#miku-cut.is-in .cut-text { animation: mikuCutTextIn 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.25) 0.15s both; }
+#miku-cut.is-in .cut-spark { animation: mikuCutSpin 1.2s linear 0.2s infinite both; }
+
+/* 退场：沿对角线裂开，往左上、右下飞走 */
+#miku-cut.is-out .cut-teal { animation: mikuCutOutL 0.42s cubic-bezier(0.55, 0, 0.75, 0.2) forwards; }
+#miku-cut.is-out .cut-navy { animation: mikuCutOutR 0.42s cubic-bezier(0.55, 0, 0.75, 0.2) 0.03s forwards; }
+#miku-cut.is-out .cut-pink { animation: mikuCutStripeOut 0.2s ease-in forwards; }
+#miku-cut.is-out .cut-text { animation: mikuCutTextOut 0.24s ease-in forwards; }
+#miku-cut.is-out .cut-spark { animation: mikuCutFade 0.15s ease-in forwards; }
+
+@keyframes mikuCutInL { from { transform: translateX(-75%) rotate(-3deg); } }
+@keyframes mikuCutInR { from { transform: translateX(80%) rotate(4deg); } }
+@keyframes mikuCutStripe { from { transform: rotate(-8deg) scaleX(0); } }
+@keyframes mikuCutTextIn { from { opacity: 0; transform: translate(-62%, -56%) rotate(-8deg) scale(1.45); } }
+@keyframes mikuCutSpin { from { opacity: 0; } 20% { opacity: 1; } to { transform: rotate(360deg); } }
+@keyframes mikuCutOutL { to { transform: translate(-70%, -45%) rotate(-9deg); } }
+@keyframes mikuCutOutR { to { transform: translate(70%, 45%) rotate(8deg); } }
+@keyframes mikuCutStripeOut { to { transform: rotate(-8deg) translateX(60%) scaleX(0); opacity: 0; } }
+@keyframes mikuCutTextOut { to { opacity: 0; transform: translate(-50%, -56%) rotate(-8deg) scale(1.6); } }
+@keyframes mikuCutFade { to { opacity: 0; } }
+
+/* 砸到位那一下的震动 */
+@keyframes mikuCutShake {
+  25% { transform: translate(6px, -4px); }
+  50% { transform: translate(-5px, 3px); }
+  75% { transform: translate(3px, -1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #miku-cut { display: none; }
+}
+
 /* ---------- 切页转场（js/miku.js）----------
  * 三条斜色带：先进场的在最下面，最后盖上来的是主色；退场时主色先走，露出粉、黄两条，像三色彩条横扫过去。
  * 在加载画面之下（z-index 99990 < 100000），切页慢时「NOW LOADING」照常盖在上面。 */
