@@ -2904,6 +2904,126 @@ html #nprogress .spinner-icon {
 }
 
 /* 彩蛋 3：键盘输入 39 / miku 弹出的小提示，由 js/miku.js 生成 */
+/* 快捷键说明（js/miku-fun.js，按 ?）：淡入加轻微放大，关闭时反向，不会突然出现或消失 */
+.miku-keys {
+  position: fixed;
+  inset: 0;
+  z-index: 99970;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 8, 33, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.24s ease, visibility 0s linear 0.24s;
+}
+
+.miku-keys.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.24s ease, visibility 0s;
+}
+
+.miku-keys-card {
+  min-width: 260px;
+  padding: 20px 24px 16px;
+  border: 1.5px solid var(--miku-teal);
+  border-radius: 20px;
+  background: var(--miku-surface);
+  box-shadow: 0 18px 50px rgba(0, 8, 33, 0.22);
+  transform: translateY(10px) scale(0.96);
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.miku-keys.is-open .miku-keys-card {
+  transform: none;
+}
+
+.miku-keys-card h4 {
+  margin: 0 0 12px;
+  color: var(--miku-ink-strong);
+  font-family: var(--miku-font-display);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+}
+
+.miku-keys-card h4 small {
+  margin-left: 8px;
+  color: var(--miku-muted);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.miku-keys-card dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.miku-keys-card dl > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.miku-keys-card dt {
+  min-width: 46px;
+}
+
+.miku-keys-card dd {
+  margin: 0;
+  color: var(--miku-ink);
+  font-size: 14px;
+}
+
+.miku-keys-card kbd {
+  display: inline-block;
+  min-width: 30px;
+  padding: 2px 8px;
+  border: 1.5px solid var(--miku-teal);
+  border-bottom-width: 3px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--miku-teal) 12%, var(--miku-surface));
+  color: var(--miku-ink-strong);
+  font-family: var(--miku-font-display);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .miku-keys,
+  .miku-keys.is-open,
+  .miku-keys-card {
+    transition: none;
+  }
+}
+
+/* 评论彩纸（js/miku-fun.js）：只动 transform 和 opacity */
+.miku-confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 99980;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.miku-confetti i {
+  position: absolute;
+  top: -16px;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: mikuConfetti 2s cubic-bezier(0.25, 0.6, 0.45, 1) forwards;
+}
+
+@keyframes mikuConfetti {
+  0% { transform: translate3d(0, 0, 0) rotate(0); opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translate3d(var(--dx), 92vh, 0) rotate(var(--rot)); opacity: 0; }
+}
+
 .miku-toast {
   position: fixed;
   bottom: 32px;

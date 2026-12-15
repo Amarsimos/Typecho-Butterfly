@@ -52,4 +52,96 @@
     typed = '';
     showToast('サンキュー！ 读到这里，谢谢你 ✦');
   });
+
+  /* 评论彩纸：评论表单是普通提交，Typecho 跳回文章页并带上 #comment-编号。
+   * 提交时记个时间，跳回来看到这个标记和锚点就撒彩纸。 */
+  const FLAG = 'miku_commented';
+  document.addEventListener('submit', (e) => {
+    if (e.target && e.target.id === 'comment-form') {
+      try { sessionStorage.setItem(FLAG, String(Date.now())); } catch (err) { /* private mode */ }
+    }
+  }, true);
+  const confetti = () => {
+    let at = 0;
+    try { at = +sessionStorage.getItem(FLAG) || 0; } catch (err) { return; }
+    if (!at || !/^#comment-\d+/.test(location.hash)) return;
+    try { sessionStorage.removeItem(FLAG); } catch (err) { /* ignore */ }
+    if (Date.now() - at > 120000 || flagOff('confetti')) return;
+    showToast('サンキュー！ 评论已送达 ✦');
+    if (reduceMotion.matches) return;
+    const box = document.createElement('div');
+    box.className = 'miku-confetti';
+    box.setAttribute('aria-hidden', 'true');
+    const colors = ['--vc-miku', '--vc-rin', '--vc-len', '--vc-luka', '--vc-kaito', '--vc-meiko'];
+    for (let i = 0; i < 42; i++) {
+      const p = document.createElement('i');
+      p.style.left = (8 + Math.random() * 84).toFixed(1) + '%';
+      p.style.background = 'var(' + colors[i % colors.length] + ')';
+      p.style.setProperty('--dx', (Math.random() * 160 - 80).toFixed(0) + 'px');
+      p.style.setProperty('--rot', (Math.random() * 720 - 360).toFixed(0) + 'deg');
+      p.style.animationDelay = (Math.random() * 0.35).toFixed(2) + 's';
+      p.style.animationDuration = (1.6 + Math.random() * 0.9).toFixed(2) + 's';
+      if (i % 3 === 0) p.style.borderRadius = '50%';
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(() => box.remove(), 3000);
+  };
+  if (document.readyState === 'complete') confetti(); else window.addEventListener('load', confetti, { once: true });
+  document.addEventListener('pjax:complete', confetti);
+
+  /* 键盘快捷键：J / K 下一篇和上一篇（列表页是下一页和上一页），/ 搜索，T 日夜，? 说明。
+   * 都是去点页面上现有的链接和按钮，所以照常走 PJAX、转场和日夜动画。 */
+  const KEYS = [['J', '下一篇 / 下一页'], ['K', '上一篇 / 上一页'], ['/', '搜索'], ['T', '切换日夜'], ['?', '显示这份说明'], ['Esc', '关闭']];
+  let help = null;
+  const closeHelp = () => {
+    if (!help || !help.classList.contains('is-open')) return;
+    help.classList.remove('is-open');
+  };
+  const openHelp = () => {
+    if (!help) {
+      help = document.createElement('div');
+      help.className = 'miku-keys';
+      help.setAttribute('role', 'dialog');
+      help.setAttribute('aria-label', '键盘快捷键');
+      help.innerHTML = '<div class="miku-keys-card"><h4>REMOTE<small>快捷键</small></h4><dl>' +
+        KEYS.map(([k, t]) => '<div><dt><kbd>' + k + '</kbd></dt><dd>' + t + '</dd></div>').join('') + '</dl></div>';
+      help.addEventListener('click', (e) => { if (e.target === help) closeHelp(); });
+      document.body.appendChild(help);
+      void help.offsetWidth; /* let the first opening animate */
+    }
+    help.classList.add('is-open');
+  };
+  const clickFirst = (selectors) => {
+    for (const sel of selectors) {
+      const el = document.querySelector(sel);
+      if (el) { el.click(); return true; }
+    }
+    return false;
+  };
+  document.addEventListener('keydown', (e) => {
+    if (flagOff('keys') || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.key === 'Escape') { closeHelp(); return; }
+    const search = document.querySelector('.search-dialog');
+    if (search && getComputedStyle(search).display !== 'none') return;
+    let done = false;
+    switch (e.key) {
+      case 'j': case 'J':
+        done = clickFirst(['#pagination .next-post a', '#pagination a.extend.next', '.pagination a.extend.next']); break;
+      case 'k': case 'K':
+        done = clickFirst(['#pagination .prev-post a', '#pagination a.extend.prev', '.pagination a.extend.prev']); break;
+      case '/':
+        done = clickFirst(['#search-button .search', '#search-button > *', '#search-button']); break;
+      case 't': case 'T':
+        done = clickFirst(['#darkmode']); break;
+      case '?':
+        help && help.classList.contains('is-open') ? closeHelp() : openHelp(); done = true; break;
+      default:
+        return;
+    }
+    if (done) e.preventDefault();
+  });
+  document.addEventListener('pjax:send', closeHelp);
 })();

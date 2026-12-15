@@ -157,6 +157,18 @@ $mikuEgg = new Typecho_Widget_Helper_Form_Element_Select(
 );
 $form->addInput($mikuEgg->multiMode());
 
+$mikuConfetti = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuConfetti', $mikuSwitch, 'on', '评论成功的彩纸',
+    '访客发表评论、页面跳回评论处时，从屏幕上方撒一把 V 家六色的彩纸，并提示「サンキュー！ 评论已送达」。访客系统开启「减少动态效果」时只显示提示。'
+);
+$form->addInput($mikuConfetti->multiMode());
+
+$mikuKeys = new Typecho_Widget_Helper_Form_Element_Select(
+    'mikuKeys', $mikuSwitch, 'on', '键盘快捷键',
+    'J / K 下一篇和上一篇，/ 打开搜索，T 切换日夜，? 显示快捷键说明。光标在输入框里时不生效。'
+);
+$form->addInput($mikuKeys->multiMode());
+
 /* NEXT LIVE：侧边栏倒计时卡片（js/miku.js「NEXT LIVE」） */
 $mikuLive = new Typecho_Widget_Helper_Form_Element_Select(
     'mikuLive',

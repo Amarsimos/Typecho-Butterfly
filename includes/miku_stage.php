@@ -45,7 +45,7 @@ if ($this->options->EnablePjax === 'on') {
     if ($mikuTr === 'stage') $mikuJs('miku-cut.js?v1.0.0');
     if ($mikuTr === 'wipe') $mikuJs('miku-wipe.js?v1.0.0');
 }
-$mikuJs('miku-fun.js?v1.0.0');
+$mikuJs('miku-fun.js?v1.2.0');
 ?>
 <?php
 /* miku: NOW PLAYING 音乐卡片（config/miku_config.php「NOW PLAYING」；js/miku-music.js 负责画卡片和播放器） */
