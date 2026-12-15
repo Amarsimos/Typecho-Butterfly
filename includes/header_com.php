@@ -55,7 +55,11 @@ $mikuCssUrl = function ($url) {
   <script>try{var mikuOshi=localStorage.getItem('miku_oshi');if(/^(rin|len|luka|kaito|meiko)$/.test(mikuOshi))document.documentElement.setAttribute('data-oshi',mikuOshi)}catch(e){}</script>
   <?php endif; ?>
   <meta content="always" name="referrer">
+  <?php if (trim((string) $this->options->Sitefavicon) !== "") : ?>
   <link rel="icon" type="image/png" href="<?php $this->options->Sitefavicon() ?>">
+  <?php else : /* miku: 没设网站图标时用主题自带的葱绿 ✦ */ ?>
+  <link rel="icon" type="image/svg+xml" href="<?php $this->options->themeUrl('img/miku-star.svg'); ?>">
+  <?php endif; ?>
   <meta charset="<?php $this->options->charset(); ?>">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="renderer" content="webkit">

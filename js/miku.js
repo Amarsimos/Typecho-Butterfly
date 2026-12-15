@@ -141,6 +141,19 @@
     info.prepend(badge);
   };
 
+  /* 手机浏览器地址栏的颜色：日间用主色（跟应援色走），夜间用夜空蓝。
+   * js/main.js 切日夜时会写一次固定的颜色，这里在它之后改回来。 */
+  const bar = document.querySelector('meta[name="theme-color"]');
+  const syncBar = () => {
+    if (!bar) return;
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const color = dark ? '#000821' : getComputedStyle(document.documentElement).getPropertyValue('--miku-teal').trim();
+    if (color && bar.getAttribute('content') !== color) bar.setAttribute('content', color);
+  };
+  syncBar();
+  new MutationObserver(syncBar).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-oshi'] });
+  if (bar) new MutationObserver(syncBar).observe(bar, { attributes: true, attributeFilter: ['content'] });
+
   const onPage = () => { paintTags(); seasonHero(); };
   onPage();
   document.addEventListener('pjax:complete', onPage);
