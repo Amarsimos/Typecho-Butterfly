@@ -3788,3 +3788,48 @@ html.miku-colorfade *::after {
     transition: none !important;
   }
 }
+
+/* ---------- 图片加载占位（补充七）----------
+ * 懒加载的图片还没下载完时：葱绿浅底 + 一颗 ✦ + 流光扫过；下载完淡入。
+ * 只在默认的透明占位下看得到，后台填了「全局懒加载图」就用那张。 */
+img[data-lazy-src]:not(.loaded):not(.error) {
+  background:
+    linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.6) 50%, transparent 62%) 0 0 / 300% 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2339c5bb' fill-opacity='.45' d='M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z'/%3E%3C/svg%3E") center / 26px no-repeat,
+    var(--miku-teal-wash);
+  filter: none !important; /* 后台「懒加载模糊」会把流光和 ✦ 糊掉 */
+  animation: mikuShimmer 1.6s linear infinite;
+}
+
+[data-theme="dark"] img[data-lazy-src]:not(.loaded):not(.error) {
+  background-image:
+    linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.1) 50%, transparent 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232fe3d8' fill-opacity='.35' d='M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z'/%3E%3C/svg%3E");
+}
+
+/* 文章正文里的图没有固定框，先占一块位置，免得是一条细线 */
+#article-container img[data-lazy-src]:not(.loaded):not(.error) {
+  min-width: min(100%, 320px);
+  min-height: 180px;
+  border-radius: var(--miku-radius-inner);
+}
+
+img[data-lazy-src].loaded:not(.post-qr-code-img) {
+  animation: mikuImgIn 0.5s var(--miku-ease-out);
+}
+
+@keyframes mikuShimmer {
+  from { background-position: 150% 0, center, 0 0; }
+  to { background-position: -50% 0, center, 0 0; }
+}
+
+@keyframes mikuImgIn {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img[data-lazy-src]:not(.loaded):not(.error),
+  img[data-lazy-src].loaded {
+    animation: none;
+  }
+}

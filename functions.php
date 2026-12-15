@@ -672,7 +672,8 @@ function GetLazyLoad()
     if (Helper::options()->LazyLoad) {
         return Helper::options()->LazyLoad;
     } else {
-        return "data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs=";
+        // miku: 透明占位，好让 miku.css 在下面垫一层流光（原来是一张不透明的灰色 GIF，会把它盖住）
+        return "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
     }
 }
 
